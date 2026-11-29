@@ -319,7 +319,7 @@
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
         <span class="badge">Workspace</span>
-        <h2>소연님, 4개 파트가 대기 중이에요</h2>
+        <h2>소연님, 오늘 리뷰 23건 등록 완료했어요</h2>
         <p>공간이나 담당자를 탭하면 최근 진행 현황을 바로 볼 수 있어요.</p>
       </div>
 
@@ -458,7 +458,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.0</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.1</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -485,6 +485,30 @@
   }
 
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
+
+  /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
+  var DATA_VERSION = 2;
+  var DEFAULT_TASKS = [
+    { id: 't1', part: '쇼핑·쿠팡', text: '쿠팡 리뷰 23건 작성·등록', done: true },
+    { id: 't2', part: '쇼핑·쿠팡', text: '쿠팡 작성 가능한 리뷰 0건 확인', done: true },
+    { id: 't3', part: '포인트·리뷰', text: '빅쏘 맥세이프 케이스 리뷰 작성', done: true },
+    { id: 't4', part: '포인트·리뷰', text: 'L2 퀵그립 밀대 리뷰 작성', done: true },
+    { id: 't5', part: '일정·메일', text: 'Apple 캘린더 연결', done: false },
+    { id: 't6', part: '일정·메일', text: 'Google 캘린더 연결', done: false },
+    { id: 't7', part: '일정·메일', text: 'Gmail 연결', done: false },
+    { id: 't8', part: '포인트·리뷰', text: '네이버페이 +350원 적립 확인', done: true }
+  ];
+  /* 이전 기본 목록(t1~t7)이 저장돼 있으면 새 기본 목록으로 한 번만 갱신하고,
+     소연님이 직접 추가한 작업은 그대로 살려 둔다. */
+  (function migrate(){
+    if(get(K + 'dataVersion', 1) >= DATA_VERSION){ return; }
+    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1 };
+    var saved = get(K + 'tasks', null);
+    var custom = Array.isArray(saved) ? saved.filter(function(t){ return !OLD_DEFAULT_IDS[t.id]; }) : [];
+    set(K + 'tasks', DEFAULT_TASKS.concat(custom));
+    set(K + 'agenda', null);
+    set(K + 'dataVersion', DATA_VERSION);
+  })();
 
   /* ── 토스트 ───────────────────────────────────────────── */
   var toastEl = document.getElementById('toast');
@@ -539,30 +563,30 @@
       role: '네 파트를 총괄하는 자리예요. 쇼핑·포인트·일정 파트를 조율하고, 소연님 확인이 필요한 일을 모아 보고합니다. 결정이 필요한 순간에만 말을 걸어요.',
       recent: [
         '4개 파트 가동 상태 점검 완료',
-        '오피스 대시보드 v1 구성 완료',
+        '쿠팡 리뷰 23건 · 네이버 리뷰 2건 등록 완료',
         '권한 설정 “매번 허락 받기” 유지 중'
       ],
       action: { tab: 'status', label: '가동 현황 보기' }
     },
     shop: {
       name: '쇼핑·쿠팡', sub: '쿠팡 · 김*연 계정',
-      tone: 'green', status: '로그인 연결 완료 · 미작성 리뷰 64건 대기', statusTone: 'green',
+      tone: 'green', status: '리뷰 23건 등록 완료 · 작성 가능 리뷰 0건', statusTone: 'green',
       role: '쿠팡 주문과 배송을 살피고, 구매한 물건의 리뷰 작성을 맡아요. 리뷰는 소연님 확인을 받은 뒤에 올립니다.',
       recent: [
-        '쿠팡 계정(김*연) 로그인 연결 완료',
-        '미작성 리뷰 64건 확인 · 작성 대기',
-        '리뷰 문구는 소연님 승인 후 게시'
+        '오늘 리뷰 23건 등록 완료 (별점 5점 + 한줄 후기)',
+        '작성 가능한 리뷰 0건 · 기간 지난 41건은 목록에서 제외',
+        '쿠팡 계정(김*연) 로그인 유지 중'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     point: {
       name: '포인트·리뷰', sub: '네이버페이 · msun0420',
-      tone: 'green', status: '연결 완료 · 최근 2건 처리', statusTone: 'green',
+      tone: 'green', status: '리뷰 2건 등록 · +350원 적립 완료', statusTone: 'green',
       role: '네이버페이 포인트 적립과 리뷰 작성을 처리해요. 적립이 빠지지 않았는지 확인하고, 구매 건에 맞춰 리뷰를 남깁니다.',
       recent: [
-        '네이버페이(msun0420) 연결 완료',
-        '빅쏘 맥세이프 케이스 리뷰 처리',
-        'L2 퀵그립 밀대 리뷰 처리'
+        '리뷰 2건 등록 완료 (빅쏘 케이스 · L2 밀대)',
+        '포인트 +350원 적립 확인',
+        '현재 네이버페이 포인트 1,404원'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
@@ -644,8 +668,8 @@
   /* ── 회의실: 브리핑 안건 ──────────────────────────────── */
   var AGENDA = [
     { part: '지휘실', text: '4개 파트 가동 상태 점검', who: '기린' },
-    { part: '쇼핑·쿠팡', text: '미작성 리뷰 64건 처리 순서 정하기', who: '김*연 계정' },
-    { part: '포인트·리뷰', text: '네이버페이 포인트 적립 확인', who: 'msun0420' },
+    { part: '쇼핑·쿠팡', text: '쿠팡 리뷰 23건 등록 완료 확인 (남은 0건)', who: '김*연 계정' },
+    { part: '포인트·리뷰', text: '네이버페이 +350원 적립 · 잔액 1,404원 확인', who: 'msun0420' },
     { part: '일정·메일', text: '캘린더·메일 연결 마무리', who: 'Apple · Google · Gmail' }
   ];
   var agendaState = get(K + 'agenda', null);
@@ -727,15 +751,6 @@
   });
 
   /* ── 작업실 ───────────────────────────────────────────── */
-  var DEFAULT_TASKS = [
-    { id: 't1', part: '쇼핑·쿠팡', text: '쿠팡 미작성 리뷰 64건 목록 정리', done: false },
-    { id: 't2', part: '쇼핑·쿠팡', text: '쿠팡 로그인 상태 주기 점검', done: true },
-    { id: 't3', part: '포인트·리뷰', text: '빅쏘 맥세이프 케이스 리뷰 작성', done: true },
-    { id: 't4', part: '포인트·리뷰', text: 'L2 퀵그립 밀대 리뷰 작성', done: true },
-    { id: 't5', part: '일정·메일', text: 'Apple 캘린더 연결', done: false },
-    { id: 't6', part: '일정·메일', text: 'Google 캘린더 연결', done: false },
-    { id: 't7', part: '일정·메일', text: 'Gmail 연결', done: false }
-  ];
   var tasks = get(K + 'tasks', null);
   if(!Array.isArray(tasks)){ tasks = DEFAULT_TASKS.slice(); }
 
@@ -842,8 +857,8 @@
   /* ── 현황 ─────────────────────────────────────────────── */
   var PART_STATUS = [
     { name: '지휘실', sub: '기린 · 총괄 비서', tone: 'blue', pill: '가동 중', cls: 'green' },
-    { name: '쇼핑·쿠팡', sub: '쿠팡(김*연) · 미작성 리뷰 64건 대기', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: '포인트·리뷰', sub: '네이버페이(msun0420) · 최근 2건 처리', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: '쇼핑·쿠팡', sub: '쿠팡(김*연) · 리뷰 23건 등록 완료, 남은 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: '포인트·리뷰', sub: '네이버페이(msun0420) · 리뷰 2건, +350원 적립', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: '일정·메일', sub: 'Apple · Google 캘린더, Gmail', tone: 'amber', pill: '연결 대기', cls: 'amber' }
   ];
 
@@ -854,7 +869,7 @@
       + '<div class="stat"><b>2<i>/4</i></b><span>연결 완료 파트</span></div>'
       + '<div class="stat"><b>2<i>/4</i></b><span>연결 대기 파트</span></div>'
       + '<div class="stat"><b>' + left + '<i>건</i></b><span>남은 작업</span></div>'
-      + '<div class="stat"><b>64<i>건</i></b><span>대기 중인 리뷰</span></div>';
+      + '<div class="stat"><b>23<i>건</i></b><span>오늘 등록한 쿠팡 리뷰</span></div>';
 
     document.getElementById('partRows').innerHTML = PART_STATUS.map(function(p){
       return '<div class="part-row">'
