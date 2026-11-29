@@ -361,7 +361,7 @@
         <ul class="agenda" id="agendaList"></ul>
         <div class="progress-wrap">
           <div class="bar"><i id="agendaBar"></i></div>
-          <span class="count" id="agendaCount">0/7 완료</span>
+          <span class="count" id="agendaCount">0/8 완료</span>
         </div>
         <button class="btn ghost" id="resetAgenda" type="button" style="margin-top:12px">안건 체크 초기화</button>
       </div>
@@ -458,7 +458,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.6</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.7</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -487,7 +487,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 7;
+  var DATA_VERSION = 8;
   var DEFAULT_TASKS = [
     { id: 't1', part: '쇼핑·쿠팡', text: '쿠팡 리뷰 23건 작성·등록', done: true },
     { id: 't2', part: '쇼핑·쿠팡', text: '쿠팡 작성 가능한 리뷰 0건 확인', done: true },
@@ -497,6 +497,7 @@
     { id: 't9', part: '일정·메일', text: '아이폰 걸음 수 연결', done: true },
     { id: 't12', part: '일정·메일', text: '아이폰 미리 알림 연동', done: true },
     { id: 't7', part: '일정·메일', text: 'Gmail 연결', done: true },
+    { id: 't13', part: '일정·메일', text: 'Gmail 광고·프로모션 6,888통 휴지통 정리 (중요 메일 112건 보존)', done: true },
     { id: 't6', part: '일정·메일', text: 'Google 캘린더 연결', done: false },
     { id: 't8', part: '포인트·리뷰', text: '네이버페이 +350원 적립 확인', done: true }
   ];
@@ -553,7 +554,7 @@
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
       role: '파트별 진행 상황을 한자리에 모아 브리핑을 준비하는 공간이에요. 소연님이 결정해 주셔야 하는 일은 여기서 정리해 두고, 회의 메모도 같이 남겨둡니다.',
       recent: [
-        '오늘의 브리핑 안건 7건 정리',
+        '오늘의 브리핑 안건 8건 정리',
         '네이버 캘린더·Gmail·아이폰 연결 상태 반영',
         '회의 메모는 회의실 탭에 자동 저장'
       ],
@@ -601,6 +602,7 @@
       recent: [
         '네이버 캘린더 연결 완료 · 오늘·12월 예정 일정 0건',
         'Gmail 연결 완료 · 구독 갱신·영수증·중요 알림 확인',
+        'Gmail 광고·프로모션 6,888통 휴지통 정리 완료 (중요 메일 112건 보존)',
         '아이폰 걸음 수 연결 완료 · 오늘 55걸음 (약 34m)',
         '아이폰 미리 알림 연동 완료 · 미완료 1건',
         'Google 캘린더 연결 대기'
@@ -677,6 +679,7 @@
     { part: '일정·메일', text: '네이버 캘린더 연결 · 오늘·12월 예정 일정 0건 확인', who: '네이버 캘린더' },
     { part: '일정·메일', text: '아이폰 걸음 수·미리 알림 연동 확인 (55걸음 · 미완료 1건)', who: '아이폰' },
     { part: '일정·메일', text: 'Gmail 연결 완료 · 구독 갱신·영수증·중요 알림 확인', who: 'kms***@gmail.com' },
+    { part: '일정·메일', text: 'Gmail 광고·프로모션 6,888통 휴지통 정리 완료 (중요 메일 112건 보존)', who: 'kms***@gmail.com' },
     { part: '쇼핑·쿠팡', text: '쿠팡 리뷰 23건 등록 완료 확인 (남은 0건)', who: '김*연 계정' },
     { part: '포인트·리뷰', text: '네이버페이 +350원 적립 · 잔액 1,404원 확인', who: 'msun0420' },
     { part: '일정·메일', text: 'Google 캘린더 연결 남음', who: 'Google' }
