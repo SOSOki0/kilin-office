@@ -319,8 +319,8 @@
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
         <span class="badge">Workspace</span>
-        <h2>소연님, 오늘 리뷰 23건 등록 완료했어요</h2>
-        <p>공간이나 담당자를 탭하면 최근 진행 현황을 바로 볼 수 있어요.</p>
+        <h2>소연님, 캘린더와 걸음 수까지 연결됐어요</h2>
+        <p>쿠팡 리뷰 23건 등록도 마쳤어요. 공간이나 담당자를 탭하면 최근 진행 현황을 바로 볼 수 있어요.</p>
       </div>
 
       <div class="chips">
@@ -361,7 +361,7 @@
         <ul class="agenda" id="agendaList"></ul>
         <div class="progress-wrap">
           <div class="bar"><i id="agendaBar"></i></div>
-          <span class="count" id="agendaCount">0/4 완료</span>
+          <span class="count" id="agendaCount">0/6 완료</span>
         </div>
         <button class="btn ghost" id="resetAgenda" type="button" style="margin-top:12px">안건 체크 초기화</button>
       </div>
@@ -419,8 +419,8 @@
 
       <div class="card">
         <div class="section-title">
-          <h2>파트별 상태</h2>
-          <span class="count">연결 2 · 대기 2</span>
+          <h2>연결 현황</h2>
+          <span class="count">연결 4 · 대기 2</span>
         </div>
         <div id="partRows" style="margin-top:8px"></div>
       </div>
@@ -458,7 +458,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.1</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.2</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -487,22 +487,24 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 2;
+  var DATA_VERSION = 3;
   var DEFAULT_TASKS = [
     { id: 't1', part: '쇼핑·쿠팡', text: '쿠팡 리뷰 23건 작성·등록', done: true },
     { id: 't2', part: '쇼핑·쿠팡', text: '쿠팡 작성 가능한 리뷰 0건 확인', done: true },
     { id: 't3', part: '포인트·리뷰', text: '빅쏘 맥세이프 케이스 리뷰 작성', done: true },
     { id: 't4', part: '포인트·리뷰', text: 'L2 퀵그립 밀대 리뷰 작성', done: true },
-    { id: 't5', part: '일정·메일', text: 'Apple 캘린더 연결', done: false },
+    { id: 't5', part: '일정·메일', text: 'Apple 캘린더 연결', done: true },
+    { id: 't9', part: '일정·메일', text: '아이폰 걸음 수 연결', done: true },
+    { id: 't10', part: '일정·메일', text: '이번 주 등록 일정 0건 확인', done: true },
     { id: 't6', part: '일정·메일', text: 'Google 캘린더 연결', done: false },
     { id: 't7', part: '일정·메일', text: 'Gmail 연결', done: false },
     { id: 't8', part: '포인트·리뷰', text: '네이버페이 +350원 적립 확인', done: true }
   ];
-  /* 이전 기본 목록(t1~t7)이 저장돼 있으면 새 기본 목록으로 한 번만 갱신하고,
+  /* 이전 기본 목록(t1~t8)이 저장돼 있으면 새 기본 목록으로 한 번만 갱신하고,
      소연님이 직접 추가한 작업은 그대로 살려 둔다. */
   (function migrate(){
     if(get(K + 'dataVersion', 1) >= DATA_VERSION){ return; }
-    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1 };
+    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1 };
     var saved = get(K + 'tasks', null);
     var custom = Array.isArray(saved) ? saved.filter(function(t){ return !OLD_DEFAULT_IDS[t.id]; }) : [];
     set(K + 'tasks', DEFAULT_TASKS.concat(custom));
@@ -551,8 +553,8 @@
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
       role: '파트별 진행 상황을 한자리에 모아 브리핑을 준비하는 공간이에요. 소연님이 결정해 주셔야 하는 일은 여기서 정리해 두고, 회의 메모도 같이 남겨둡니다.',
       recent: [
-        '오늘의 브리핑 안건 4건 정리',
-        '파트 간 일정 겹침 없음',
+        '오늘의 브리핑 안건 6건 정리',
+        'Apple 캘린더·걸음 수 연결 반영',
         '회의 메모는 회의실 탭에 자동 저장'
       ],
       action: { tab: 'meeting', label: '회의실 탭 열기' }
@@ -563,6 +565,7 @@
       role: '네 파트를 총괄하는 자리예요. 쇼핑·포인트·일정 파트를 조율하고, 소연님 확인이 필요한 일을 모아 보고합니다. 결정이 필요한 순간에만 말을 걸어요.',
       recent: [
         '4개 파트 가동 상태 점검 완료',
+        'Apple 캘린더·아이폰 걸음 수 연결 반영',
         '쿠팡 리뷰 23건 · 네이버 리뷰 2건 등록 완료',
         '권한 설정 “매번 허락 받기” 유지 중'
       ],
@@ -591,13 +594,13 @@
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     schedule: {
-      name: '일정·메일', sub: 'Apple 캘린더 · Google 캘린더 · Gmail',
-      tone: 'amber', status: '연결 대기 중', statusTone: 'amber',
-      role: '캘린더 일정과 메일을 확인해서 하루를 정리해 드리는 자리예요. 연결이 끝나면 아침 브리핑에 일정과 중요한 메일을 함께 올려둘게요.',
+      name: '일정·메일', sub: 'Apple 캘린더 · 아이폰 걸음 수 · Google 캘린더 · Gmail',
+      tone: 'green', status: 'Apple 캘린더·걸음 수 연결 완료 · Google·Gmail 대기', statusTone: 'amber',
+      role: '캘린더 일정과 걸음 수 같은 하루 기록, 메일을 확인해서 하루를 정리해 드리는 자리예요. Apple 캘린더와 아이폰 걸음 수는 연결돼 있고, Google 캘린더와 Gmail은 연결되면 아침 브리핑에 함께 올려둘게요.',
       recent: [
-        'Apple 캘린더 연결 대기',
-        'Google 캘린더 연결 대기',
-        'Gmail 연결 대기'
+        'Apple 캘린더 연결 완료 · 이번 주 등록 일정 0건',
+        '아이폰 걸음 수 연결 완료 · 오늘 55걸음 (약 34m)',
+        'Google 캘린더 · Gmail 연결 대기'
       ],
       action: { tab: 'status', label: '연결 상태 보기' }
     },
@@ -668,9 +671,11 @@
   /* ── 회의실: 브리핑 안건 ──────────────────────────────── */
   var AGENDA = [
     { part: '지휘실', text: '4개 파트 가동 상태 점검', who: '기린' },
+    { part: '일정·메일', text: 'Apple 캘린더 연결 · 이번 주 등록 일정 0건 확인', who: 'Apple 캘린더' },
+    { part: '일정·메일', text: '아이폰 걸음 수 연결 · 오늘 55걸음(약 34m) 확인', who: '아이폰' },
     { part: '쇼핑·쿠팡', text: '쿠팡 리뷰 23건 등록 완료 확인 (남은 0건)', who: '김*연 계정' },
     { part: '포인트·리뷰', text: '네이버페이 +350원 적립 · 잔액 1,404원 확인', who: 'msun0420' },
-    { part: '일정·메일', text: '캘린더·메일 연결 마무리', who: 'Apple · Google · Gmail' }
+    { part: '일정·메일', text: 'Google 캘린더 · Gmail 연결 남음', who: 'Google' }
   ];
   var agendaState = get(K + 'agenda', null);
   if(!Array.isArray(agendaState) || agendaState.length !== AGENDA.length){
@@ -857,19 +862,22 @@
   /* ── 현황 ─────────────────────────────────────────────── */
   var PART_STATUS = [
     { name: '지휘실', sub: '기린 · 총괄 비서', tone: 'blue', pill: '가동 중', cls: 'green' },
-    { name: '쇼핑·쿠팡', sub: '쿠팡(김*연) · 리뷰 23건 등록 완료, 남은 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: '포인트·리뷰', sub: '네이버페이(msun0420) · 리뷰 2건, +350원 적립', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: '일정·메일', sub: 'Apple · Google 캘린더, Gmail', tone: 'amber', pill: '연결 대기', cls: 'amber' }
+    { name: '쿠팡', sub: '김*연 계정 · 리뷰 23건 등록 완료, 남은 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: '네이버페이', sub: 'msun0420 · 리뷰 2건, +350원 적립 · 잔액 1,404원', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: 'Apple 캘린더', sub: '아이폰 · 이번 주 등록 일정 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: '아이폰 걸음 수', sub: '오늘 55걸음 · 약 34m', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: 'Google 캘린더', sub: '연결하면 아침 브리핑에 일정을 함께 정리', tone: 'amber', pill: '연결 대기', cls: 'amber' },
+    { name: 'Gmail', sub: '연결하면 중요한 메일을 브리핑에 올리기', tone: 'amber', pill: '연결 대기', cls: 'amber' }
   ];
 
   function renderStatus(){
     var done = tasks.filter(function(t){ return t.done; }).length;
     var left = tasks.length - done;
     document.getElementById('statTiles').innerHTML = ''
-      + '<div class="stat"><b>2<i>/4</i></b><span>연결 완료 파트</span></div>'
-      + '<div class="stat"><b>2<i>/4</i></b><span>연결 대기 파트</span></div>'
+      + '<div class="stat"><b>4<i>/6</i></b><span>연결 완료</span></div>'
+      + '<div class="stat"><b>2<i>/6</i></b><span>연결 대기</span></div>'
       + '<div class="stat"><b>' + left + '<i>건</i></b><span>남은 작업</span></div>'
-      + '<div class="stat"><b>23<i>건</i></b><span>오늘 등록한 쿠팡 리뷰</span></div>';
+      + '<div class="stat"><b>55<i>걸음</i></b><span>오늘 걸음 · 약 34m</span></div>';
 
     document.getElementById('partRows').innerHTML = PART_STATUS.map(function(p){
       return '<div class="part-row">'
