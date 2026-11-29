@@ -274,9 +274,56 @@
   .pill.green{background:#e9f9f1;color:#0b7a4d}
   .pill.amber{background:#fef5e6;color:#a96a08}
   .pill.gray{background:#eff1f6;color:#6b7280}
-  .auth{margin-top:14px;background:#f7f8fc;border-radius:16px;padding:16px}
-  .auth b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
-  .auth p{margin:7px 0 0;font-size:12.8px;line-height:1.65;color:#6f758b}
+  /* ── 권한 설정 ────────────────────────────────────────── */
+  .autonomy{margin-top:2px}
+  .autonomy-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+  .autonomy-head b{font-size:15px;font-weight:800;letter-spacing:-.015em}
+  .autonomy-head span{font-size:11.5px;font-weight:700;color:#a2a8ba}
+  .auth-steps{display:grid;gap:8px;margin-top:12px}
+  .auth-step{
+    position:relative;display:flex;align-items:flex-start;gap:11px;width:100%;text-align:left;
+    padding:12px 14px;border-radius:16px;border:1.4px solid #e6e8f0;background:#fafbfe;
+    font:inherit;color:#3d4358;cursor:pointer;-webkit-tap-highlight-color:transparent;
+    transition:border-color .18s,background .18s,box-shadow .18s;
+  }
+  .auth-step:hover{background:#f5f7fc;border-color:#d8ddeb}
+  .auth-step.on{background:#eef1ff;border-color:#5c7cfa;box-shadow:0 6px 16px rgba(92,124,250,.15)}
+  .auth-step:focus-visible{outline:2px solid #9aa6ff;outline-offset:2px}
+  .as-num{
+    flex-shrink:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    background:#eff1f6;color:#7c8299;font-size:12px;font-weight:800;margin-top:1px;
+    transition:background .18s,color .18s;
+  }
+  .auth-step.on .as-num{background:#5c7cfa;color:#fff}
+  .as-body{flex:1;min-width:0}
+  .as-title{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .as-title b{font-size:13.8px;font-weight:800;letter-spacing:-.015em;line-height:1.35}
+  .as-desc{display:block;margin-top:3px;font-size:12px;font-weight:600;color:#8b90a3;line-height:1.45}
+  .as-now{
+    font-style:normal;flex-shrink:0;font-size:10.5px;font-weight:800;letter-spacing:.01em;
+    padding:3px 8px;border-radius:999px;background:#e9f9f1;color:#0b7a4d;
+  }
+  .as-chk{
+    flex-shrink:0;width:19px;height:19px;margin-top:2px;border-radius:50%;
+    border:1.4px solid #d8dce8;background:#fff;display:grid;place-items:center;
+    transition:background .18s,border-color .18s;
+  }
+  .as-chk svg{width:11px;height:11px;color:#fff;opacity:0;transition:opacity .15s}
+  .auth-step.on .as-chk{background:#5c7cfa;border-color:#5c7cfa}
+  .auth-step.on .as-chk svg{opacity:1}
+  .auth-note{margin:10px 0 0;font-size:11.8px;font-weight:600;line-height:1.6;color:#9aa0b4}
+  .auth-fallback{margin-top:9px;padding:11px 12px;border-radius:13px;background:#fff8ec;border:1px solid #f3e0bd}
+  .auth-fallback p{margin:0 0 7px;font-size:11.5px;font-weight:700;line-height:1.55;color:#8a6212}
+  .auth-fallback input{
+    width:100%;padding:9px 11px;border-radius:10px;border:1px solid #ecd6ac;background:#fff;
+    font:inherit;font-size:12.5px;font-weight:700;color:#4a3a17;outline:none;
+  }
+  .autonomy.in-detail{margin-top:18px;padding-top:16px;border-top:1px solid #f0f1f7}
+  .autonomy.in-detail .auth-steps{margin-top:10px}
+  .autonomy.in-detail .auth-step{padding:10px 11px;border-radius:14px;gap:9px}
+  .autonomy.in-detail .as-title b{font-size:12.7px}
+  .autonomy.in-detail .as-desc{font-size:11.3px}
+  .autonomy.in-detail .auth-note{font-size:11px}
 
   /* ── toast & footer ───────────────────────────────────── */
   .toast{
@@ -417,23 +464,16 @@
         <div class="stats" id="statTiles"></div>
       </div>
 
+      <div class="card" id="autonomyCard">
+        <div id="autonomyPanel"></div>
+      </div>
+
       <div class="card">
         <div class="section-title">
           <h2>연결 현황</h2>
           <span class="count">연결 8 · 대기 0</span>
         </div>
         <div id="partRows" style="margin-top:8px"></div>
-      </div>
-
-      <div class="card">
-        <div class="section-title">
-          <h2>권한 설정</h2>
-          <span class="pill gray">현재 적용</span>
-        </div>
-        <div class="auth">
-          <b>매번 허락 받기</b>
-          <p>돈이 나가는 일, 메시지가 나가는 일, 무언가를 지우는 일은 매번 소연님 확인을 받고 진행해요. 그 밖의 확인·조회는 바로 처리합니다.</p>
-        </div>
       </div>
     </section>
 
@@ -458,7 +498,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.9</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.10</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -487,7 +527,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 10;
+  var DATA_VERSION = 11;
   var DEFAULT_TASKS = [
     { id: 't1', part: '쇼핑·쿠팡', text: '쿠팡 리뷰 23건 작성·등록', done: true },
     { id: 't2', part: '쇼핑·쿠팡', text: '쿠팡 작성 가능한 리뷰 0건 확인', done: true },
@@ -523,6 +563,130 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 1900);
   }
+
+  /* ── 기린 권한 3단계 ──────────────────────────────────── */
+  /* 이 페이지는 정적 GitHub Pages라 실제 권한(memory/AUTONOMY.md)을 직접 바꿀 수 없다.
+     버튼은 화면 선택만 바꾸고, 변경 요청 문구를 복사해 피클 채팅으로 보내게 한다. */
+  var APPLIED_LEVEL = 2; /* 페이지 제작 시점의 실제 적용 단계 */
+  var AUTONOMY = [
+    { lv: 1, no: '1', name: '매번 허락 받기', desc: '부탁한 일만 진행, 작업 전마다 확인' },
+    { lv: 2, no: '2', name: '되돌리기 힘든 일만 허락 받기', desc: '조회·정리는 알아서, 결제·외부 연락·삭제만 확인' },
+    { lv: 3, no: '3', name: '필요할 때만 허락 받기', desc: '일상 처리는 알아서, 꼭 필요한 결정만 확인' }
+  ];
+  var savedLevel = parseInt(get(K + 'autonomy', APPLIED_LEVEL), 10);
+  var autonomyLevel = (savedLevel >= 1 && savedLevel <= 3) ? savedLevel : APPLIED_LEVEL;
+
+  function autonomyOf(lv){
+    for(var i = 0; i < AUTONOMY.length; i++){ if(AUTONOMY[i].lv === lv){ return AUTONOMY[i]; } }
+    return AUTONOMY[APPLIED_LEVEL - 1];
+  }
+
+  function autonomyHtml(inDetail){
+    var steps = AUTONOMY.map(function(s){
+      return '<button class="auth-step" type="button" role="radio" aria-checked="false" data-autonomy-level="' + s.lv + '">'
+        + '<span class="as-num" aria-hidden="true">' + s.no + '</span>'
+        + '<span class="as-body">'
+        +   '<span class="as-title"><b>' + s.name + '</b>'
+        +     (s.lv === APPLIED_LEVEL ? '<em class="as-now">현재 적용 중</em>' : '')
+        +   '</span>'
+        +   '<span class="as-desc">' + s.desc + '</span>'
+        + '</span>'
+        + '<span class="as-chk" aria-hidden="true">' + CHECK + '</span>'
+        + '</button>';
+    }).join('');
+    var head = inDetail
+      ? '<div class="autonomy-head"><b>기린 권한 설정</b><span>3단계</span></div>'
+      : '<div class="section-title"><h2>기린 권한 설정</h2><span class="count">3단계</span></div>';
+    return '<div class="autonomy' + (inDetail ? ' in-detail' : '') + '" data-autonomy>'
+      + head
+      + '<div class="auth-steps" role="radiogroup" aria-label="기린 권한 단계">' + steps + '</div>'
+      + '<p class="auth-note">정적 웹 페이지라 버튼을 누르면 변경 요청 문구가 복사돼요. 피클 채팅에 붙여넣어 보내시면 바로 반영돼요.</p>'
+      + '<div class="auth-fallback" data-autonomy-fallback hidden>'
+      +   '<p>자동 복사가 막혀 있어요. 아래 문구를 길게 눌러 복사한 뒤 피클 채팅에 붙여넣어 주세요.</p>'
+      +   '<input type="text" readonly data-autonomy-input aria-label="권한 변경 요청 문구">'
+      + '</div>'
+      + '</div>';
+  }
+
+  function paintAutonomy(){
+    Array.prototype.slice.call(document.querySelectorAll('[data-autonomy]')).forEach(function(sec){
+      Array.prototype.slice.call(sec.querySelectorAll('[data-autonomy-level]')).forEach(function(b){
+        var on = parseInt(b.getAttribute('data-autonomy-level'), 10) === autonomyLevel;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+    });
+    if(detailEl && detailEl.querySelector('[data-autonomy]')){
+      var dStatus = detailEl.querySelector('.d-status');
+      if(dStatus){
+        dStatus.innerHTML = '<span class="dot tone-blue"></span>권한 설정 · ' + autonomyOf(autonomyLevel).name;
+      }
+    }
+  }
+
+  function legacyCopy(text){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return !!ok;
+    }catch(e){ return false; }
+  }
+
+  function showCopyFallback(sec, text){
+    if(!sec){ return; }
+    var box = sec.querySelector('[data-autonomy-fallback]');
+    var input = sec.querySelector('[data-autonomy-input]');
+    if(!box || !input){ return; }
+    input.value = text;
+    box.hidden = false;
+    try{ input.focus(); input.select(); }catch(e){}
+  }
+
+  function requestCopy(sec, name){
+    var text = "권한을 '" + name + "'로 바꿔 줘";
+    function done(){
+      if(sec){
+        var box = sec.querySelector('[data-autonomy-fallback]');
+        if(box){ box.hidden = true; }
+      }
+      toast('문구가 복사됐어요! 피클 채팅에 붙여넣기 해서 보내 주세요.');
+    }
+    function failed(){
+      showCopyFallback(sec, text);
+      toast('자동 복사가 안 돼서 문구를 아래에 준비했어요.');
+    }
+    try{
+      if(window.isSecureContext && navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text) ? done() : failed(); });
+        return;
+      }
+    }catch(e){}
+    legacyCopy(text) ? done() : failed();
+  }
+
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t || !t.closest){ return; }
+    var btn = t.closest('[data-autonomy-level]');
+    if(btn){
+      var lv = parseInt(btn.getAttribute('data-autonomy-level'), 10);
+      if(lv < 1 || lv > 3){ return; }
+      autonomyLevel = lv;
+      set(K + 'autonomy', lv);
+      paintAutonomy();
+      requestCopy(btn.closest('[data-autonomy]'), autonomyOf(lv).name);
+      return;
+    }
+    var inp = t.closest('[data-autonomy-input]');
+    if(inp){ try{ inp.focus(); inp.select(); }catch(err){} }
+  });
 
   /* ── 탭 ───────────────────────────────────────────────── */
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
@@ -563,7 +727,7 @@
     },
     command: {
       name: '지휘실', sub: '기린 · 총괄 비서',
-      tone: 'blue', status: '권한 설정 · 매번 허락 받기', statusTone: 'blue',
+      tone: 'blue', status: '권한 설정 · 되돌리기 힘든 일만 허락 받기', statusTone: 'blue',
       role: '네 파트를 총괄하는 자리예요. 쇼핑·포인트·일정 파트를 조율하고, 소연님 확인이 필요한 일을 모아 보고합니다. 결정이 필요한 순간에만 말을 걸어요.',
       recent: [
         '4개 파트 가동 상태 점검 완료',
@@ -571,7 +735,7 @@
         '네이버 메일 연결 완료 · 광고·프로모션 4,831건 휴지통 정리',
         'Gmail 연결 완료 · 구독 갱신·영수증·중요 알림 확인',
         '쿠팡 리뷰 23건 · 네이버 리뷰 2건 등록 완료',
-        '권한 설정 “매번 허락 받기” 유지 중'
+        '권한 설정 “되돌리기 힘든 일만 허락 받기” 적용 중'
       ],
       action: { tab: 'status', label: '가동 현황 보기' }
     },
@@ -630,22 +794,26 @@
   function renderDetail(id){
     var s = SPACES[id];
     if(!s){ return; }
+    var statusText = (id === 'command') ? '권한 설정 · ' + autonomyOf(autonomyLevel).name : s.status;
     var html = ''
       + '<div class="d-head">'
       +   '<span class="ring tone-' + s.tone + '"></span>'
       +   '<div><h3>' + s.name + '</h3><p class="d-sub">' + s.sub + '</p></div>'
       + '</div>'
-      + '<div class="d-status bg-' + s.statusTone + '"><span class="dot tone-' + (s.statusTone === 'amber' ? 'amber' : (s.statusTone === 'green' ? 'green' : (s.statusTone === 'blue' ? 'blue' : 'gray'))) + '"></span>' + s.status + '</div>'
+      + '<div class="d-status bg-' + s.statusTone + '"><span class="dot tone-' + (s.statusTone === 'amber' ? 'amber' : (s.statusTone === 'green' ? 'green' : (s.statusTone === 'blue' ? 'blue' : 'gray'))) + '"></span>' + statusText + '</div>'
       + '<div class="d-label">역할</div>'
       + '<p class="d-role">' + s.role + '</p>'
       + '<div class="d-label">최근 진행</div>'
       + '<ul class="d-recent">' + s.recent.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>'
+      + (id === 'command' ? autonomyHtml(true) : '')
       + (s.action ? '<button class="d-action" type="button" data-go="' + s.action.tab + '">' + s.action.label + ' →</button>' : '');
 
     detailEl.innerHTML = html;
     detailEl.classList.remove('pop');
     void detailEl.offsetWidth;
     detailEl.classList.add('pop');
+
+    if(id === 'command'){ paintAutonomy(); }
 
     var go = detailEl.querySelector('[data-go]');
     if(go){ go.addEventListener('click', function(){ setTab(go.dataset.go); }); }
@@ -995,6 +1163,8 @@
   });
 
   /* ── 첫 렌더 ──────────────────────────────────────────── */
+  document.getElementById('autonomyPanel').innerHTML = autonomyHtml(false);
+  paintAutonomy();
   renderTasks();
   renderStatus();
   renderNotes();
