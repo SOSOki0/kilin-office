@@ -394,16 +394,17 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.19</span>
-        <h2>소연님, 인스타툰 「MONG : 몽글몽글한 우리」 5편 30장이 나왔어요</h2>
-        <p>기획팀이 기획안 40소재에서 3~4주차 공감 에피소드 5편(괜찮다는 말 · 같은 상황 다른 반응 · 월요일이 찾아왔다 · 친구가 답장을 안 할 때 · 월급이 사라졌다)을 골라 콘티와 인스타 캡션·해시태그까지 마무리했고, 디자인팀이 그대로 카드뉴스 30장(1080×1350, 편당 6장)과 다시 쓸 수 있는 템플릿 3종으로 뽑았어요. 그림은 공식 캐릭터 시트의 표정 원화를 잘라 쓴 것이라 AI가 새로 그린 컷은 없고, 다리·비율·색이 시트 그대로예요. 인스타 업로드는 승인 전이라 손대지 않았고, 1~2주차 캐릭터·브랜드 소개 카드 4장을 같은 템플릿으로 더 뽑을지는 확인만 남아 있어요. 오피스 그림과 핀 좌표는 그대로 두었으니 지금처럼 눌러서 보시면 되고, MONG STUDIO 크몽 심사(#884265)는 계속 승인을 기다리는 중이에요.</p>
+        <span class="badge">Workspace · v1.20</span>
+        <h2>소연님, Notion에 지난 이틀의 대화와 업무를 한 페이지로 정리해 두었어요</h2>
+        <p>Notion(소연 김의 Notion)을 연결하고 「개인 홈 › 🦒 기린 비서실 · 대화 및 업무 정리」 페이지를 만들었어요. 11/29 첫 대화부터 지금까지 한 일, 진행 중인 일, 보류한 일, 남은 체크리스트를 한 페이지에 담았고 비밀번호·계좌번호 같은 민감정보는 넣지 않았어요. 인스타툰 「MONG : 몽글몽글한 우리」 5편은 오늘 오후 EP.01 「괜찮다는 말」 v2 6장(상황별 새 일러스트)을 확인한 뒤 보류로 정리했고, 콘티·카드뉴스 30장·템플릿 3종 파일은 그대로 보관 중이에요. 크몽 #884265는 계속 승인을 기다리는 중(영업일 7일 이내)이고, 오피스 그림과 핀 좌표는 그대로 두었으니 지금처럼 눌러서 보시면 돼요.</p>
       </div>
 
       <div class="chips">
         <button class="chip on" id="motionToggle" type="button" aria-pressed="true"><i class="mdot"></i>모션 ON</button>
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>가동 6파트</span>
         <span class="chip"><i class="mdot" style="background:#f0a92a"></i>크몽 심사 중</span>
-        <span class="chip"><i class="mdot" style="background:#c48bd0"></i>인스타툰 5편 완성</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>Notion 연결</span>
+        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>인스타툰 보류</span>
         <span class="chip">Lv.1 기린</span>
       </div>
 
@@ -518,7 +519,7 @@
       <div class="card">
         <div class="section-title">
           <h2>MONG STUDIO 출시 현황</h2>
-          <span class="count">크몽 1건 · 심사 중</span>
+          <span class="count">심사 1건 · 보류 1건</span>
         </div>
         <div style="margin-top:8px">
           <div class="part-row">
@@ -536,6 +537,11 @@
             <div class="pr-main"><b>일본 BOOTH</b><span>소연님 요청으로 출시 보류 · 일본어판 7종은 준비 완료</span></div>
             <span class="pill gray">보류</span>
           </div>
+          <div class="part-row">
+            <span class="ring tone-gray"></span>
+            <div class="pr-main"><b>MONG 인스타툰 5편</b><span>11/30 오후 EP.01 v2 확인 후 보류 · 콘티·30장·템플릿 3종 보관 중</span></div>
+            <span class="pill gray">보류</span>
+          </div>
         </div>
         <p class="hint">심사 중에는 수정할 수 없어서, 승인되거나 반려되면 알려 드릴게요. 지금은 승인 결과를 기다리는 단계예요.</p>
       </div>
@@ -543,7 +549,7 @@
       <div class="card">
         <div class="section-title">
           <h2>연결 현황</h2>
-          <span class="count">연결 9 · 대기 0</span>
+          <span class="count">연결 10 · 대기 0</span>
         </div>
         <div id="partRows" style="margin-top:8px"></div>
       </div>
@@ -570,7 +576,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.19</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.20</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -599,7 +605,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 20;
+  var DATA_VERSION = 21;
   var DEFAULT_TASKS = [
     { id: 't1', part: '쇼핑·쿠팡', text: '쿠팡 리뷰 23건 작성·등록', done: true },
     { id: 't2', part: '쇼핑·쿠팡', text: '쿠팡 작성 가능한 리뷰 0건 확인', done: true },
@@ -636,13 +642,15 @@
     { id: 't35', part: '지휘실', text: '다섯 자리 책상을 지휘실 쪽으로 조금 당기고 오피스 핀 8개를 책상 위 정확한 좌표로 재정렬 (v1.18)', done: true },
     { id: 't36', part: '기획팀', text: '인스타툰 「MONG : 몽글몽글한 우리」 5편 콘티·캡션·해시태그 완성 (EP.01~05)', done: true },
     { id: 't37', part: '디자인팀', text: '인스타툰 카드뉴스 30장(1080×1350) + 재사용 템플릿 3종 제작 완료', done: true },
-    { id: 't38', part: '기획팀', text: '캐릭터·브랜드 소개 카드 4장 추가 여부 확인 (1~2주차 · 확인 중)', done: false }
+    { id: 't38', part: '기획팀', text: '인스타툰 5편·소개 카드 4장은 11/30 오후 EP.01 v2 확인 후 보류로 정리', done: true },
+    { id: 't39', part: '지휘실', text: 'Notion(소연 김의 Notion) 연결 · 개인 홈 › 🦒 기린 비서실 · 대화 및 업무 정리 페이지 생성', done: true },
+    { id: 't40', part: '디자인팀', text: '인스타툰 EP.01 6장 상황별 새 일러스트(v2) 완성 · 1080×1350 · 해부 오류 0건', done: true }
   ];
   /* 이전 기본 목록(t1~t18)이 저장돼 있으면 새 기본 목록으로 한 번만 갱신하고,
      소연님이 직접 추가한 작업은 그대로 살려 둔다. */
   (function migrate(){
     if(get(K + 'dataVersion', 1) >= DATA_VERSION){ return; }
-    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1, t19: 1, t20: 1, t21: 1, t22: 1, t23: 1, t24: 1, t25: 1, t26: 1, t27: 1, t28: 1, t29: 1, t30: 1, t31: 1, t32: 1, t33: 1, t34: 1, t35: 1, t36: 1, t37: 1, t38: 1 };
+    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1, t19: 1, t20: 1, t21: 1, t22: 1, t23: 1, t24: 1, t25: 1, t26: 1, t27: 1, t28: 1, t29: 1, t30: 1, t31: 1, t32: 1, t33: 1, t34: 1, t35: 1, t36: 1, t37: 1, t38: 1, t39: 1, t40: 1 };
     var saved = get(K + 'tasks', null);
     var custom = Array.isArray(saved) ? saved.filter(function(t){ return !OLD_DEFAULT_IDS[t.id]; }) : [];
     set(K + 'tasks', DEFAULT_TASKS.concat(custom));
@@ -815,7 +823,9 @@
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
       role: '파트별 진행 상황을 한자리에 모아 브리핑을 준비하는 공간이에요. 소연님이 결정해 주셔야 하는 일은 여기서 정리해 두고, 회의 메모도 같이 남겨둡니다.',
       recent: [
-        '오늘의 브리핑 안건 20건 정리',
+        '오늘의 브리핑 안건 23건 정리',
+        'Notion 연결 · 정리 페이지 생성 확인 안건 추가',
+        '인스타툰 5편 보류(11/30 오후) 반영',
         '네이버 메일·캘린더·Gmail·아이폰 연결 상태 반영',
         '회의 메모는 회의실 탭에 자동 저장'
       ],
@@ -826,7 +836,8 @@
       tone: 'blue', status: '권한 설정 · 되돌리기 힘든 일만 허락 받기', statusTone: 'blue',
       role: '여섯 파트를 총괄하는 자리예요. 기획팀·디자인팀과 쇼핑·포인트·일정 파트를 조율하고, 소연님 확인이 필요한 일을 모아 보고합니다. 결정이 필요한 순간에만 말을 걸어요. 책상 앞에는 게스트 의자 두 개와 작은 티테이블, 따뜻한 러그를 둔 소통 공간이 있어서 손님이 와서 마주 앉아 이야기할 수 있어요.',
       recent: [
-        '인스타툰 「MONG : 몽글몽글한 우리」 5편 30장 + 템플릿 3종 완성 (업로드는 승인 대기)',
+        'Notion(소연 김의 Notion) 연결 · 「개인 홈 › 🦒 기린 비서실 · 대화 및 업무 정리」 페이지 생성',
+        '인스타툰 5편은 11/30 오후 EP.01 v2 확인 후 보류 · 콘티·30장·템플릿은 보관',
         'MONG STUDIO 크몽 심사 제출 완료 · 승인 대기 중(영업일 7일 이내)',
         '6개 파트 가동 상태 점검 완료 · 기획팀 신설',
         '네이버 메일·캘린더·Gmail·아이폰 연결 상태 반영',
@@ -882,12 +893,13 @@
     },
     planning: {
       name: '🗂 기획팀', sub: '상품 기획 · 시장조사 · 크몽·BOOTH 출시 일정',
-      tone: 'blue', status: '인스타툰 5편 30장 완성 · 소개 카드 4장 확인 중', statusTone: 'green',
+      tone: 'blue', status: '인스타툰 EP.01 v2 확인 후 보류 (11/30 오후) · 30장 파일 보관', statusTone: 'gray',
       role: '무엇을 만들지, 어떤 구성과 가격으로 낼지, 언제 어디에 출시할지를 정하는 자리예요. 시장조사와 경쟁 상품 가격을 살펴 기획안을 만들고, 바로 옆 디자인팀 책상과 함께 시안을 다듬어요.',
       recent: [
+        '인스타툰 5편은 11/30 오후 EP.01 v2 확인 후 보류로 정리 · 파일은 그대로 보관',
         '인스타툰 「MONG : 몽글몽글한 우리」 5편 콘티·캡션·해시태그 완성 (EP.01~05 · 편당 6장)',
         '기획안 40소재에서 3~4주차 공감 5편 선정 · 업로드 순서·프로필 문구 정리',
-        '캐릭터·브랜드 소개 카드 4장 추가 여부 확인 중 (1~2주차)',
+        '캐릭터·브랜드 소개 카드 4장은 보류와 함께 재개 시점 대기 (1~2주차)',
         '기획팀 신설 · 운영 3석 맞은편에서 마주 보게 여우·판다 책상 배치',
         '디지털 상품 시장조사 30개 아이디어 · 상위 5개 선정',
         'BOOTH·크몽 정책·경쟁가·수익·홍보 30일 관리표 작성',
@@ -899,10 +911,11 @@
     },
     design: {
       name: '🎨 디자인팀', sub: '이미지 생성 · 시안 정리 · MONG STUDIO 출시',
-      tone: 'amber', status: '인스타툰 5편 30장 완성 · 크몽 승인 대기 중', statusTone: 'amber',
+      tone: 'amber', status: '크몽 승인 대기 중 · 인스타툰은 11/30 보류', statusTone: 'amber',
       role: '이미지·일러스트·아이콘을 만들고, 시안을 필요한 크기로 다듬어 정리하는 자리예요. 기획팀 바로 옆 책상에서 기획안을 시안으로 옮기고, MONG STUDIO 굿노트 다이어리·캐릭터 스티커 상품을 패키징해서 크몽에 올리는 일까지 맡고 있어요. 인스타툰처럼 기획안을 카드뉴스로 뽑아내는 일도 이 책상에서 해요.',
       recent: [
-        '인스타툰 5편 카드뉴스 30장 완성 (1080×1350 · 표지 + 본편 4 + 독자 질문)',
+        '인스타툰 EP.01 6장 상황별 새 일러스트(v2) 완성 · 1080×1350 · 해부 오류 0건 검수',
+        '인스타툰 5편 카드뉴스 30장 완성 후 보류 (표지 + 본편 4 + 독자 질문 · 파일 보관)',
         '재사용 템플릿 3종(표지·본편·질문) + 30장 한눈에 보기 제작',
         'AI 재생성 없이 공식 시트 표정 19종 추출·합성 · 해부 오류 0건 검수',
         '운영 3석 맞은편 자리로 이동 · 서로 마주 보게 세팅 (모니터·태블릿·펜꽂이)',
@@ -988,15 +1001,18 @@
   /* ── 회의실: 브리핑 안건 ──────────────────────────────── */
   var AGENDA = [
     { part: '지휘실', text: '6개 파트 가동 상태 점검', who: '기린' },
-    { part: '기획팀', text: '기획·디자인팀 자리 확인 · 운영 3석과 마주 보게 재배치', who: '기린' },
-    { part: '기획팀', text: '다음 상품 기획안 정리 · 디자인팀 전달 준비 확인', who: '기획팀' },
-    { part: '디자인팀', text: '여우·판다 책상 세팅 · 동물 모자 캐릭터 6명 확인', who: '디자인팀' },
+    { part: '지휘실', text: 'Notion(소연 김의 Notion) 연결 · 「개인 홈 › 🦒 기린 비서실 · 대화 및 업무 정리」 페이지 생성 확인', who: '기린' },
+    { part: '기획팀', text: '인스타툰 5편 보류 정리 확인 (11/30 오후 · EP.01 v2 확인 후)', who: '기획팀' },
+    { part: '기획팀', text: '인스타툰 5편 콘티·캡션·해시태그 완성 확인 (EP.01~05 · 편당 6장)', who: '기획팀' },
+    { part: '디자인팀', text: '인스타툰 EP.01 6장 상황별 새 일러스트(v2) 완성 확인 (1080×1350)', who: '디자인팀' },
+    { part: '디자인팀', text: '인스타툰 카드뉴스 30장 + 재사용 템플릿 3종 제작 완료 확인 (1080×1350)', who: '디자인팀' },
+    { part: '기획팀', text: '캐릭터·브랜드 소개 카드 4장은 보류와 함께 재개 시점 대기 · 인스타 업로드는 승인 후', who: '기획팀' },
     { part: '디자인팀', text: '크몽 서비스 #884265 심사 제출 완료 · 승인 대기 중(영업일 7일 이내) 확인', who: 'MONG STUDIO' },
     { part: '디자인팀', text: '3단 패키지 가격 확정 — STANDARD 9,000 / DELUXE 12,000 / PREMIUM 18,000원(상업용 연 300개)', who: 'MONG STUDIO' },
     { part: '디자인팀', text: '일본 BOOTH 출시 보류 확인 (소연님 요청)', who: 'MONG STUDIO' },
-    { part: '기획팀', text: '인스타툰 5편 콘티·캡션·해시태그 완성 확인 (EP.01~05 · 편당 6장)', who: '기획팀' },
-    { part: '디자인팀', text: '인스타툰 카드뉴스 30장 + 재사용 템플릿 3종 제작 완료 확인 (1080×1350)', who: '디자인팀' },
-    { part: '기획팀', text: '캐릭터·브랜드 소개 카드 4장 추가 여부 결정 대기 · 인스타 업로드는 승인 후', who: '기획팀' },
+    { part: '기획팀', text: '기획·디자인팀 자리 확인 · 운영 3석과 마주 보게 재배치', who: '기린' },
+    { part: '기획팀', text: '다음 상품 기획안 정리 · 디자인팀 전달 준비 확인', who: '기획팀' },
+    { part: '디자인팀', text: '여우·판다 책상 세팅 · 동물 모자 캐릭터 6명 확인', who: '디자인팀' },
     { part: '일정·메일', text: '네이버 캘린더 연결 · 오늘·12월 예정 일정 0건 확인', who: '네이버 캘린더' },
     { part: '일정·메일', text: '아이폰 걸음 수·미리 알림 연동 확인 (55걸음 · 미완료 1건)', who: '아이폰' },
     { part: '일정·메일', text: 'Gmail 연결 완료 · 구독 갱신·영수증·중요 알림 확인', who: 'kms***@gmail.com' },
@@ -1040,7 +1056,7 @@
       txt.appendChild(main);
       var part = document.createElement('span');
       part.className = 'ipart';
-      part.textContent = a.part + ' · ' + a.who;
+      part.textContent = (a.who && a.who !== a.part) ? (a.part + ' · ' + a.who) : a.part;
       txt.appendChild(part);
 
       li.appendChild(btn);
@@ -1193,27 +1209,28 @@
   /* ── 현황 ─────────────────────────────────────────────── */
   var PART_STATUS = [
     { name: '지휘실', sub: '기린 · 총괄 비서', tone: 'blue', pill: '가동 중', cls: 'green' },
-    { name: '🗂 기획팀', sub: '인스타툰 5편 콘티·캡션 완성 · 소개 카드 4장 확인 중', tone: 'blue', pill: '가동 중', cls: 'green' },
-    { name: '🎨 디자인팀', sub: '인스타툰 30장 · 템플릿 3종 완성 · 크몽 심사 대기', tone: 'amber', pill: '심사 대기', cls: 'amber' },
+    { name: '🗂 기획팀', sub: '인스타툰 EP.01 v2 확인 후 보류 (11/30) · 30장 파일 보관', tone: 'blue', pill: '보류', cls: 'gray' },
+    { name: '🎨 디자인팀', sub: '크몽 심사 대기 · 인스타툰 EP.01 v2 6장 완성 후 보류', tone: 'amber', pill: '심사 대기', cls: 'amber' },
     { name: '쿠팡', sub: '김*연 계정 · 리뷰 23건 등록 완료, 남은 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: '네이버페이', sub: 'msun0420 · 리뷰 2건, +350원 적립 · 잔액 1,404원', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: '다이소몰', sub: '리뷰 72건 등록 완료 · 남은 0건 · 익일 701P 적립 예정', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: '네이버 캘린더', sub: 'msun0420 · 오늘·12월 예정 일정 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: 'Gmail', sub: 'kms***@gmail.com · 구독 갱신·영수증·중요 알림 확인', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: '네이버 메일', sub: 'ms***@naver.com · 광고·프로모션 4,831건 휴지통 정리 완료', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: '아이폰 걸음 수', sub: '오늘 55걸음 · 약 34m', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: '아이폰 걸음 수', sub: '최근 확인 55걸음(11/29) · 약 34m', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: '아이폰 미리 알림', sub: '미리 알림 연동 완료 · 미완료 1건', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: 'Google 캘린더', sub: '향후 30일 예정 일정 0건 · 아침 브리핑에 함께 정리', tone: 'green', pill: '연결 완료', cls: 'green' }
+    { name: 'Google 캘린더', sub: '향후 30일 예정 일정 0건 · 아침 브리핑에 함께 정리', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: 'Notion', sub: '소연 김의 Notion · 개인 홈 › 🦒 기린 비서실 · 대화 및 업무 정리 페이지 생성', tone: 'green', pill: '연결 완료', cls: 'green' }
   ];
 
   function renderStatus(){
     var done = tasks.filter(function(t){ return t.done; }).length;
     var left = tasks.length - done;
     document.getElementById('statTiles').innerHTML = ''
-      + '<div class="stat"><b>9<i>/9</i></b><span>연결 완료</span></div>'
-      + '<div class="stat"><b>0<i>/9</i></b><span>연결 대기</span></div>'
+      + '<div class="stat"><b>10<i>/10</i></b><span>연결 완료</span></div>'
+      + '<div class="stat"><b>0<i>/10</i></b><span>연결 대기</span></div>'
       + '<div class="stat"><b>' + left + '<i>건</i></b><span>남은 작업</span></div>'
-      + '<div class="stat"><b>55<i>걸음</i></b><span>오늘 걸음 · 약 34m</span></div>';
+      + '<div class="stat"><b>55<i>걸음</i></b><span>최근 확인(11/29) · 약 34m</span></div>';
 
     document.getElementById('partRows').innerHTML = PART_STATUS.map(function(p){
       return '<div class="part-row">'
