@@ -217,6 +217,8 @@
   .section-title h2{margin:0;font-size:17px;font-weight:800;letter-spacing:-.025em}
   .count{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
   .hint{margin:6px 0 0;font-size:12.8px;line-height:1.6;color:var(--muted)}
+  .hint.tiny{margin-top:4px;font-size:11.6px;line-height:1.5;color:#9aa1b4}
+  .agenda-empty{margin:14px 0 0;padding:14px;border-radius:12px;background:#f7f8fc;font-size:12.8px;line-height:1.6;color:var(--muted);text-align:center}
   .agenda{list-style:none;margin:12px 0 0;padding:0}
   .agenda li{display:flex;align-items:flex-start;gap:11px;padding:13px 0;border-bottom:1px solid #f3f4f9}
   .agenda li:last-child{border-bottom:0}
@@ -394,9 +396,9 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.20</span>
+        <span class="badge">Workspace · v1.21</span>
         <h2>소연님, Notion에 지난 이틀의 대화와 업무를 한 페이지로 정리해 두었어요</h2>
-        <p>Notion(소연 김의 Notion)을 연결하고 「개인 홈 › 🦒 기린 비서실 · 대화 및 업무 정리」 페이지를 만들었어요. 11/29 첫 대화부터 지금까지 한 일, 진행 중인 일, 보류한 일, 남은 체크리스트를 한 페이지에 담았고 비밀번호·계좌번호 같은 민감정보는 넣지 않았어요. 인스타툰 「MONG : 몽글몽글한 우리」 5편은 오늘 오후 EP.01 「괜찮다는 말」 v2 6장(상황별 새 일러스트)을 확인한 뒤 보류로 정리했고, 콘티·카드뉴스 30장·템플릿 3종 파일은 그대로 보관 중이에요. 크몽 #884265는 계속 승인을 기다리는 중(영업일 7일 이내)이고, 오피스 그림과 핀 좌표는 그대로 두었으니 지금처럼 눌러서 보시면 돼요.</p>
+        <p>Notion(소연 김의 Notion)을 연결하고 「개인 홈 › 🦒 기린 비서실 · 대화 및 업무 정리」 페이지를 만들었어요. 11/29 첫 대화부터 지금까지 한 일, 진행 중인 일, 보류한 일, 남은 체크리스트를 한 페이지에 담았고 비밀번호·계좌번호 같은 민감정보는 넣지 않았어요. 인스타툰 「MONG : 몽글몽글한 우리」 5편은 오늘 오후 EP.01 「괜찮다는 말」 v2 6장(상황별 새 일러스트)을 확인한 뒤 보류로 정리했고, 콘티·카드뉴스 30장·템플릿 3종 파일은 그대로 보관 중이에요. 크몽 #884265는 계속 승인을 기다리는 중(영업일 7일 이내)이고, 오피스 그림과 핀 좌표는 그대로 두었으니 지금처럼 눌러서 보시면 돼요. 회의실의 브리핑 안건은 이제 체크한 날짜까지 기억해서, 오늘 체크한 항목은 다음 날 자동으로 사라지고 목록이 깔끔하게 남아요.</p>
       </div>
 
       <div class="chips">
@@ -447,10 +449,12 @@
           <span class="count" id="todayLabel"></span>
         </div>
         <p class="hint">파트별로 확인할 안건이에요. 다 본 항목은 체크해 두세요.</p>
+        <p class="hint tiny" id="agendaRule">오늘 체크한 항목은 다음 날 자동으로 숨겨져요. 숨긴 안건은 ‘안건 체크 초기화’로 다시 볼 수 있어요.</p>
         <ul class="agenda" id="agendaList"></ul>
+        <p class="agenda-empty" id="agendaEmpty" hidden></p>
         <div class="progress-wrap">
           <div class="bar"><i id="agendaBar"></i></div>
-          <span class="count" id="agendaCount">0/10 완료</span>
+          <span class="count" id="agendaCount">0/0 완료</span>
         </div>
         <button class="btn ghost" id="resetAgenda" type="button" style="margin-top:12px">안건 체크 초기화</button>
       </div>
@@ -576,7 +580,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.20</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.21</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -605,7 +609,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 21;
+  var DATA_VERSION = 22;
   var DEFAULT_TASKS = [
     { id: 't1', part: '쇼핑·쿠팡', text: '쿠팡 리뷰 23건 작성·등록', done: true },
     { id: 't2', part: '쇼핑·쿠팡', text: '쿠팡 작성 가능한 리뷰 0건 확인', done: true },
@@ -654,8 +658,9 @@
     var saved = get(K + 'tasks', null);
     var custom = Array.isArray(saved) ? saved.filter(function(t){ return !OLD_DEFAULT_IDS[t.id]; }) : [];
     set(K + 'tasks', DEFAULT_TASKS.concat(custom));
-    set(K + 'agenda', null);
     set(K + 'dataVersion', DATA_VERSION);
+    /* 브리핑 안건 체크는 지우지 않는다. 소연님이 오늘 체크해 둔 항목을 잃지 않고
+       다음 날 자동으로 숨겨지도록, 회의실 로드 시점에 날짜 형식으로만 옮긴다. */
   })();
 
   /* ── 토스트 ───────────────────────────────────────────── */
@@ -1024,27 +1029,72 @@
     { part: '일정·메일', text: 'Google 캘린더 연결 완료 · 향후 30일 예정 일정 0건 확인', who: 'Google 캘린더' },
     { part: '지휘실', text: '마주 보기 재배치 후 책상 사이 복도·동선 점검', who: '기린' }
   ];
-  var agendaState = get(K + 'agenda', null);
-  if(!Array.isArray(agendaState) || agendaState.length !== AGENDA.length){
-    agendaState = AGENDA.map(function(_, i){ return !!(agendaState && agendaState[i]); });
+  /* 체크는 '언제 체크했는지'(로컬 날짜 YYYY-MM-DD)까지 저장한다.
+     - 오늘 체크한 안건: 오늘은 체크된 채로 보이고, 다시 누르면 해제된다.
+     - 어제 이전에 체크한 안건: 다음 날(로컬 자정 이후) 페이지를 열면 목록에서 자동으로 숨겨진다.
+     저장 형식: AGENDA와 같은 순서의 배열, 값은 null 또는 'YYYY-MM-DD'.
+     이전 버전의 boolean 배열([true,false,...])은 true를 '오늘'로 옮겨 체크를 잃지 않게 한다. */
+  function localDateStr(d){
+    d = d || new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  var TODAY = localDateStr();
+  var AGENDA_KEY = K + 'agenda';
+  var AGENDA_SIG_KEY = K + 'agendaSig';
+  var agendaState = loadAgendaState();
+
+  function loadAgendaState(){
+    var saved = get(AGENDA_KEY, null);
+    var out = AGENDA.map(function(){ return null; });
+    if(!Array.isArray(saved)){ return out; }
+    var sig = get(AGENDA_SIG_KEY, null);
+    var useSig = Array.isArray(sig) && sig.length === saved.length;
+    AGENDA.forEach(function(a, i){
+      /* 안건 문구가 추가·수정되어도 같은 안건의 체크가 엉뚱한 줄로 옮겨가지 않도록,
+         저장해 둔 문구 목록(sig)에서 같은 문구를 찾아 값을 가져온다. */
+      var v = saved[i];
+      if(useSig){
+        var j = sig.indexOf(a.text);
+        v = (j >= 0) ? saved[j] : null;
+      }
+      if(v === true){ out[i] = TODAY; }
+      else if(typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)){ out[i] = v; }
+    });
+    return out;
+  }
+  function saveAgendaState(){
+    set(AGENDA_KEY, agendaState);
+    set(AGENDA_SIG_KEY, AGENDA.map(function(a){ return a.text; }));
+  }
+  saveAgendaState(); /* 형식 마이그레이션 결과를 바로 저장해 둔다 */
+
+  function isAgendaHidden(dateStr){
+    return !!dateStr && dateStr < TODAY; /* 어제 이전에 체크 → 숨김 */
   }
 
   var agendaList = document.getElementById('agendaList');
   function renderAgenda(){
     agendaList.innerHTML = '';
+    var visible = 0, done = 0, hidden = 0;
     AGENDA.forEach(function(a, i){
+      var d = agendaState[i];
+      if(isAgendaHidden(d)){ hidden += 1; return; }
+      visible += 1;
+      var on = (d === TODAY);
+      if(on){ done += 1; }
+
       var li = document.createElement('li');
-      if(agendaState[i]){ li.classList.add('done'); }
+      if(on){ li.classList.add('done'); }
 
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'chk' + (agendaState[i] ? ' on' : '');
-      btn.setAttribute('aria-pressed', agendaState[i] ? 'true' : 'false');
-      btn.setAttribute('aria-label', a.text + ' 확인 표시');
+      btn.className = 'chk' + (on ? ' on' : '');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.setAttribute('aria-label', a.text + (on ? ' 체크 해제' : ' 확인 표시'));
       btn.innerHTML = CHECK;
       btn.addEventListener('click', function(){
-        agendaState[i] = !agendaState[i];
-        set(K + 'agenda', agendaState);
+        agendaState[i] = on ? null : TODAY;
+        saveAgendaState();
         renderAgenda();
       });
 
@@ -1063,17 +1113,28 @@
       li.appendChild(txt);
       agendaList.appendChild(li);
     });
-    var done = agendaState.filter(Boolean).length;
-    document.getElementById('agendaBar').style.width = (done / AGENDA.length * 100) + '%';
-    document.getElementById('agendaCount').textContent = done + '/' + AGENDA.length + ' 완료';
+
+    var emptyEl = document.getElementById('agendaEmpty');
+    if(visible === 0){
+      emptyEl.hidden = false;
+      emptyEl.textContent = '오늘 볼 안건이 없어요. 어제까지 체크한 ' + hidden + '건은 숨겨 두었어요 — 초기화하면 다시 볼 수 있어요.';
+    }else{
+      emptyEl.hidden = true;
+    }
+
+    var remain = visible - done;
+    document.getElementById('agendaBar').style.width = (visible ? (done / visible * 100) : 0) + '%';
+    document.getElementById('agendaCount').textContent =
+      (visible ? ('완료 ' + done + ' / 남은 ' + remain) : '보이는 안건 0') +
+      (hidden ? ' · 숨김 ' + hidden : '');
   }
   renderAgenda();
 
   document.getElementById('resetAgenda').addEventListener('click', function(){
-    agendaState = AGENDA.map(function(){ return false; });
-    set(K + 'agenda', agendaState);
+    agendaState = AGENDA.map(function(){ return null; });
+    saveAgendaState();
     renderAgenda();
-    toast('안건 체크를 초기화했어요');
+    toast('안건 체크를 초기화했어요 · 숨긴 안건도 다시 보여요');
   });
 
   /* 오늘 날짜 */
