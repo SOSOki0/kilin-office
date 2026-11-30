@@ -366,13 +366,14 @@
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
         <span class="badge">Workspace</span>
-        <h2>소연님, 네이버 메일·캘린더·Gmail까지 연결됐어요</h2>
-        <p>쿠팡 리뷰 23건 등록도 마쳤고, Gmail·네이버 메일로 오는 구독 갱신·영수증·중요 알림까지 챙겨요. 네이버 메일 광고·프로모션 4,831건은 휴지통으로 정리해 뒀어요. 오늘 걸음 수는 55걸음이에요. 공간이나 담당자를 탭하면 최근 진행 현황을 바로 볼 수 있어요.</p>
+        <h2>소연님, MONG STUDIO 크몽 심사까지 올렸어요</h2>
+        <p>굿노트 다이어리와 캐릭터 스티커 60종을 크몽에 심사 제출했어요(#884265). 지금은 승인을 기다리는 중이고, 영업일 7일 이내에 결과가 나와요. 패키지는 STANDARD 9,000원 / DELUXE 12,000원 / PREMIUM 18,000원으로 확정했고, 일본 BOOTH는 소연님 요청으로 잠시 보류했어요. 메일·캘린더·Gmail 연결과 쿠팡 리뷰 정리도 그대로 챙기고 있어요. 공간이나 담당자를 탭하면 최근 진행 현황을 바로 볼 수 있어요.</p>
       </div>
 
       <div class="chips">
         <button class="chip on" id="motionToggle" type="button" aria-pressed="true"><i class="mdot"></i>모션 ON</button>
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>가동 5파트</span>
+        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>크몽 심사 중</span>
         <span class="chip">Lv.1 기린</span>
       </div>
 
@@ -473,6 +474,31 @@
 
       <div class="card">
         <div class="section-title">
+          <h2>MONG STUDIO 출시 현황</h2>
+          <span class="count">크몽 1건 · 심사 중</span>
+        </div>
+        <div style="margin-top:8px">
+          <div class="part-row">
+            <span class="ring tone-amber"></span>
+            <div class="pr-main"><b>크몽 #884265</b><span>몽 스튜디오 굿노트 다이어리 + 캐릭터 스티커 60종 · 승인 대기 중(영업일 7일 이내)</span></div>
+            <span class="pill amber">심사 제출</span>
+          </div>
+          <div class="part-row">
+            <span class="ring tone-green"></span>
+            <div class="pr-main"><b>3단 패키지</b><span>STANDARD 9,000원 · DELUXE 12,000원 · PREMIUM 18,000원 (소규모 상업용 연 300개)</span></div>
+            <span class="pill green">가격 확정</span>
+          </div>
+          <div class="part-row">
+            <span class="ring tone-gray"></span>
+            <div class="pr-main"><b>일본 BOOTH</b><span>소연님 요청으로 출시 보류 · 일본어판 7종은 준비 완료</span></div>
+            <span class="pill gray">보류</span>
+          </div>
+        </div>
+        <p class="hint">심사 중에는 수정할 수 없어서, 승인되거나 반려되면 알려 드릴게요. 지금은 승인 결과를 기다리는 단계예요.</p>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
           <h2>연결 현황</h2>
           <span class="count">연결 8 · 대기 0</span>
         </div>
@@ -501,7 +527,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.11</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.12</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -530,7 +556,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 12;
+  var DATA_VERSION = 13;
   var DEFAULT_TASKS = [
     { id: 't1', part: '쇼핑·쿠팡', text: '쿠팡 리뷰 23건 작성·등록', done: true },
     { id: 't2', part: '쇼핑·쿠팡', text: '쿠팡 작성 가능한 리뷰 0건 확인', done: true },
@@ -547,13 +573,18 @@
     { id: 't15', part: '디자인팀', text: '기린 지휘실 3D 미니어처 캐릭터 시안 제작 완료', done: true },
     { id: 't16', part: '디자인팀', text: '기린 비서실 대시보드 UI 테마 및 반응형 레이아웃 구축', done: true },
     { id: 't17', part: '디자인팀', text: '디자인팀 파트 신설 · 오피스 핀·현황 목록 반영', done: true },
-    { id: 't18', part: '디자인팀', text: '아이콘 세트·레퍼런스 정리, AI 크리에이티브 툴 현황 점검', done: false }
+    { id: 't18', part: '디자인팀', text: '아이콘 세트·레퍼런스 정리, AI 크리에이티브 툴 현황 점검', done: false },
+    { id: 't19', part: '디자인팀', text: 'MONG STUDIO 굿노트 다이어리 + 캐릭터 스티커 60종 상품 패키징', done: true },
+    { id: 't20', part: '디자인팀', text: '크몽 서비스 #884265 심사 제출 완료 (승인 대기 · 영업일 7일 이내)', done: true },
+    { id: 't21', part: '디자인팀', text: '3단 패키지 확정 — STANDARD 9,000 / DELUXE 12,000 / PREMIUM 18,000원 (상업용 연 300개)', done: true },
+    { id: 't22', part: '디자인팀', text: '일본 BOOTH 출시 보류 (소연님 요청 · 일본어판은 준비 완료)', done: true },
+    { id: 't23', part: '디자인팀', text: '크몽 승인 결과 확인 · 승인되면 판매 시작', done: false }
   ];
   /* 이전 기본 목록(t1~t18)이 저장돼 있으면 새 기본 목록으로 한 번만 갱신하고,
      소연님이 직접 추가한 작업은 그대로 살려 둔다. */
   (function migrate(){
     if(get(K + 'dataVersion', 1) >= DATA_VERSION){ return; }
-    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1 };
+    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1, t19: 1, t20: 1, t21: 1, t22: 1, t23: 1 };
     var saved = get(K + 'tasks', null);
     var custom = Array.isArray(saved) ? saved.filter(function(t){ return !OLD_DEFAULT_IDS[t.id]; }) : [];
     set(K + 'tasks', DEFAULT_TASKS.concat(custom));
@@ -737,6 +768,7 @@
       tone: 'blue', status: '권한 설정 · 되돌리기 힘든 일만 허락 받기', statusTone: 'blue',
       role: '다섯 파트를 총괄하는 자리예요. 쇼핑·포인트·일정 파트와 디자인팀을 조율하고, 소연님 확인이 필요한 일을 모아 보고합니다. 결정이 필요한 순간에만 말을 걸어요.',
       recent: [
+        'MONG STUDIO 크몽 심사 제출 완료 · 승인 대기 중(영업일 7일 이내)',
         '5개 파트 가동 상태 점검 완료 · 디자인팀 신설',
         '네이버 메일·캘린더·Gmail·아이폰 연결 상태 반영',
         '네이버 메일 연결 완료 · 광고·프로모션 4,831건 휴지통 정리',
@@ -784,10 +816,15 @@
       action: { tab: 'status', label: '연결 상태 보기' }
     },
     design: {
-      name: '🎨 디자인팀', sub: '이미지 생성 · 시안 정리 · AI 툴 관리',
-      tone: 'green', status: '가동 중', statusTone: 'green',
-      role: '이미지·일러스트·아이콘을 만들고, 시안을 필요한 크기로 다듬어 정리하는 자리예요. 레퍼런스를 모아 두고, 쓰는 AI 크리에이티브 툴과 작업 현황도 함께 관리합니다.',
+      name: '🎨 디자인팀', sub: '이미지 생성 · 시안 정리 · MONG STUDIO 출시',
+      tone: 'amber', status: '크몽 심사 제출 완료 · 승인 대기 중', statusTone: 'amber',
+      role: '이미지·일러스트·아이콘을 만들고, 시안을 필요한 크기로 다듬어 정리하는 자리예요. MONG STUDIO 굿노트 다이어리·캐릭터 스티커 상품을 패키징해서 크몽에 올리는 일까지 맡고 있어요.',
       recent: [
+        '크몽 서비스 #884265 심사 제출 완료 · 승인 대기 중(영업일 7일 이내)',
+        '3단 패키지 확정 — STANDARD 9,000 / DELUXE 12,000 / PREMIUM 18,000원',
+        'PREMIUM은 소규모 상업용 라이선스 연 300까지',
+        '패키지 ZIP 3종 25MB 이하로 경량화 · 다이어리 하이퍼링크 2,304개 유지',
+        '일본 BOOTH 출시는 소연님 요청으로 보류 (일본어판 7종은 준비 완료)',
         '기린 지휘실 3D 미니어처 캐릭터 시안 제작 완료',
         '기린 비서실 대시보드 UI 테마 및 반응형 레이아웃 구축'
       ],
@@ -864,7 +901,10 @@
   /* ── 회의실: 브리핑 안건 ──────────────────────────────── */
   var AGENDA = [
     { part: '지휘실', text: '5개 파트 가동 상태 점검', who: '기린' },
-    { part: '디자인팀', text: '디자인팀 신설 · 이미지 생성·시안 정리·AI 툴 관리 파트 가동 확인', who: '기린' },
+    { part: '디자인팀', text: '디자인팀 신설 · 이미지 생성·시안 정리 파트 가동 확인', who: '기린' },
+    { part: '디자인팀', text: '크몽 서비스 #884265 심사 제출 완료 · 승인 대기 중(영업일 7일 이내) 확인', who: 'MONG STUDIO' },
+    { part: '디자인팀', text: '3단 패키지 가격 확정 — STANDARD 9,000 / DELUXE 12,000 / PREMIUM 18,000원(상업용 연 300개)', who: 'MONG STUDIO' },
+    { part: '디자인팀', text: '일본 BOOTH 출시 보류 확인 (소연님 요청)', who: 'MONG STUDIO' },
     { part: '일정·메일', text: '네이버 캘린더 연결 · 오늘·12월 예정 일정 0건 확인', who: '네이버 캘린더' },
     { part: '일정·메일', text: '아이폰 걸음 수·미리 알림 연동 확인 (55걸음 · 미완료 1건)', who: '아이폰' },
     { part: '일정·메일', text: 'Gmail 연결 완료 · 구독 갱신·영수증·중요 알림 확인', who: 'kms***@gmail.com' },
@@ -1059,7 +1099,7 @@
   /* ── 현황 ─────────────────────────────────────────────── */
   var PART_STATUS = [
     { name: '지휘실', sub: '기린 · 총괄 비서', tone: 'blue', pill: '가동 중', cls: 'green' },
-    { name: '🎨 디자인팀', sub: '이미지 생성 · 시안 정리 · AI 툴 관리', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '🎨 디자인팀', sub: '이미지 생성 · 시안 정리 · MONG STUDIO 크몽 심사 중', tone: 'amber', pill: '심사 대기', cls: 'amber' },
     { name: '쿠팡', sub: '김*연 계정 · 리뷰 23건 등록 완료, 남은 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: '네이버페이', sub: 'msun0420 · 리뷰 2건, +350원 적립 · 잔액 1,404원', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: '네이버 캘린더', sub: 'msun0420 · 오늘·12월 예정 일정 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
