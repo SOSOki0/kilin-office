@@ -785,6 +785,8 @@
     var PART_RENAME = { '쇼핑·쿠팡': '운영팀', '포인트·리뷰': '운영팀', '다이소몰': '운영팀', '일정·메일': '운영팀', '기획팀': '콘텐츠기획팀' };
     custom.forEach(function(t){ if(PART_RENAME[t.part]){ t.part = PART_RENAME[t.part]; } });
     set(K + 'tasks', DEFAULT_TASKS.concat(custom));
+    /* v1.24에서 모션 토글이 '캐릭터 움직임'까지 담당하게 되어, 처음 v1.24를 열 때는 켜진 상태로 보여 준다. */
+    if(get(K + 'dataVersion', 1) < 25){ set(K + 'motion', true); }
     set(K + 'dataVersion', DATA_VERSION);
     /* 브리핑 안건 체크는 지우지 않는다. 소연님이 오늘 체크해 둔 항목을 잃지 않고
        다음 날 자동으로 숨겨지도록, 회의실 로드 시점에 날짜 형식으로만 옮긴다. */
