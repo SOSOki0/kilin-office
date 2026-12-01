@@ -4,7 +4,7 @@
   "description": "소연님 전용 3D 미니어처 비서실 — 아홉 팀과 지휘실의 캐릭터들이 일하고 걸어 다녀요.",
   "lang": "ko",
   "dir": "ltr",
-  "start_url": "./?v=125&src=home",
+  "start_url": "./?v=126&src=home",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "fullscreen", "minimal-ui"],

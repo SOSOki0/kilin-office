@@ -465,15 +465,16 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.25</span>
-        <h2>소연님, 이름표가 이제 캐릭터 얼굴을 가리지 않아요</h2>
-        <p>열두 개 이름표를 하나씩 옮겨, 초록 점은 책상·노트북·라운지·회의실 위 제자리에 그대로 두고 검은 이름표만 얼굴을 피해 앉혔어요. 이름표끼리 겹치거나 오피스 밖으로 잘리는 곳도 없고, 아이폰처럼 좁은 화면에서는 이름표를 오피스 그림 비율에 맞춰 작게 줄여 배치해요. 캐릭터 숨쉬기·걷기 모션, 말풍선, 빈 의자, 모션 버튼, 홈 화면 웹앱(PWA)은 v1.24 그대로예요.</p>
+        <span class="badge">Workspace · v1.26</span>
+        <h2>소연님, 툴디에 1차 30종을 올려 심사를 기다리고 있어요</h2>
+        <p>12월 1일 15시 12분, 툴디 크리에이터 스튜디오에 1차 30종(AI 비트맵 23종 + 벡터 요소 7종)을 무료로 올려 심사 요청까지 마쳤어요. 크리에이터 등록(활동명 MONGSTUDIO)과 정산 계좌 확인, 50종 여백 전처리(규격 검사 50/50 통과)도 끝났습니다. 심사로 자리가 열리면 2차 20종(31~50번)을 바로 올릴게요. 크몽 #884265는 그대로 승인 대기 중이고, 이름표·캐릭터 모션은 v1.25 그대로예요.</p>
       </div>
 
       <div class="chips">
         <button class="chip on" id="motionToggle" type="button" aria-pressed="true"><i class="mdot"></i>모션 ON</button>
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>가동 9팀 · 3개 포드</span>
         <span class="chip"><i class="mdot" style="background:#f0a92a"></i>크몽 심사 중</span>
+        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>툴디 30종 심사 중</span>
         <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>Notion 연결</span>
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>인스타툰 보류</span>
         <span class="chip">Lv.1 기린</span>
@@ -619,13 +620,23 @@
       <div class="card">
         <div class="section-title">
           <h2>MONG STUDIO 출시 현황</h2>
-          <span class="count">심사 1건 · 보류 1건</span>
+          <span class="count">심사 2건 · 대기 1건 · 보류 2건</span>
         </div>
         <div style="margin-top:8px">
           <div class="part-row">
             <span class="ring tone-amber"></span>
             <div class="pr-main"><b>크몽 #884265</b><span>몽 스튜디오 굿노트 다이어리 + 캐릭터 스티커 60종 · 승인 대기 중(영업일 7일 이내)</span></div>
             <span class="pill amber">심사 제출</span>
+          </div>
+          <div class="part-row">
+            <span class="ring tone-amber"></span>
+            <div class="pr-main"><b>툴디 1차 30종</b><span>12/1 15:12 심사 요청 · AI 비트맵 23 + 벡터 요소 7 · 무료 등록(일반 브러시) · 심사 대기 30/30</span></div>
+            <span class="pill amber">심사 대기</span>
+          </div>
+          <div class="part-row">
+            <span class="ring tone-gray"></span>
+            <div class="pr-main"><b>툴디 2차 20종</b><span>31~50번 · 파일·태그 준비 완료, 1차 심사로 자리가 열리면 바로 업로드</span></div>
+            <span class="pill gray">대기</span>
           </div>
           <div class="part-row">
             <span class="ring tone-green"></span>
@@ -643,7 +654,7 @@
             <span class="pill gray">보류</span>
           </div>
         </div>
-        <p class="hint">심사 중에는 수정할 수 없어서, 승인되거나 반려되면 알려 드릴게요. 지금은 승인 결과를 기다리는 단계예요.</p>
+        <p class="hint">심사 중에는 수정할 수 없어서, 승인되거나 반려되면 알려 드릴게요. 툴디는 오늘 업로드 한도(30/30)가 차 있어서, 1차 심사로 자리가 나는 만큼 2차 20종을 올립니다.</p>
       </div>
 
       <div class="card">
@@ -684,7 +695,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.25</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.26</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -713,7 +724,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 26;
+  var DATA_VERSION = 27;
   var DEFAULT_TASKS = [
     { id: 't1', part: '운영팀', text: '쿠팡 리뷰 23건 작성·등록', done: true },
     { id: 't2', part: '운영팀', text: '쿠팡 작성 가능한 리뷰 0건 확인', done: true },
@@ -771,13 +782,17 @@
     { id: 't56', part: '지휘실', text: '비슷한 팀끼리 마주 보는 3개 협업 포드로 책상 재배치 · 오피스 그림 새로 제작 (v1.23)', done: true },
     { id: 't57', part: '지휘실', text: '캐릭터 숨쉬기·타이핑 모션과 자리에서 일어나 걷는 움직임 구현 (v1.24)', done: true },
     { id: 't58', part: '지휘실', text: '아이폰 홈 화면 웹앱(PWA) 설정 — 전체 화면·기린 아이콘 (v1.24)', done: true },
-    { id: 't59', part: '지휘실', text: '핀 12개 초록 점은 그대로 두고 이름표만 옮겨 캐릭터 얼굴 가림 0건 · 이름표 겹침 0건 (v1.25)', done: true }
+    { id: 't59', part: '지휘실', text: '핀 12개 초록 점은 그대로 두고 이름표만 옮겨 캐릭터 얼굴 가림 0건 · 이름표 겹침 0건 (v1.25)', done: true },
+    { id: 't60', part: '상품운영팀', text: '툴디 크리에이터 등록 완료 — 활동명 MONGSTUDIO · IBK기업은행 계좌 등록 확인', done: true },
+    { id: 't61', part: '콘텐츠제작팀', text: '툴디용 50종 여백 전처리 완료 — PNG 37 + SVG 13 · 규격 검사 50/50 통과', done: true },
+    { id: 't62', part: '상품운영팀', text: '툴디 1차 30종 심사 제출 완료 (12/1 15:12 · AI 비트맵 23 + 벡터 요소 7 · 무료 등록)', done: true },
+    { id: 't63', part: '상품운영팀', text: '툴디 1차 심사 결과 확인 · 자리가 나면 2차 20종(31~50번) 업로드', done: false }
   ];
   /* 이전 기본 목록(t1~t18)이 저장돼 있으면 새 기본 목록으로 한 번만 갱신하고,
      소연님이 직접 추가한 작업은 그대로 살려 둔다. */
   (function migrate(){
     if(get(K + 'dataVersion', 1) >= DATA_VERSION){ return; }
-    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1, t19: 1, t20: 1, t21: 1, t22: 1, t23: 1, t24: 1, t25: 1, t26: 1, t27: 1, t28: 1, t29: 1, t30: 1, t31: 1, t32: 1, t33: 1, t34: 1, t35: 1, t36: 1, t37: 1, t38: 1, t39: 1, t40: 1, t41: 1, t42: 1, t43: 1, t44: 1, t45: 1, t46: 1, t47: 1, t48: 1, t49: 1, t50: 1, t51: 1, t52: 1, t53: 1, t54: 1, t55: 1, t56: 1, t57: 1, t58: 1 };
+    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1, t19: 1, t20: 1, t21: 1, t22: 1, t23: 1, t24: 1, t25: 1, t26: 1, t27: 1, t28: 1, t29: 1, t30: 1, t31: 1, t32: 1, t33: 1, t34: 1, t35: 1, t36: 1, t37: 1, t38: 1, t39: 1, t40: 1, t41: 1, t42: 1, t43: 1, t44: 1, t45: 1, t46: 1, t47: 1, t48: 1, t49: 1, t50: 1, t51: 1, t52: 1, t53: 1, t54: 1, t55: 1, t56: 1, t57: 1, t58: 1, t59: 1, t60: 1, t61: 1, t62: 1, t63: 1 };
     var saved = get(K + 'tasks', null);
     var custom = Array.isArray(saved) ? saved.filter(function(t){ return !OLD_DEFAULT_IDS[t.id]; }) : [];
     /* 개편으로 사라진 파트 이름은 새 팀 이름으로 옮겨, 직접 추가한 작업이 필터에서 사라지지 않게 한다. */
@@ -956,7 +971,8 @@
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
       role: '아홉 팀의 진행 상황을 한자리에 모아 브리핑을 준비하는 공간이에요. 팀별로 올린 안건 중 소연님이 결정해 주셔야 하는 일을 여기서 정리하고, 회의 메모도 함께 남겨둡니다.',
       recent: [
-        '오늘의 브리핑 안건 23건 정리',
+        '오늘의 브리핑 안건 28건 정리',
+        '툴디 1차 30종 심사 제출(12/1 15:12)을 안건에 올려 확인',
         '이름표가 캐릭터 얼굴을 가리지 않게 핀 12개 위치 조정(v1.25)을 안건에 올려 확인',
         '캐릭터 산책·말풍선 모션과 아이폰 홈 화면 웹앱(v1.24)을 안건에 올려 확인',
         '다이소몰 리뷰 포인트 702P 적립 확인(총 770P) 반영',
@@ -973,6 +989,7 @@
       tone: 'blue', status: '권한 설정 · 되돌리기 힘든 일만 허락 받기', statusTone: 'blue',
       role: '아홉 팀을 총괄하는 자리예요. 운영·콘텐츠기획·디자인팀과 경영기획·콘텐츠제작·품질관리·상품운영·마케팅·경영지원팀을 조율하고, 소연님 확인이 필요한 일만 모아 보고합니다. 결정이 필요한 순간에만 말을 걸어요. 책상 앞에는 게스트 의자 두 개와 작은 티테이블, 따뜻한 러그를 둔 소통 공간이 있어요. 오피스 바닥은 창작·디자인 포드(4석), 운영·상품·마케팅 포드(3석), 경영 포드(2석)로 나뉘어 있고, 포드마다 팀들이 서로 마주 보고 앉아요.',
       recent: [
+        '툴디 크리에이터 등록·1차 30종 심사 제출 완료 — 2차 20종은 자리가 나면 업로드',
         '이름표가 캐릭터 얼굴을 가리지 않도록 12개 이름표 위치·모바일 크기 수정 (v1.25)',
         '캐릭터가 자리에서 일어나 걷고 말풍선으로 반응하는 모션 · 아이폰 홈 화면 웹앱(PWA) 개편 (v1.24)',
         '비슷한 팀끼리 마주 보는 3개 협업 포드로 책상 재배치 · 오피스 그림 새로 제작 (v1.23)',
@@ -1020,7 +1037,7 @@
     },
     design: {
       name: '디자인팀', sub: '캐릭터 디자인 · 스케치 · 컬러 팔레트 · 디자인 가이드',
-      tone: 'amber', status: '크몽 승인 대기 중 · 인스타툰은 보류', statusTone: 'amber',
+      tone: 'amber', status: '크몽·툴디 심사 대기 중 · 인스타툰은 보류', statusTone: 'amber',
       role: '캐릭터 디자인과 스케치, 컬러 팔레트, 디자인 가이드를 맡는 자리예요. 기획안을 시안으로 옮기고, MONG STUDIO 굿노트 다이어리·캐릭터 스티커의 디자인을 다듬습니다.',
       recent: [
         '인스타툰 EP.01 6장 상황별 새 일러스트(v2) 완성 · 1080×1350 · 해부 오류 0건',
@@ -1046,9 +1063,10 @@
     },
     produce: {
       name: '콘텐츠제작팀', sub: '드로잉 · 채색 · 이미지 편집 · 배경 제거 · 파일 제작',
-      tone: 'green', status: '신설 · 다이어리·스티커 제작 대기', statusTone: 'blue',
+      tone: 'green', status: '툴디용 50종 여백 전처리 완료 · 규격 50/50 통과', statusTone: 'green',
       role: '드로잉과 채색, 이미지 편집, 배경 제거, 파일 제작을 맡는 자리예요. 디자인팀이 잡은 가이드대로 실제 이미지와 납품 파일을 만듭니다.',
       recent: [
+        '툴디용 50종 여백 전처리 완료 — PNG 37 + SVG 13, 규격 검사 50/50 통과',
         '이번 개편에서 신설 · 드로잉·채색·파일 제작 담당',
         '굿노트 다이어리 표지·캐릭터 스티커 이미지 제작 요청 대기',
         '인스타툰 카드뉴스 파일 제작 지원 준비',
@@ -1058,9 +1076,10 @@
     },
     quality: {
       name: '품질관리팀', sub: '디자인 검수 · 오탈자 · 해상도 · 제출 규격 확인',
-      tone: 'amber', status: '신설 · 검수 기준표 정리 중', statusTone: 'blue',
-      role: '디자인 검수와 오탈자, 해상도, 제출 규격을 확인하는 자리예요. 크몽·BOOTH 규격에 맞는지 마지막으로 살펴보고, 문제가 있으면 제작팀으로 돌려보냅니다.',
+      tone: 'amber', status: '툴디 50종 규격 전수 검사 50/50 통과', statusTone: 'green',
+      role: '디자인 검수와 오탈자, 해상도, 제출 규격을 확인하는 자리예요. 크몽·BOOTH·툴디 규격에 맞는지 마지막으로 살펴보고, 문제가 있으면 제작팀으로 돌려보냅니다.',
       recent: [
+        '툴디 규격 전수 검사 50/50 통과 — PNG 여백 최대 2.07% · SVG 아트보드 채움 96% 이상',
         '이번 개편에서 신설 · 검수·제출 규격 확인 담당',
         '크몽 제출 규격(ZIP 25MB 이하 · 1080×1350) 점검 기준 정리',
         '인스타툰 30장 해상도·오탈자 검수 이력 인계',
@@ -1070,9 +1089,11 @@
     },
     product: {
       name: '상품운영팀', sub: '키워드 작성 · 플랫폼 등록 · 심사 · 반려 및 재등록',
-      tone: 'blue', status: '신설 · 크몽 #884265 심사 추적', statusTone: 'amber',
-      role: '상품 키워드와 소개 문구를 쓰고, 크몽·BOOTH에 등록하고, 심사와 반려·재등록을 맡는 자리예요. 심사 중에는 수정할 수 없어서 결과를 기다리며 상태를 기록합니다.',
+      tone: 'blue', status: '툴디 30종 심사 대기 · 크몽 #884265 심사 추적', statusTone: 'amber',
+      role: '상품 키워드와 소개 문구를 쓰고, 크몽·툴디·BOOTH에 등록하고, 심사와 반려·재등록을 맡는 자리예요. 심사 중에는 수정할 수 없어서 결과를 기다리며 상태를 기록합니다.',
       recent: [
+        '툴디 크리에이터 등록(활동명 MONGSTUDIO) · 1차 30종 심사 제출(12/1 15:12)',
+        '툴디 2차 20종(31~50번)은 심사 슬롯이 열리면 업로드',
         '이번 개편에서 신설 · 키워드·플랫폼 등록·심사 담당',
         '크몽 #884265 승인 결과 확인 대기(영업일 7일 이내)',
         'BOOTH 일본어판 7종 등록은 소연님 요청으로 보류',
@@ -1098,6 +1119,7 @@
       role: '매출과 비용, 정산, 저작권·라이선스, 자료 관리를 맡는 자리예요. 큰 지출이나 새 구독이 생기기 전에 소연님께 먼저 확인을 올립니다.',
       recent: [
         '이번 개편에서 신설 · 매출·비용·정산 담당',
+        '툴디 정산 계좌(IBK기업은행)·활동명 MONGSTUDIO 등록 확인',
         '3단 패키지 라이선스 조건(상업용 연 300개) 정리',
         '정기구독 월 8만원대 점검 이력 인계',
         '저작권·원본 자료 보관 목록 관리'
@@ -1196,6 +1218,9 @@
     { part: '콘텐츠제작팀', text: '신설 · 다이어리 표지·스티커 제작 요청 접수 확인', who: '콘텐츠제작팀' },
     { part: '품질관리팀', text: '신설 · 검수 기준표(해상도·오탈자·제출 규격) 확인', who: '품질관리팀' },
     { part: '상품운영팀', text: '크몽 심사 상태 추적 · 반려 시 재등록 절차 확인', who: '상품운영팀' },
+    { part: '상품운영팀', text: '툴디 1차 30종 심사 결과 확인 · 자리가 나면 2차 20종(31~50번) 업로드', who: '상품운영팀' },
+    { part: '상품운영팀', text: '툴디 활동명 MONGSTUDIO 표기 확인 — 밑줄 없이 한글·영문·숫자만 허용', who: 'MONGSTUDIO' },
+    { part: '콘텐츠제작팀', text: '툴디용 50종 여백 전처리 완료 확인 (PNG 37 · SVG 13 · 규격 50/50)', who: '콘텐츠제작팀' },
     { part: '마케팅팀', text: '인스타툰 재개 시 업로드 순서·해시태그 계획 확인', who: '마케팅팀' },
     { part: '경영지원팀', text: '라이선스(상업용 연 300개)·정산 조건 확인', who: '경영지원팀' },
     { part: '지휘실', text: '9개 팀 책상·캐릭터 배치와 핀 좌표 점검 (겹침 0건)', who: '기린' }
@@ -1442,11 +1467,11 @@
   var TEAM_STATUS = [
     { name: '운영팀', sub: '쇼핑·포인트·일정·메일 통합 · 다이소몰 770P 적립 확인', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '콘텐츠기획팀', sub: '인스타툰 보류 · 다음 상품 기획', tone: 'blue', pill: '보류', cls: 'gray' },
-    { name: '디자인팀', sub: '크몽 심사 대기 · 인스타툰 EP.01 v2 완료', tone: 'amber', pill: '심사 대기', cls: 'amber' },
+    { name: '디자인팀', sub: '크몽·툴디 심사 대기 · 인스타툰 EP.01 v2 완료', tone: 'amber', pill: '심사 대기', cls: 'amber' },
     { name: '경영기획팀', sub: '12월 목표·일정 초안 준비', tone: 'blue', pill: '신설', cls: 'green' },
-    { name: '콘텐츠제작팀', sub: '다이어리 표지·스티커 제작 대기', tone: 'green', pill: '신설', cls: 'green' },
-    { name: '품질관리팀', sub: '검수 기준표 정리 중', tone: 'amber', pill: '신설', cls: 'green' },
-    { name: '상품운영팀', sub: '크몽 #884265 심사 추적', tone: 'blue', pill: '신설', cls: 'green' },
+    { name: '콘텐츠제작팀', sub: '툴디용 50종 전처리 완료 · 규격 50/50', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '품질관리팀', sub: '툴디 50종 검수 50/50 통과', tone: 'amber', pill: '가동 중', cls: 'green' },
+    { name: '상품운영팀', sub: '크몽 #884265 · 툴디 30종 심사 추적', tone: 'blue', pill: '가동 중', cls: 'green' },
     { name: '마케팅팀', sub: '인스타툰 재개 시 업로드 준비', tone: 'green', pill: '신설', cls: 'green' },
     { name: '경영지원팀', sub: '라이선스·정산 조건 정리', tone: 'gray', pill: '신설', cls: 'green' },
     { name: '지휘실', sub: '기린 · 총괄 비서 · 9개 팀 조율', tone: 'blue', pill: '가동 중', cls: 'green' }
@@ -1603,15 +1628,15 @@
       fox:     { team: 'plan',      name: '여우',
         lines: ['다음 상품 기획안 정리 중이에요', '인스타툰은 잠시 쉬어가요', '티테이블에서 생각 좀 하고 올게요'] },
       panda:   { team: 'design',    name: '판다',
-        lines: ['크몽 심사 결과 기다리는 중!', '표지 색감 조금 더 다듬어 볼게요', '9,000 / 12,000 / 18,000원 확정'] },
+        lines: ['크몽·툴디 심사 결과 기다리는 중!', '표지 색감 조금 더 다듬어 볼게요', '9,000 / 12,000 / 18,000원 확정'] },
       bear:    { team: 'produce',   name: '곰',
-        lines: ['스티커 배경 지우는 중이에요', '다이어리 표지 시안 만드는 중', '해상도 1080×1350로 뽑을게요'] },
+        lines: ['툴디용 50종 여백 정리 끝냈어요', '스티커 배경 지우는 중이에요', '다이어리 표지 시안 만드는 중'] },
       cat:     { team: 'quality',   name: '고양이',
         lines: ['해상도·오탈자 확인 완료', '제출 규격 한 번 더 볼게요', 'ZIP 25MB 이하 확인했어요'] },
       rabbit:  { team: 'ops',       name: '토끼',
         lines: ['다이소몰 702P 들어왔어요!', '리뷰 72건 다 끝냈어요', '라운지에서 커피 한 잔 하고 올게요'] },
       shiba:   { team: 'product',   name: '시바',
-        lines: ['크몽 #884265 심사 추적 중', '키워드 다시 다듬어 둘게요', '승인되면 바로 판매 시작이에요'] },
+        lines: ['툴디 30종 심사 올렸어요', '자리 나면 2차 20종 바로 갈게요', '크몽 #884265 심사 추적 중'] },
       duck:    { team: 'marketing', name: '오리',
         lines: ['인스타툰 재개 준비 중이에요', '해시태그 정리해 둘게요', '브랜드 톤 다듬는 중!'] },
       owl:     { team: 'mgmt',      name: '부엉이',
