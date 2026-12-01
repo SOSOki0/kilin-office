@@ -1,0 +1,18 @@
+{
+  "name": "기린 오피스 · 소연님 전용 비서실",
+  "short_name": "기린 오피스",
+  "description": "소연님 전용 3D 미니어처 비서실 — 아홉 팀과 지휘실의 캐릭터들이 일하고 걸어 다녀요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./?v=124&src=home",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#eef0f5",
+  "theme_color": "#eef0f5",
+  "icons": [
+    { "src": "assets/v24/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/v24/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
