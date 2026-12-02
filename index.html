@@ -466,7 +466,7 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.31</span>
+        <span class="badge">Workspace · v1.32</span>
         <h2>소연님, DAY 01 꽃·식물 30종 Gumroad에 $8.99로 공개했어요</h2>
         <p>12월 2일 오전 9시, 시스템 V1.1의 첫 정식 실행으로 <b>파스텔 보태니컬 Vol.01</b> 30종(꽃 18 + 잎·플랜테리어 12)을 만들었어요. 3000×3000 투명 PNG로 가공하고 품질관리 30/30 통과했고, 오전 10시 15분 소연님 승인대로 <b>Gumroad에 $8.99로 공개(Publish)</b>했습니다. 상품 페이지와 스토어 첫 카드에서 판매 중인 것까지 확인했어요. 미리캔버스는 1차 20종 심사 대기·제출 예정 30 한도, 툴디는 1차 30종 심사 대기라, 심사 슬롯이 열리는 대로 올릴 수 있게 패키지와 메타데이터 CSV를 준비해 두었습니다.</p>
       </div>
@@ -543,7 +543,7 @@
           <h2>오늘의 브리핑</h2>
           <span class="count" id="todayLabel"></span>
         </div>
-        <p class="hint">파트별로 확인할 안건이에요. 다 본 항목은 체크해 두세요.</p>
+        <p class="hint">끝난 안건은 내리고, 결정이나 확인이 남은 안건만 모았어요. 다 본 항목은 체크해 두세요.</p>
         <p class="hint tiny" id="agendaRule">오늘 체크한 항목은 다음 날 자동으로 숨겨져요. 숨긴 안건은 ‘안건 체크 초기화’로 다시 볼 수 있어요.</p>
         <ul class="agenda" id="agendaList"></ul>
         <p class="agenda-empty" id="agendaEmpty" hidden></p>
@@ -774,7 +774,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.31</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.32</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -803,7 +803,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 32;
+  var DATA_VERSION = 33;
   var DEFAULT_TASKS = [
     { id: 't1', part: '운영팀', text: '쿠팡 리뷰 23건 작성·등록', done: true },
     { id: 't2', part: '운영팀', text: '쿠팡 작성 가능한 리뷰 0건 확인', done: true },
@@ -1063,7 +1063,7 @@
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
       role: '아홉 팀의 진행 상황을 한자리에 모아 브리핑을 준비하는 공간이에요. 팀별로 올린 안건 중 소연님이 결정해 주셔야 하는 일을 여기서 정리하고, 회의 메모도 함께 남겨둡니다.',
       recent: [
-        '오늘의 브리핑 안건 40건 정리',
+        '오늘의 브리핑 안건 9건 정리 — 끝난 안건은 회의실 목록에서 내리고, 결정·확인이 남은 안건만 남김',
         'MONG STUDIO DAY 01 꽃·식물 30종 완성(12/2 09:52 · QA PASS 30/30)을 안건에 올려 확인',
         'Gumroad "Pastel Botanical 30" 공개(Publish) 완료(12/2 10:15 · $8.99)를 안건에 올려 확인',
         '크라우드픽 1차 5컷 심사 제출(12/1 17:21)을 안건에 올려 확인',
@@ -1310,45 +1310,15 @@
 
   /* ── 회의실: 브리핑 안건 ──────────────────────────────── */
   var AGENDA = [
-    { part: '상품운영팀', text: '크라우드픽 1차 5컷(화살표·밑줄 구분선·사각 프레임·눈송이·전통문양 원형 프레임) 심사 제출 완료 — 심사 중 5/13 · 평균 10~14일', who: '기린' },
-    { part: '상품운영팀', text: '크라우드픽 2차 8컷은 1차 심사 완료 후 업로드 (파일·메타데이터 준비 완료)', who: '상품운영팀' },
-    { part: '경영지원팀', text: '크라우드픽 판매 단가 PNG ￦1,000 고정 확인 — 상업적 용도 판매', who: '경영지원팀' },
-    { part: '디자인팀', text: 'Gumroad 프로필 로고·800×800 정사각 썸네일 7종 적용 완료 확인', who: 'MONG STUDIO' },
-    { part: '지휘실', text: '핀 12개 초록 점은 그대로 두고 이름표만 옮긴 v1.25 배치 확인 (얼굴 가림 0건 · 이름표 겹침 0건)', who: '기린' },
-    { part: '지휘실', text: '캐릭터 숨쉬기·걷기 모션과 아이폰 홈 화면 웹앱(v1.24) 반영 확인', who: '기린' },
-    { part: '지휘실', text: '팀별 마주보기 포드 재배치·핀 12개 재정렬(v1.23) 반영 확인', who: '기린' },
-    { part: '지휘실', text: '9개 팀·12개 핀 조직 개편(v1.22) 반영 확인', who: '기린' },
-    { part: '지휘실', text: 'Notion(소연 김의 Notion) 연결 · 「개인 홈 › 🦒 기린 비서실 · 대화 및 업무 정리」 페이지 생성 확인', who: '기린' },
-    { part: '운영팀', text: '쇼핑·포인트·일정·메일 세 자리를 운영팀 하나로 통합 확인', who: '기린' },
-    { part: '운영팀', text: '쿠팡 리뷰 23건 등록 완료 확인 (남은 0건)', who: '김*연 계정' },
-    { part: '운영팀', text: '다이소몰 리뷰 포인트 702P 적립 확인 — 총 770P (매장 694P · 유효기간 2027-06-01)', who: '다이소몰 계정' },
-    { part: '운영팀', text: '네이버페이 +350원 적립 · 잔액 1,404원 확인', who: 'ms***' },
-    { part: '운영팀', text: 'Gmail·네이버 메일 광고·프로모션 정리 확인 (6,888통 · 4,831통)', who: 'kms***@gmail.com' },
-    { part: '운영팀', text: '네이버·Google 캘린더, 아이폰 걸음 수·미리 알림 연결 확인', who: '아이폰' },
-    { part: '콘텐츠기획팀', text: '기획팀 → 콘텐츠기획팀 이름 변경 확인', who: '기린' },
-    { part: '콘텐츠기획팀', text: '인스타툰 5편 보류 정리 확인 (11/30 오후 · EP.01 v2 확인 후)', who: '콘텐츠기획팀' },
-    { part: '콘텐츠기획팀', text: '다음 상품 기획안 정리 · 콘텐츠제작팀 전달 준비 확인', who: '콘텐츠기획팀' },
-    { part: '디자인팀', text: '인스타툰 EP.01 v2 6장 완성 확인 (1080×1350 · 해부 오류 0건)', who: '디자인팀' },
-    { part: '디자인팀', text: '크몽 서비스 #884265 승인 결과 확인 대기(영업일 7일 이내)', who: 'MONG STUDIO' },
-    { part: '디자인팀', text: '3단 패키지 가격 확정 확인 — STANDARD 9,000 / DELUXE 12,000 / PREMIUM 18,000원', who: 'MONG STUDIO' },
-    { part: '경영기획팀', text: '신설 팀 역할·담당 업무 확정 확인', who: '기린' },
-    { part: '경영기획팀', text: '12월 사업 목표·일정 초안 검토', who: '경영기획팀' },
-    { part: '콘텐츠제작팀', text: '신설 · 다이어리 표지·스티커 제작 요청 접수 확인', who: '콘텐츠제작팀' },
-    { part: '품질관리팀', text: '신설 · 검수 기준표(해상도·오탈자·제출 규격) 확인', who: '품질관리팀' },
-    { part: '상품운영팀', text: '크몽 심사 상태 추적 · 반려 시 재등록 절차 확인', who: '상품운영팀' },
+    { part: '상품운영팀', text: '크라우드픽 1차 5컷 심사 결과 확인 (심사 중 5/13 · 평균 10~14일) — 통과하면 2차 8컷 업로드, 반려·증빙 요구가 오면 크라우드픽을 접을지 판단', who: '상품운영팀' },
     { part: '상품운영팀', text: '툴디 1차 30종 심사 결과 확인 · 자리가 나면 2차 20종(31~50번) 업로드', who: '상품운영팀' },
-    { part: '상품운영팀', text: '툴디 활동명 MONGSTUDIO 표기 확인 — 밑줄 없이 한글·영문·숫자만 허용', who: 'MONGSTUDIO' },
-    { part: '콘텐츠제작팀', text: '툴디용 50종 여백 전처리 완료 확인 (PNG 37 · SVG 13 · 규격 50/50)', who: '콘텐츠제작팀' },
-    { part: '마케팅팀', text: '인스타툰 재개 시 업로드 순서·해시태그 계획 확인', who: '마케팅팀' },
-    { part: '경영지원팀', text: '라이선스(상업용 연 300개)·정산 조건 확인', who: '경영지원팀' },
-    { part: '지휘실', text: '9개 팀 책상·캐릭터 배치와 핀 좌표 점검 (겹침 0건)', who: '기린' },
-    { part: '상품운영팀', text: 'Gumroad 7종 전부 공개(Publish) 완료 — 판매 중 · 스토어 sunbeam150.gumroad.com', who: '기린' },
-    { part: '경영지원팀', text: 'Gumroad 정산 계좌(IBKOKRSE · ••••1017, KRW)·본인 정보 저장 완료 확인', who: '소연님' },
-    { part: '콘텐츠제작팀', text: 'Gumroad 영문 50종 번들 패키지 확인 — ZIP 7종 + 커버 7장 + 영문 카탈로그', who: '콘텐츠제작팀' },
-    { part: '상품운영팀', text: 'Gumroad 번들 33.1MB를 Part1·Part2로 나눠 올린 상태 확인 — 단일 ZIP·bundle 타입 전환 여부 결정', who: '소연님' },
-    { part: '마케팅팀', text: 'Gumroad 7종 판매 시작 — 무료 샘플팩 SNS·Pinterest 배포 여부 결정', who: '소연님' },
-    { part: '상품운영팀', text: 'Gumroad "Pastel Botanical 30" 공개(Publish) 완료 — $8.99 판매 중 · DAY 01 꽃·식물 30종 (12/2 10:15)', who: '기린' },
-    { part: '마케팅팀', text: 'DAY 01 상품 홍보(인스타그램·Pinterest·X) 시작 여부 결정 — 외부 공개는 소연님 승인 후', who: '소연님' }
+    { part: '디자인팀', text: '크몽 #884265 승인 결과 확인 대기 (11/30 09:36 제출 · 영업일 7일 이내) · 반려되면 재등록 절차 확인', who: 'MONG STUDIO' },
+    { part: '상품운영팀', text: 'Gumroad 번들 33.1MB를 Part1·Part2로 나눠 둔 상태 — 그대로 둘지 단일 ZIP·bundle 타입으로 바꿀지 결정', who: '소연님' },
+    { part: '마케팅팀', text: 'Gumroad 무료 샘플팩을 SNS·Pinterest에 배포할지 결정 — 외부 공개는 소연님 승인 후', who: '소연님' },
+    { part: '마케팅팀', text: 'DAY 01 「Pastel Botanical 30」($8.99) 홍보를 인스타그램·Pinterest·X에서 시작할지 결정 — 외부 공개는 소연님 승인 후', who: '소연님' },
+    { part: '경영기획팀', text: '12월 사업 목표·일정 초안 검토', who: '경영기획팀' },
+    { part: '콘텐츠기획팀', text: '다음 상품 기획안 정리 · 콘텐츠제작팀에 전달', who: '콘텐츠기획팀' },
+    { part: '마케팅팀', text: '인스타툰(보류 중)을 재개하면 업로드 순서·해시태그 계획 확정', who: '마케팅팀' }
   ];
   /* 체크는 '언제 체크했는지'(로컬 날짜 YYYY-MM-DD)까지 저장한다.
      - 오늘 체크한 안건: 오늘은 체크된 채로 보이고, 다시 누르면 해제된다.
