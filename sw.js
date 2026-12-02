@@ -1,5 +1,5 @@
-/* 기린 오피스 v1.32 — 홈 화면 웹앱용 캐시 (그림은 캐시 우선, 문서는 네트워크 우선) */
-const CACHE = 'girin-office-v132';
+/* 기린 오피스 v1.33 — 홈 화면 웹앱용 캐시 (그림은 캐시 우선, 문서는 네트워크 우선) */
+const CACHE = 'girin-office-v133';
 const PRECACHE = [
   './',
   './index.html',
