@@ -1,5 +1,5 @@
 /* 기린 오피스 v1.34 — 홈 화면 웹앱용 캐시 (그림은 캐시 우선, 문서는 네트워크 우선) */
-const CACHE = 'girin-office-v134';
+const CACHE = 'girin-office-v135';
 const PRECACHE = [
   './',
   './index.html',
@@ -53,8 +53,8 @@ self.addEventListener('fetch', (e) => {
     e.respondWith((async () => {
       try {
         const fresh = await Promise.race([
-          fetch(req),
-          new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 3000))
+          fetch(req, { cache: 'no-store' }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 8000))
         ]);
         const c = await caches.open(CACHE);
         c.put('./index.html', fresh.clone());
