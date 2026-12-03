@@ -466,9 +466,9 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.33</span>
-        <h2>소연님, Adobe Stock 샘플 5종 심사를 제출했어요</h2>
-        <p>Adobe Stock 기여자 계정에 <b>PayPal 정산(kms***@gmail.com)</b>과 <b>W-8BEN 세금 양식(검증 완료 · 2029-12-31 만료)</b>을 마쳤고, 오늘 22시 16분에 샘플 5종(사각 프레임 SVG 1 + 헤드폰·화장품·피오니·수국 PNG 4)을 <b>심사 제출</b>했습니다. 다섯 종 모두 <b>In review</b>로 넘어갔고, New 탭은 0건이에요. Adobe 안내로는 심사에 최대 8주까지 걸릴 수 있습니다. 크몽·툴디·크라우드픽 심사는 그대로 진행 중이에요.</p>
+        <span class="badge">Workspace · v1.34</span>
+        <h2>소연님, DAY 02 발렌타인 30종을 초안으로 올려 두었어요</h2>
+        <p>오늘 <b>DAY 02 계절·시즌</b>로 <b>스위트 발렌타인(빈티지 러브레터) 30종</b>을 만들고 전수 검수했습니다(<b>QA PASS 30/30</b>, 순백·금지색 0px). 하트·편지·초콜릿·선물을 구아슈 질감으로 그렸고, 3000×3000 투명 PNG 30 + 크롭본 30을 준비했어요. Gumroad에는 <b>비공개 초안</b>($8.99 · ZIP 4개 52.9MB)으로만 저장해 두었습니다 — 공개는 소연님 승인 후에요. 미리캔버스(심사 대기 20 + 제출 예정 30)와 툴디(심사 대기 30)는 자리가 없어 크롭 PNG·메타데이터만 준비했습니다.</p>
       </div>
 
       <div class="chips">
@@ -480,6 +480,7 @@
         <span class="chip"><i class="mdot" style="background:#f0a92a"></i>크라우드픽 5컷 심사 중</span>
         <span class="chip"><i class="mdot" style="background:#3fb789"></i>Gumroad 8종 판매 중</span>
         <span class="chip"><i class="mdot" style="background:#3fb789"></i>DAY 01 꽃·식물 30종 판매 중</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>DAY 02 발렌타인 30종 초안</span>
         <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>Notion 연결</span>
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>인스타툰 보류</span>
         <span class="chip">Lv.1 기린</span>
@@ -649,6 +650,11 @@
             <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/pastel-botanical-30" target="_blank" rel="noopener">판매 중</a>
           </div>
           <div class="part-row">
+            <span class="ring tone-blue"></span>
+            <div class="pr-main"><b>Gumroad DAY 02 발렌타인 30</b><span>12/3 초안 저장 · $8.99 · 3000×3000 PNG 30 + 크롭 30 · ZIP 4개(52.9MB, 20MB 제한 분할) · <b>비공개</b> — 공개는 소연님 승인 후</span></div>
+            <a class="pill blue" style="text-decoration:none" href="https://gumroad.com/products/vsvlh/edit" target="_blank" rel="noopener">초안</a>
+          </div>
+          <div class="part-row">
             <span class="ring tone-green"></span>
             <div class="pr-main"><b>Gumroad 7종 (영문)</b><span>12/1 16:26 공개 완료 · 판매 중 · 무료 $0+ 1 + $7.99 5 + 번들 $19.99(Part1+Part2) · 정산 계좌 연결 · 로고·정사각 썸네일 7종 적용</span></div>
             <span class="pill green">판매 중</span>
@@ -690,7 +696,7 @@
       <div class="card">
         <div class="section-title">
           <h2>Gumroad 스토어 · 판매 중 8종</h2>
-          <span class="count">12/2 DAY 01 추가 · 8종 판매 중</span>
+          <span class="count">12/3 DAY 02 초안 추가 · 8종 판매 중</span>
         </div>
         <div class="part-row">
           <span class="ring tone-green"></span>
@@ -780,7 +786,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.33</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.34</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -809,7 +815,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 34;
+  var DATA_VERSION = 35;
   var DEFAULT_TASKS = [
     { id: 't1', part: '운영팀', text: '쿠팡 리뷰 23건 작성·등록', done: true },
     { id: 't2', part: '운영팀', text: '쿠팡 작성 가능한 리뷰 0건 확인', done: true },
@@ -887,7 +893,11 @@
     { id: 't76', part: '상품운영팀', text: '미리캔버스·툴디 30종 메타데이터 CSV 준비 — 심사 한도로 업로드 대기', done: false },
     { id: 't77', part: '경영지원팀', text: 'Adobe Stock 기여자 정산·세금 등록 완료 — PayPal(kms***@gmail.com) Connected · W-8BEN 검증 완료(2029-12-31 만료)', done: true },
     { id: 't78', part: '상품운영팀', text: 'Adobe Stock 샘플 5종 심사 제출 완료 (12/2 22:16 · 사각 프레임 SVG + 헤드폰·화장품·피오니·수국 PNG · 전부 In review · New 탭 0건)', done: true },
-    { id: 't79', part: '상품운영팀', text: 'Adobe Stock 샘플 5종 심사 결과 확인 · 승인되면 2차 샘플 업로드', done: false }
+    { id: 't79', part: '상품운영팀', text: 'Adobe Stock 샘플 5종 심사 결과 확인 · 승인되면 2차 샘플 업로드', done: false },
+    { id: 't80', part: '디자인팀', text: 'MONG STUDIO DAY 02 계절·시즌 30종 제작 — 스위트 발렌타인 Vol.02 · QA PASS 30/30 (12/3 09:00)', done: true },
+    { id: 't81', part: '품질관리팀', text: 'DAY 02 60파일 전수 검수 — 순백·금지색 0px · 중복 0/435쌍 · 026 재작업 후 PASS', done: true },
+    { id: 't82', part: '상품운영팀', text: 'Gumroad DAY 02 「Sweet Valentine 30」 비공개 초안 저장 ($8.99 · ZIP 4개 52.9MB · 태그 10개)', done: true },
+    { id: 't83', part: '상품운영팀', text: 'Gumroad DAY 02 초안 공개(Publish) 여부 — 소연님 승인 대기', done: false }
   ];
   /* 이전 기본 목록(t1~t18)이 저장돼 있으면 새 기본 목록으로 한 번만 갱신하고,
      소연님이 직접 추가한 작업은 그대로 살려 둔다. */
@@ -1072,6 +1082,7 @@
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
       role: '아홉 팀의 진행 상황을 한자리에 모아 브리핑을 준비하는 공간이에요. 팀별로 올린 안건 중 소연님이 결정해 주셔야 하는 일을 여기서 정리하고, 회의 메모도 함께 남겨둡니다.',
       recent: [
+        'MONG STUDIO DAY 02 계절·시즌 30종 완성(12/3 09:00 · QA PASS 30/30 · Gumroad 초안 $8.99)을 안건에 올려 확인',
         'Adobe Stock 샘플 5종 심사 제출(12/2 22:16)을 안건에 올려 확인 — In review 5건',
         '오늘의 브리핑 안건 10건 정리 — 끝난 안건은 회의실 목록에서 내리고, 결정·확인이 남은 안건만 남김',
         'MONG STUDIO DAY 01 꽃·식물 30종 완성(12/2 09:52 · QA PASS 30/30)을 안건에 올려 확인',
@@ -1097,6 +1108,7 @@
       tone: 'blue', status: '권한 설정 · 되돌리기 힘든 일만 허락 받기', statusTone: 'blue',
       role: '아홉 팀을 총괄하는 자리예요. 운영·콘텐츠기획·디자인팀과 경영기획·콘텐츠제작·품질관리·상품운영·마케팅·경영지원팀을 조율하고, 소연님 확인이 필요한 일만 모아 보고합니다. 결정이 필요한 순간에만 말을 걸어요. 책상 앞에는 게스트 의자 두 개와 작은 티테이블, 따뜻한 러그를 둔 소통 공간이 있어요. 오피스 바닥은 창작·디자인 포드(4석), 운영·상품·마케팅 포드(3석), 경영 포드(2석)로 나뉘어 있고, 포드마다 팀들이 서로 마주 보고 앉아요.',
       recent: [
+        'MONG STUDIO DAY 02 계절·시즌 30종(스위트 발렌타인 Vol.02) 제작·QA PASS 30/30 · Gumroad 비공개 초안 저장(12/3) — 공개 승인 대기',
         'Adobe Stock 기여자 정산·세금 등록 후 샘플 5종 심사 제출 완료(12/2 22:16) — In review 5건 · 심사 최대 8주',
         'MONG STUDIO DAY 01 꽃·식물 30종 Gumroad $8.99 공개(Publish) 완료(12/2 10:15) — 판매 중',
         '크라우드픽 계정·작가 등록(17:05) · 순수 벡터 13종 PNG 변환 · 1차 5컷 심사 제출까지 완료',
@@ -1150,9 +1162,10 @@
     },
     design: {
       name: '디자인팀', sub: '캐릭터 디자인 · 스케치 · 컬러 팔레트 · 디자인 가이드',
-      tone: 'amber', status: 'DAY 01 꽃·식물 30종 완성·Gumroad 공개 · 크몽·툴디·크라우드픽 심사 대기', statusTone: 'green',
+      tone: 'amber', status: 'DAY 02 발렌타인 30종 완성 · Gumroad 초안(공개 대기) · 심사 대기', statusTone: 'green',
       role: '캐릭터 디자인과 스케치, 컬러 팔레트, 디자인 가이드를 맡는 자리예요. 기획안을 시안으로 옮기고, MONG STUDIO 굿노트 다이어리·캐릭터 스티커의 디자인을 다듬습니다.',
       recent: [
+        'MONG STUDIO DAY 02 계절·시즌 30종(스위트 발렌타인 Vol.02) 제작·QA PASS 30/30 · 026 재작업 · Gumroad 초안(12/3)',
         'MONG STUDIO DAY 01 꽃·식물 30종(파스텔 보태니컬 Vol.01) 제작·QA PASS 30/30 · Gumroad $8.99 공개(12/2 10:15)',
         'Gumroad 프로필 로고·800×800 정사각 썸네일 7종 적용 완료 — 7종 모두 판매 중 유지',
         '인스타툰 EP.01 6장 상황별 새 일러스트(v2) 완성 · 1080×1350 · 해부 오류 0건',
@@ -1324,6 +1337,8 @@
 
   /* ── 회의실: 브리핑 안건 ──────────────────────────────── */
   var AGENDA = [
+    { part: '상품운영팀', text: 'Gumroad DAY 02 「Sweet Valentine 30」($8.99) 초안 저장 완료 — 공개(Publish)할지 결정 · 썸네일·커버 확인', who: '소연님' },
+    { part: '마케팅팀', text: 'DAY 02 발렌타인 30종을 2월 시즌에 맞춰 미리캔버스·툴디 심사 슬롯이 열리면 올릴지 결정', who: '소연님' },
     { part: '상품운영팀', text: '크라우드픽 1차 5컷 심사 결과 확인 (심사 중 5/13 · 평균 10~14일) — 통과하면 2차 8컷 업로드, 반려·증빙 요구가 오면 크라우드픽을 접을지 판단', who: '상품운영팀' },
     { part: '상품운영팀', text: 'Adobe Stock 샘플 5종 심사 결과 확인 (12/2 22:16 제출 · In review 5 · 최대 8주) — 승인되면 판매 중 5종이 되니 2차 샘플을 올릴지 결정', who: '상품운영팀' },
     { part: '상품운영팀', text: '툴디 1차 30종 심사 결과 확인 · 자리가 나면 2차 20종(31~50번) 업로드', who: '상품운영팀' },
@@ -1577,11 +1592,11 @@
   var TEAM_STATUS = [
     { name: '운영팀', sub: '쇼핑·포인트·일정·메일 통합 · 다이소몰 770P 적립 확인', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '콘텐츠기획팀', sub: '인스타툰 보류 · 다음 상품 기획', tone: 'blue', pill: '보류', cls: 'gray' },
-    { name: '디자인팀', sub: 'DAY 01 보태니컬 30종 완성 · 크몽·툴디·크라우드픽 심사 대기', tone: 'amber', pill: '심사 대기', cls: 'amber' },
+    { name: '디자인팀', sub: 'DAY 02 발렌타인 30종 완성 · Gumroad 초안(공개 대기)', tone: 'green', pill: '초안 완료', cls: 'green' },
     { name: '경영기획팀', sub: '12월 목표·일정 초안 준비', tone: 'blue', pill: '신설', cls: 'green' },
     { name: '콘텐츠제작팀', sub: '크라우드픽 13종 PNG 변환 · 툴디용 50종 전처리 완료', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '품질관리팀', sub: '툴디 50종 검수 50/50 · 크라우드픽 5컷 규격 확인', tone: 'amber', pill: '가동 중', cls: 'green' },
-    { name: '상품운영팀', sub: 'Gumroad 8종 판매 중 · Adobe Stock 5종 In review · 크라우드픽 5/13 · 툴디 30종 심사', tone: 'blue', pill: '가동 중', cls: 'green' },
+    { name: '상품운영팀', sub: 'Gumroad 8종 판매 중 + DAY 02 초안 · Adobe Stock 5종 In review · 크라우드픽 5/13 · 툴디 30종 심사', tone: 'blue', pill: '가동 중', cls: 'green' },
     { name: '마케팅팀', sub: '인스타툰 재개 시 업로드 준비', tone: 'green', pill: '신설', cls: 'green' },
     { name: '경영지원팀', sub: 'Gumroad·Adobe Stock 정산 연결 완료 · W-8BEN 검증 · 라이선스 조건 정리', tone: 'gray', pill: '가동 중', cls: 'green' },
     { name: '지휘실', sub: '기린 · 총괄 비서 · 9개 팀 조율', tone: 'blue', pill: '가동 중', cls: 'green' }
