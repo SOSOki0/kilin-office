@@ -364,6 +364,23 @@
   .autonomy.in-detail .as-desc{font-size:11.3px}
   .autonomy.in-detail .auth-note{font-size:11px}
 
+  /* ── 접어 두기(구역·판매 목록) ────────────────────────── */
+  .agenda.archive li.done .itxt-main{color:#4a5069;text-decoration:none}
+  @media(max-width:560px){
+    #taskFilters{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:3px;scrollbar-width:none}
+    #taskFilters::-webkit-scrollbar{display:none}
+    #taskFilters .chip{flex:0 0 auto}
+  }
+  .fold{margin-top:12px;padding-top:10px;border-top:1px solid #f1f2f8}
+  .fold > summary{display:flex;align-items:center;gap:7px;list-style:none;cursor:pointer;
+    font-size:12px;font-weight:800;color:#8b90a3;padding:3px 0;transition:color .18s}
+  .fold > summary::-webkit-details-marker{display:none}
+  .fold > summary::before{content:'+';font-weight:800;color:#b4b9c9}
+  .fold[open] > summary::before{content:'–'}
+  .fold > summary:hover{color:#3d4358}
+  .fold > summary:focus-visible{outline:2px solid #9aa6ff;outline-offset:3px;border-radius:6px}
+  .fold .zones{margin-top:10px;padding-top:0;border-top:0}
+
   /* ── toast & footer ───────────────────────────────────── */
   .toast{
     position:fixed;left:50%;bottom:26px;z-index:80;transform:translate(-50%,16px);
@@ -466,26 +483,17 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.38</span>
-        <h2>DAY 03 별밤 꾸미기 요소 30종, Gumroad에 $8.99로 공개했어요</h2>
-        <p>소연님이 승인해 주신 대로 <b>「Midnight Celestial 30」을 Gumroad에 $8.99로 공개(Publish)</b>했고, 판매 페이지와 스토어프론트에서 <b>$8.99 판매 중</b>인 것까지 확인했어요(12/4 10:24). 이번 세트는 <b>손으로 짠 진짜 벡터 SVG 30종 + 투명 PNG 60종</b>이라 <b>AI 미사용</b> 표기가 됩니다. 이제 <b>Gumroad 판매 중 10종</b>(DAY 01·02·03 + 기본 7종)이에요. 남은 승인 안건은 <b>이미지 생성 크레딧 충전 여부</b> 하나예요 — 충전하면 다음 세트부터 AI 손그림 톤, 안 하면 벡터 노선으로 계속 갑니다. Adobe Stock(PNG 4건 미수락 · 벡터 1건 심사 중)과 Kling AI 구독 해지는 그대로 유지예요.</p>
+        <span class="badge">Workspace · v1.39</span>
+        <h2>DAY 03 별밤 요소 30종, Gumroad에 $8.99로 공개 완료</h2>
+        <p>판매 중 <b>10종</b> · 심사 중 <b>4곳</b> · 남은 결정은 <b>이미지 크레딧 충전 여부</b> 하나예요.</p>
       </div>
 
       <div class="chips">
         <button class="chip on" id="motionToggle" type="button" aria-pressed="true"><i class="mdot"></i>모션 ON</button>
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>가동 9팀 · 3개 포드</span>
-        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>크몽 심사 중</span>
-        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>툴디 30종 심사 중</span>
-        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>Adobe Stock 벡터 1건 심사 중 · PNG 4건 미수락</span>
-        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>Kling AI 구독 해지 · 갱신 중지</span>
-        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>크라우드픽 5컷 심사 중</span>
         <span class="chip"><i class="mdot" style="background:#3fb789"></i>Gumroad 10종 판매 중</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>DAY 01 꽃·식물 30종 판매 중</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>DAY 02 발렌타인 30종 판매 중</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>DAY 03 셀레스철 30종 판매 중 ($8.99)</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>Notion 연결</span>
-        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>인스타툰 보류</span>
-        <span class="chip">Lv.1 기린</span>
+        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>심사 중 4곳 · 크몽·툴디·크라우드픽·Adobe</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>결정 1건 · 이미지 크레딧</span>
       </div>
 
       <div class="office-grid">
@@ -525,15 +533,17 @@
             <span><i class="mdot" style="width:6px;height:6px"></i>탭해서 보기</span>
             <span>모션을 끄면 캐릭터도 멈춰요</span>
           </div>
-          <div class="zones">
-            <div><i class="mdot" style="background:#5c7cfa"></i><span><b>지휘실</b> · 뒤쪽 단상, 게스트 의자·티테이블</span></div>
-            <div><i class="mdot"></i><span><b>대회의실</b> · 왼쪽 유리방</span></div>
-            <div><i class="mdot" style="background:#b3b9c9"></i><span><b>라운지</b> · 오른쪽 소파 코너</span></div>
-            <div><i class="mdot" style="background:#3ddc97"></i><span><b>창작·디자인 포드</b> · 콘텐츠기획·콘텐츠제작 ↔ 디자인·품질관리 (4석)</span></div>
-            <div><i class="mdot" style="background:#e08a5a"></i><span><b>운영·상품·마케팅 포드</b> · 운영·상품운영 ↔ 마케팅 (3석)</span></div>
-            <div><i class="mdot" style="background:#5c7cfa"></i><span><b>경영 포드</b> · 경영기획 ↔ 경영지원 (2석)</span></div>
-            <div><i class="mdot" style="background:#c9cede"></i><span><b>복도</b> · 포드 사이 넓게 확보</span></div>
-          </div>
+          <details class="fold">
+            <summary>구역 배치 보기</summary>
+            <div class="zones">
+              <div><i class="mdot" style="background:#5c7cfa"></i><span><b>지휘실</b> · 뒤쪽 단상, 게스트 의자·티테이블</span></div>
+              <div><i class="mdot"></i><span><b>대회의실</b> · 왼쪽 유리방</span></div>
+              <div><i class="mdot" style="background:#b3b9c9"></i><span><b>라운지</b> · 오른쪽 소파 코너</span></div>
+              <div><i class="mdot" style="background:#3ddc97"></i><span><b>창작·디자인 포드</b> · 기획·제작 ↔ 디자인·품질 (4석)</span></div>
+              <div><i class="mdot" style="background:#e08a5a"></i><span><b>운영·상품·마케팅 포드</b> · 운영·상품운영 ↔ 마케팅 (3석)</span></div>
+              <div><i class="mdot" style="background:#5c7cfa"></i><span><b>경영 포드</b> · 경영기획 ↔ 경영지원 (2석)</span></div>
+            </div>
+          </details>
         </div>
 
         <div class="card detail" id="detail" aria-live="polite"></div>
@@ -547,8 +557,7 @@
           <h2>오늘의 브리핑</h2>
           <span class="count" id="todayLabel"></span>
         </div>
-        <p class="hint">끝난 안건은 내리고, 결정이나 확인이 남은 안건만 모았어요. 다 본 항목은 체크해 두세요.</p>
-        <p class="hint tiny" id="agendaRule">오늘 체크한 항목은 다음 날 자동으로 숨겨져요. 숨긴 안건은 ‘안건 체크 초기화’로 다시 볼 수 있어요.</p>
+        <p class="hint">결정·확인이 남은 안건만 모았어요. 체크한 항목은 다음 날 자동으로 숨겨지고, ‘안건 체크 초기화’로 다시 볼 수 있어요.</p>
         <ul class="agenda" id="agendaList"></ul>
         <p class="agenda-empty" id="agendaEmpty" hidden></p>
         <div class="progress-wrap">
@@ -572,9 +581,10 @@
       <div class="card">
         <div class="section-title">
           <h2>작업실</h2>
-          <span class="count" id="taskCount">0개</span>
+          <span class="count" id="taskCount">남은 0 · 완료 0</span>
         </div>
-        <p class="hint">파트별 작업 목록이에요. 끝난 일은 체크하면 현황에 그대로 반영돼요.</p>
+        <p class="hint">팀별로 남은 일만 모았어요. 끝낸 일은 <b>완료</b> 탭에 모여 있어요.</p>
+        <p class="hint tiny" id="taskNote"></p>
 
         <div class="chips" id="taskFilters" style="margin-top:14px">
           <button class="chip on" type="button" data-filter="all">전체</button>
@@ -627,142 +637,145 @@
 
       <div class="card">
         <div class="section-title">
-          <h2>MONG STUDIO 출시 현황</h2>
-          <span class="count">판매 중 4건 · 심사 3건 · 재선별 1건 · 대기 2건 · 보류 2건</span>
+                    <h2>MONG STUDIO 출시 현황</h2>
+          <span class="count">판매 4 · 심사 3 · 대기 2 · 보류 2</span>
         </div>
         <div style="margin-top:8px">
           <div class="part-row">
             <span class="ring tone-amber"></span>
-            <div class="pr-main"><b>크몽 #884265</b><span>몽 스튜디오 굿노트 다이어리 + 캐릭터 스티커 60종 · 승인 대기 중(영업일 7일 이내)</span></div>
+            <div class="pr-main"><b>크몽 #884265</b><span>굿노트 다이어리 + 캐릭터 스티커 60종 · 승인 대기(영업일 7일)</span></div>
             <span class="pill amber">심사 제출</span>
           </div>
           <div class="part-row">
             <span class="ring tone-amber"></span>
-            <div class="pr-main"><b>툴디 1차 30종</b><span>12/1 15:12 심사 요청 · AI 비트맵 23 + 벡터 요소 7 · 무료 등록(일반 브러시) · 심사 대기 30/30</span></div>
+            <div class="pr-main"><b>툴디 1차 30종</b><span>12/1 제출 · AI 23 + 벡터 7 · 심사 대기 30/30</span></div>
             <span class="pill amber">심사 대기</span>
           </div>
           <div class="part-row">
             <span class="ring tone-gray"></span>
-            <div class="pr-main"><b>툴디 2차 20종</b><span>31~50번 · 파일·태그 준비 완료, 1차 심사로 자리가 열리면 바로 업로드</span></div>
+            <div class="pr-main"><b>툴디 2차 20종</b><span>파일·태그 준비 완료 · 1차 심사 후 업로드</span></div>
             <span class="pill gray">대기</span>
           </div>
           <div class="part-row">
             <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Gumroad DAY 01 보태니컬 30</b><span>12/2 10:15 공개 · $8.99 판매 중 · 3000×3000 투명 PNG 30종 + 크롭본 · ZIP 2개(19.4MB) · 미리캔버스·툴디는 심사 슬롯 대기</span></div>
+            <div class="pr-main"><b>Gumroad DAY 01 보태니컬</b><span>12/2 공개 · $8.99 · 투명 PNG 30종</span></div>
             <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/pastel-botanical-30" target="_blank" rel="noopener">판매 중</a>
           </div>
           <div class="part-row">
             <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Gumroad DAY 02 발렌타인 30</b><span>12/3 오전 공개 · $8.99 판매 중 · 3000×3000 PNG 30 + 크롭 30 · ZIP 4개(52.9MB, 20MB 제한 분할) · 스토어프론트 최상단 노출 확인</span></div>
+            <div class="pr-main"><b>Gumroad DAY 02 발렌타인</b><span>12/3 공개 · $8.99 · PNG 30 + 크롭 30</span></div>
             <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/sweet-valentine-30" target="_blank" rel="noopener">판매 중</a>
           </div>
           <div class="part-row">
             <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Gumroad DAY 03 셀레스철 30</b><span>12/4 10:24 공개 · $8.99 판매 중 · 진짜 벡터 SVG 30 + 투명 PNG 60(3000px) · ZIP 5개(28.4MB) · AI 미사용 · 미리캔버스·툴디는 심사 슬롯 대기</span></div>
+            <div class="pr-main"><b>Gumroad DAY 03 셀레스철</b><span>12/4 공개 · $8.99 · 벡터 SVG 30 + PNG 60</span></div>
             <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/midnight-celestial-30" target="_blank" rel="noopener">판매 중</a>
           </div>
           <div class="part-row">
             <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Gumroad 7종 (영문)</b><span>12/1 16:26 공개 완료 · 판매 중 · 무료 $0+ 1 + $7.99 5 + 번들 $19.99(Part1+Part2) · 정산 계좌 연결 · 로고·정사각 썸네일 7종 적용</span></div>
+            <div class="pr-main"><b>Gumroad 7종 (영문)</b><span>12/1 공개 · 무료 1 + $7.99 5 + 번들 $19.99</span></div>
             <span class="pill green">판매 중</span>
           </div>
           <div class="part-row">
             <span class="ring tone-amber"></span>
-            <div class="pr-main"><b>크라우드픽 1차 5컷</b><span>12/1 17:21 심사 제출 · 화살표·밑줄 구분선·사각 프레임·눈송이·전통문양 원형 프레임 · AI 미사용 순수 벡터 · PNG ￦1,000 고정 · 평균 10~14일</span></div>
-            <span class="pill amber">심사 중 5/13</span>
+            <div class="pr-main"><b>크라우드픽 1차 5컷</b><span>12/1 제출 · 순수 벡터 · 심사 중 5/13</span></div>
+            <span class="pill amber">심사 중</span>
           </div>
           <div class="part-row">
             <span class="ring tone-amber"></span>
-            <div class="pr-main"><b>Adobe Stock 샘플 5종</b><span>12/4 결과 · PNG 4건 Quality Issues 미수락(헤드폰·화장품·피오니·수국 · 초점 흐림·경계 노이즈) · 사각 프레임 벡터 1건(#2266503100)만 In review · 다음: 벡터 결과 확인 후 재선별·재도전</span></div>
+            <div class="pr-main"><b>Adobe Stock 5종</b><span>PNG 4건 미수락 · 벡터 1건 In review</span></div>
             <span class="pill amber">미수락 4 · 심사 1</span>
           </div>
           <div class="part-row">
             <span class="ring tone-gray"></span>
-            <div class="pr-main"><b>크라우드픽 2차 8컷</b><span>나머지 8종 · 2,500px 투명 PNG 준비 완료, 1차 심사가 끝나면 같은 방식으로 업로드</span></div>
+            <div class="pr-main"><b>크라우드픽 2차 8컷</b><span>준비 완료 · 1차 심사 후 업로드</span></div>
             <span class="pill gray">대기</span>
           </div>
           <div class="part-row">
             <span class="ring tone-green"></span>
-            <div class="pr-main"><b>3단 패키지</b><span>STANDARD 9,000원 · DELUXE 12,000원 · PREMIUM 18,000원 (소규모 상업용 연 300개)</span></div>
+            <div class="pr-main"><b>3단 패키지</b><span>9,000 / 12,000 / 18,000원 (상업용 연 300개)</span></div>
             <span class="pill green">가격 확정</span>
           </div>
           <div class="part-row">
             <span class="ring tone-gray"></span>
-            <div class="pr-main"><b>일본 BOOTH</b><span>소연님 요청으로 출시 보류 · 일본어판 7종은 준비 완료</span></div>
+            <div class="pr-main"><b>일본 BOOTH</b><span>소연님 요청으로 보류 · 일본어판 준비 완료</span></div>
             <span class="pill gray">보류</span>
           </div>
           <div class="part-row">
             <span class="ring tone-gray"></span>
-            <div class="pr-main"><b>MONG 인스타툰 5편</b><span>11/30 오후 EP.01 v2 확인 후 보류 · 콘티·30장·템플릿 3종 보관 중</span></div>
+            <div class="pr-main"><b>MONG 인스타툰 5편</b><span>EP.01 v2 확인 후 보류 · 콘티·30장 보관</span></div>
             <span class="pill gray">보류</span>
           </div>
         </div>
-        <p class="hint">심사 중에는 수정할 수 없어서, 승인되거나 반려되면 알려 드릴게요. Adobe Stock은 PNG 4건이 Quality Issues로 돌아오고 벡터 1건만 In review예요 — 반려 사유가 초점·경계 품질이라 8주를 더 기다리지 않고, 3,000px 원본에서 통과 가능한 컷만 골라 다시 낼게요. 툴디는 오늘 업로드 한도(30/30)가 차 있어서, 1차 심사로 자리가 나는 만큼 2차 20종을 올립니다. 크라우드픽도 첫 업로드가 5컷까지라, 1차 심사가 끝나야 나머지 8컷을 올릴 수 있어요.</p>
+        <p class="hint">심사 중에는 수정할 수 없어요. 결과가 나오면 알려 드릴게요.</p>
       </div>
 
       <div class="card">
         <div class="section-title">
-          <h2>Gumroad 스토어 · 판매 중 10종</h2>
-          <span class="count">12/4 DAY 03 셀레스철 공개 · 판매 중 10종 · 승인 대기 0</span>
+                    <h2>Gumroad 스토어</h2>
+          <span class="count">판매 중 10종 · 12/4 DAY 03 공개</span>
         </div>
         <div class="part-row">
           <span class="ring tone-green"></span>
-          <div class="pr-main"><b>MONG STUDIO 스토어</b><span>sunbeam150.gumroad.com · 정산 계좌(IBKOKRSE · ••••1017, KRW) 연결 완료</span></div>
+          <div class="pr-main"><b>MONG STUDIO 스토어</b><span>sunbeam150.gumroad.com · 정산 계좌 연결 완료</span></div>
           <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/" target="_blank" rel="noopener">스토어 열기</a>
         </div>
-        <div style="margin-top:4px">
-          <div class="part-row">
-            <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Midnight Celestial 30 — Night Sky Vector Elements</b><span>별밤 꾸미기 요소 30종 (벡터 SVG 30 + 투명 PNG 60) · 12/4 10:24 공개 · AI 미사용</span></div>
-            <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/midnight-celestial-30" target="_blank" rel="noopener">$8.99</a>
+        <details class="fold">
+          <summary>판매 상품 10종 보기</summary>
+          <div style="margin-top:2px">
+            <div class="part-row">
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>Midnight Celestial 30</b><span>별밤 요소 30종 · SVG 30 + PNG 60 · AI 미사용</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/midnight-celestial-30" target="_blank" rel="noopener">$8.99</a>
+            </div>
+            <div class="part-row">
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>Sweet Valentine 30</b><span>발렌타인 30종 · PNG 3000px + 크롭</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/sweet-valentine-30" target="_blank" rel="noopener">$8.99</a>
+            </div>
+            <div class="part-row">
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>Pastel Botanical 30</b><span>꽃·식물 30종 · PNG 3000px + 크롭</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/pastel-botanical-30" target="_blank" rel="noopener">$8.99</a>
+            </div>
+            <div class="part-row">
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>Free Cozy Sample Pack</b><span>손그림 5종 · PNG + SVG · $0+</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/cozy-sample-pack" target="_blank" rel="noopener">열기</a>
+            </div>
+            <div class="part-row">
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>New Year 2027 Clip Art</b><span>새해 요소 10종 · PNG + SVG</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/new-year-2027-clipart" target="_blank" rel="noopener">$7.99</a>
+            </div>
+            <div class="part-row">
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>Cozy Winter Clip Art</b><span>겨울 요소 10종 · PNG + SVG</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/cozy-winter-clipart" target="_blank" rel="noopener">$7.99</a>
+            </div>
+            <div class="part-row">
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>Christmas Clip Art</b><span>크리스마스 요소 10종 · PNG</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/christmas-clipart" target="_blank" rel="noopener">$7.99</a>
+            </div>
+            <div class="part-row">
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>Everyday Objects Clip Art</b><span>일상 소품 10종 · PNG</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/everyday-objects-clipart" target="_blank" rel="noopener">$7.99</a>
+            </div>
+            <div class="part-row">
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>Hand-Drawn Borders &amp; Frames</b><span>장식 선 10종 · SVG + PNG</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/hand-drawn-borders-frames" target="_blank" rel="noopener">$7.99</a>
+            </div>
+            <div class="part-row">
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>50 Cozy Hand-drawn Elements Bundle</b><span>전체 50종 번들 · 다운로드 2개</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/cozy-clipart-bundle" target="_blank" rel="noopener">$19.99</a>
+            </div>
           </div>
-          <div class="part-row">
-            <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Sweet Valentine 30 — Vintage Valentine Clipart</b><span>발렌타인 요소 30종 (투명 PNG 3000px 정사각 + 크롭) · 12/3 오전 공개</span></div>
-            <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/sweet-valentine-30" target="_blank" rel="noopener">$8.99</a>
-          </div>
-          <div class="part-row">
-            <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Pastel Botanical · 30 Flower &amp; Plant Clip Art</b><span>꽃·식물 30종 (투명 PNG 3000px 정사각 + 크롭) · 12/2 10:15 공개</span></div>
-            <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/pastel-botanical-30" target="_blank" rel="noopener">$8.99</a>
-          </div>
-          <div class="part-row">
-            <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Free Cozy Sample Pack</b><span>손그림 요소 5종 (PNG + SVG) · $0+ 원하는 값 결제</span></div>
-            <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/cozy-sample-pack" target="_blank" rel="noopener">열기</a>
-          </div>
-          <div class="part-row">
-            <span class="ring tone-green"></span>
-            <div class="pr-main"><b>New Year 2027 Clip Art</b><span>2027 새해 요소 10종 (PNG + SVG)</span></div>
-            <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/new-year-2027-clipart" target="_blank" rel="noopener">$7.99</a>
-          </div>
-          <div class="part-row">
-            <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Cozy Winter Clip Art</b><span>겨울 요소 10종 (PNG + SVG)</span></div>
-            <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/cozy-winter-clipart" target="_blank" rel="noopener">$7.99</a>
-          </div>
-          <div class="part-row">
-            <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Christmas Clip Art</b><span>크리스마스 요소 10종 (PNG)</span></div>
-            <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/christmas-clipart" target="_blank" rel="noopener">$7.99</a>
-          </div>
-          <div class="part-row">
-            <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Everyday Objects Clip Art</b><span>일상 소품 10종 (PNG)</span></div>
-            <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/everyday-objects-clipart" target="_blank" rel="noopener">$7.99</a>
-          </div>
-          <div class="part-row">
-            <span class="ring tone-green"></span>
-            <div class="pr-main"><b>Hand-Drawn Borders &amp; Frames</b><span>장식 선 요소 10종 (SVG + PNG)</span></div>
-            <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/hand-drawn-borders-frames" target="_blank" rel="noopener">$7.99</a>
-          </div>
-          <div class="part-row">
-            <span class="ring tone-green"></span>
-            <div class="pr-main"><b>50 Cozy Hand-drawn Elements Bundle</b><span>전체 50종 번들 (PNG + SVG) · 다운로드 2개(Part 1+2)</span></div>
-            <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/cozy-clipart-bundle" target="_blank" rel="noopener">$19.99</a>
-          </div>
-        </div>
-        <p class="hint">한국에서 열면 환산 금액(₩11,929 · ₩10,602 · ₩26,524 · ₩0+)으로 보여요. 프로필은 MONG STUDIO 로고로, 상품 카드는 800×800 정사각 썸네일로 바꿔서 16:9 커버가 잘리던 문제도 정리했어요. 아직 판매 0건이라 Gumroad Discover 노출은 판매 1건 + Risk Review 뒤에 열립니다.</p>
+        </details>
+        <p class="hint">한국에서는 ₩11,929 · ₩10,602 · ₩26,524로 보여요. 판매 0건이라 Discover 노출은 판매 1건 뒤에 열려요.</p>
       </div>
 
       <div class="card">
@@ -803,7 +816,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.38</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.39</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -832,100 +845,102 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 39;
+  var DATA_VERSION = 40;
   var DEFAULT_TASKS = [
-    { id: 't1', part: '운영팀', text: '쿠팡 리뷰 23건 작성·등록', done: true },
-    { id: 't2', part: '운영팀', text: '쿠팡 작성 가능한 리뷰 0건 확인', done: true },
-    { id: 't3', part: '운영팀', text: '빅쏘 맥세이프 케이스 리뷰 작성', done: true },
-    { id: 't4', part: '운영팀', text: 'L2 퀵그립 밀대 리뷰 작성', done: true },
-    { id: 't5', part: '운영팀', text: '네이버 캘린더 연결', done: true },
-    { id: 't9', part: '운영팀', text: '아이폰 걸음 수 연결', done: true },
-    { id: 't12', part: '운영팀', text: '아이폰 미리 알림 연동', done: true },
-    { id: 't7', part: '운영팀', text: 'Gmail 연결', done: true },
-    { id: 't13', part: '운영팀', text: 'Gmail 광고·프로모션 6,888통 휴지통 정리 (중요 메일 112건 보존)', done: true },
-    { id: 't14', part: '운영팀', text: '네이버 메일 연결 및 광고·프로모션 4,831건 휴지통 정리 완료', done: true },
-    { id: 't6', part: '운영팀', text: 'Google 캘린더 연결', done: true },
-    { id: 't8', part: '운영팀', text: '네이버페이 +350원 적립 확인', done: true },
-    { id: 't30', part: '운영팀', text: '다이소몰 리뷰 72건 작성·등록 (별점 + 텍스트 후기)', done: true },
-    { id: 't31', part: '운영팀', text: '다이소몰 작성 가능한 리뷰 0건 확인', done: true },
-    { id: 't32', part: '운영팀', text: '다이소몰 리뷰 포인트 적립 완료 — 702P 확인 · 다이소몰 770P (매장 694P · 유효기간 2027-06-01)', done: true },
-    { id: 't15', part: '디자인팀', text: '기린 지휘실 3D 미니어처 캐릭터 시안 제작 완료', done: true },
-    { id: 't16', part: '디자인팀', text: '기린 비서실 대시보드 UI 테마 및 반응형 레이아웃 구축', done: true },
-    { id: 't17', part: '디자인팀', text: '디자인팀 파트 신설 · 오피스 핀·현황 목록 반영', done: true },
-    { id: 't18', part: '디자인팀', text: '아이콘 세트·레퍼런스 정리, AI 크리에이티브 툴 현황 점검', done: false },
-    { id: 't19', part: '디자인팀', text: 'MONG STUDIO 굿노트 다이어리 + 캐릭터 스티커 60종 상품 패키징', done: true },
-    { id: 't20', part: '디자인팀', text: '크몽 서비스 #884265 심사 제출 완료 (승인 대기 · 영업일 7일 이내)', done: true },
-    { id: 't21', part: '디자인팀', text: '3단 패키지 확정 — STANDARD 9,000 / DELUXE 12,000 / PREMIUM 18,000원 (상업용 연 300개)', done: true },
-    { id: 't22', part: '디자인팀', text: '일본 BOOTH 출시 보류 (소연님 요청 · 일본어판은 준비 완료)', done: true },
-    { id: 't23', part: '디자인팀', text: '크몽 승인 결과 확인 · 승인되면 판매 시작', done: false },
-    { id: 't28', part: '디자인팀', text: '디자인팀 책상 세팅 · 모니터·태블릿·색상 팔레트', done: true },
-    { id: 't37', part: '디자인팀', text: '인스타툰 카드뉴스 30장(1080×1350) + 재사용 템플릿 3종 제작 완료', done: true },
-    { id: 't40', part: '디자인팀', text: '인스타툰 EP.01 6장 상황별 새 일러스트(v2) 완성 · 1080×1350 · 해부 오류 0건', done: true },
-    { id: 't24', part: '콘텐츠기획팀', text: '기획팀 → 콘텐츠기획팀으로 이름 변경 · 캐릭터 세계관·콘텐츠 소재 담당', done: true },
-    { id: 't25', part: '콘텐츠기획팀', text: '디지털 상품 시장조사 30개 아이디어 · 상위 5개 선정', done: true },
-    { id: 't26', part: '콘텐츠기획팀', text: 'BOOTH·크몽 정책·경쟁가·수익·홍보 30일 관리표 작성', done: true },
-    { id: 't27', part: '콘텐츠기획팀', text: '다음 상품 기획안 정리 · 콘텐츠제작팀에 전달', done: false },
-    { id: 't36', part: '콘텐츠기획팀', text: '인스타툰 「MONG : 몽글몽글한 우리」 5편 콘티·캡션·해시태그 완성 (EP.01~05)', done: true },
-    { id: 't38', part: '콘텐츠기획팀', text: '인스타툰 5편·소개 카드 4장은 11/30 오후 EP.01 v2 확인 후 보류로 정리', done: true },
-    { id: 't29', part: '지휘실', text: '오피스 캐릭터를 동물 모자 쓴 사람으로 개편', done: true },
-    { id: 't33', part: '지휘실', text: '오피스 공간 확장 · 6개 구역 전체 재배치 (복도·여백 확보)', done: true },
-    { id: 't34', part: '지휘실', text: '운영 3석과 기획·디자인팀이 서로 마주 보게 재배치 (v1.17)', done: true },
-    { id: 't35', part: '지휘실', text: '다섯 자리 책상을 지휘실 쪽으로 조금 당기고 오피스 핀 8개를 책상 위 정확한 좌표로 재정렬 (v1.18)', done: true },
-    { id: 't39', part: '지휘실', text: 'Notion(소연 김의 Notion) 연결 · 개인 홈 › 🦒 기린 비서실 · 대화 및 업무 정리 페이지 생성', done: true },
-    { id: 't41', part: '지휘실', text: '오피스를 9개 팀 체계로 개편 · 팀마다 책상과 동물 모자 캐릭터 9명 배치 (v1.22)', done: true },
-    { id: 't42', part: '지휘실', text: '오피스 공간 확대 · 핀 12개 좌표 재정렬 (데스크톱·모바일 겹침 0건)', done: true },
-    { id: 't43', part: '경영기획팀', text: '경영기획팀 신설 · 사업계획·목표·일정 관리 담당', done: true },
-    { id: 't44', part: '콘텐츠제작팀', text: '콘텐츠제작팀 신설 · 드로잉·채색·파일 제작 담당', done: true },
-    { id: 't45', part: '품질관리팀', text: '품질관리팀 신설 · 검수·제출 규격 담당', done: true },
-    { id: 't46', part: '상품운영팀', text: '상품운영팀 신설 · 키워드·플랫폼 등록·심사 담당', done: true },
-    { id: 't47', part: '마케팅팀', text: '마케팅팀 신설 · SNS·브랜드 이미지 담당', done: true },
-    { id: 't48', part: '경영지원팀', text: '경영지원팀 신설 · 매출·정산·라이선스 담당', done: true },
-    { id: 't49', part: '운영팀', text: '다음 구매 건 리뷰 준비 (쿠팡·다이소몰·네이버페이 구매 내역 확인)', done: false },
-    { id: 't50', part: '경영기획팀', text: '12월 목표·일정 초안 정리 · 지휘실 보고', done: false },
-    { id: 't51', part: '콘텐츠제작팀', text: '굿노트 다이어리 표지·캐릭터 스티커 이미지 제작', done: false },
-    { id: 't52', part: '품질관리팀', text: '검수 기준표(해상도·오탈자·제출 규격) 확정', done: false },
-    { id: 't53', part: '상품운영팀', text: '크몽 #884265 승인 결과 확인 · 승인되면 판매 시작', done: false },
-    { id: 't54', part: '마케팅팀', text: '인스타툰 재개 시 업로드 순서·해시태그 확정', done: false },
-    { id: 't55', part: '경영지원팀', text: '라이선스·정산 조건표 정리', done: false },
-    { id: 't56', part: '지휘실', text: '비슷한 팀끼리 마주 보는 3개 협업 포드로 책상 재배치 · 오피스 그림 새로 제작 (v1.23)', done: true },
-    { id: 't57', part: '지휘실', text: '캐릭터 숨쉬기·타이핑 모션과 자리에서 일어나 걷는 움직임 구현 (v1.24)', done: true },
-    { id: 't58', part: '지휘실', text: '아이폰 홈 화면 웹앱(PWA) 설정 — 전체 화면·기린 아이콘 (v1.24)', done: true },
-    { id: 't59', part: '지휘실', text: '핀 12개 초록 점은 그대로 두고 이름표만 옮겨 캐릭터 얼굴 가림 0건 · 이름표 겹침 0건 (v1.25)', done: true },
-    { id: 't60', part: '상품운영팀', text: '툴디 크리에이터 등록 완료 — 활동명 MONGSTUDIO · IBK기업은행 계좌 등록 확인', done: true },
-    { id: 't61', part: '콘텐츠제작팀', text: '툴디용 50종 여백 전처리 완료 — PNG 37 + SVG 13 · 규격 검사 50/50 통과', done: true },
-    { id: 't62', part: '상품운영팀', text: '툴디 1차 30종 심사 제출 완료 (12/1 15:12 · AI 비트맵 23 + 벡터 요소 7 · 무료 등록)', done: true },
-    { id: 't63', part: '상품운영팀', text: '툴디 1차 심사 결과 확인 · 자리가 나면 2차 20종(31~50번) 업로드', done: false },
-    { id: 't64', part: '상품운영팀', text: 'Gumroad 계정 개설·프로필 세팅 완료 — MONG STUDIO · 스토어 sunbeam150.gumroad.com', done: true },
-    { id: 't65', part: '콘텐츠제작팀', text: 'Gumroad 영문 50종 번들 패키지 제작 — 판매용 ZIP 7종 + 1280×720 커버 7장 + 영문 카탈로그', done: true },
-    { id: 't66', part: '상품운영팀', text: 'Gumroad 7개 상품 초안(Draft) 업로드 완료 — 무료 $0+ 1 · $7.99 5 · 번들 $19.99', done: true },
-    { id: 't67', part: '경영지원팀', text: 'Gumroad 정산(Stripe KYC) 연결·7종 Publish 완료 — 판매 중 (sunbeam150.gumroad.com)', done: true },
-    { id: 't68', part: '마케팅팀', text: 'Gumroad 무료 샘플팩 배포(SNS·Pinterest) — 외부 공개는 소연님 승인 후', done: false },
-    { id: 't69', part: '상품운영팀', text: '크라우드픽 계정·작가 신청(STEP.3) 완료 — MONG STUDIO · kms***@gmail.com', done: true },
-    { id: 't70', part: '콘텐츠제작팀', text: '크라우드픽용 순수 벡터 13종 2,500px 투명 PNG 변환 완료 — AI 미사용 · 합계 1.62MB', done: true },
-    { id: 't71', part: '상품운영팀', text: '크라우드픽 1차 5컷 업로드·심사 제출 완료 (12/1 17:21 · PNG ￦1,000 고정 · 심사 중 5/13)', done: true },
-    { id: 't72', part: '상품운영팀', text: '크라우드픽 1차 심사 결과 확인 · 승인되면 2차 8컷 업로드', done: false },
-    { id: 't73', part: '디자인팀', text: 'Gumroad 프로필 로고(MONG STUDIO)·800×800 정사각 썸네일 7종 적용 — 7종 모두 판매 중 유지', done: true },
-    { id: 't74', part: '디자인팀', text: 'MONG STUDIO DAY 01 꽃·식물 30종 제작 — 파스텔 보태니컬 Vol.01 · QA PASS 30/30 (12/2 09:00)', done: true },
-    { id: 't75', part: '상품운영팀', text: 'Gumroad "Pastel Botanical 30" 공개(Publish) 완료 — $8.99 판매 중 · ZIP 2개 · sunbeam150.gumroad.com/l/pastel-botanical-30', done: true },
-    { id: 't76', part: '상품운영팀', text: '미리캔버스·툴디 30종 메타데이터 CSV 준비 — 심사 한도로 업로드 대기', done: false },
-    { id: 't77', part: '경영지원팀', text: 'Adobe Stock 기여자 정산·세금 등록 완료 — PayPal(kms***@gmail.com) Connected · W-8BEN 검증 완료(2029-12-31 만료)', done: true },
-    { id: 't78', part: '상품운영팀', text: 'Adobe Stock 샘플 5종 심사 제출 완료 (12/2 22:16 · 사각 프레임 SVG + 헤드폰·화장품·피오니·수국 PNG · 전부 In review · New 탭 0건)', done: true },
-    { id: 't79', part: '상품운영팀', text: 'Adobe Stock 샘플 5종 심사 결과 확인 — PNG 4건 Quality Issues 미수락 · 벡터 1건 In review (12/4)', done: true },
-    { id: 't80', part: '디자인팀', text: 'MONG STUDIO DAY 02 계절·시즌 30종 제작 — 스위트 발렌타인 Vol.02 · QA PASS 30/30 (12/3 09:00)', done: true },
-    { id: 't81', part: '품질관리팀', text: 'DAY 02 60파일 전수 검수 — 순백·금지색 0px · 중복 0/435쌍 · 026 재작업 후 PASS', done: true },
-    { id: 't82', part: '상품운영팀', text: 'Gumroad DAY 02 「Sweet Valentine 30」 초안 저장 ($8.99 · ZIP 4개 52.9MB · 태그 10개)', done: true },
-    { id: 't83', part: '상품운영팀', text: 'Gumroad DAY 02 「Sweet Valentine 30」 공개(Publish) 완료(12/3 오전) — $8.99 판매 중 · sunbeam150.gumroad.com/l/sweet-valentine-30', done: true },
-    { id: 't84', part: '상품운영팀', text: 'Adobe Stock 벡터 1건(mong_vec_dc08_frame.svg #2266503100) 심사 결과 확인', done: false },
-    { id: 't85', part: '품질관리팀', text: 'Adobe Stock 미수락 PNG 4건 원본 재점검 — 초점 흐림·경계 아티팩트 원인 확인 후 통과 컷만 재선별', done: false },
-    { id: 't86', part: '경영지원팀', text: 'Kling AI 스탠다드 월간 구독(₩14,000) 해지 — 소연님 직접 해지 · 자동 갱신 중지 · 환불 요청 없음', done: true },
-    { id: 't87', part: '디자인팀', text: 'MONG STUDIO DAY 03 꾸미기 요소 30종 제작 — 미드나이트 셀레스철 Vol.03 · 벡터 SVG 30 + PNG 60 · QA PASS 30/30 (12/4 09:00)', done: true },
-    { id: 't88', part: '콘텐츠제작팀', text: '이미지 생성 크레딧 소진(429) 확인 — 유료 결제 없이 진짜 벡터(SVG) 제작 노선으로 전환 · 이 세트는 AI 미사용', done: true },
-    { id: 't89', part: '품질관리팀', text: 'DAY 03 90파일 전수 검수 — 순백·금지색 0px · 할로 0 · 018·023 재작업 후 PASS', done: true },
-    { id: 't90', part: '상품운영팀', text: 'Gumroad DAY 03 「Midnight Celestial 30」 비공개 초안 저장 ($8.99 · ZIP 5개 29.8MB · 태그 10개 · AI 미사용 표기)', done: true },
-    { id: 't91', part: '상품운영팀', text: 'Gumroad DAY 03 「Midnight Celestial 30」 공개(Publish) 완료(12/4 10:24) — $8.99 판매 중 · sunbeam150.gumroad.com/l/midnight-celestial-30', done: true },
-    { id: 't92', part: '운영팀', text: '미리캔버스·툴디 DAY 03 크롭 PNG·SVG·메타데이터 CSV 준비 — 심사 슬롯이 열리면 업로드', done: false },
-    { id: 't93', part: '경영지원팀', text: '이미지 생성 크레딧 충전 여부 결정 — 다음 세트(DAY 04 음식·카페)의 제작 방식이 갈린다', done: false }
-  ];
+    ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
+    ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
+    ['t3','운영팀','빅쏘 맥세이프 케이스 리뷰 작성','2026-11-29'],
+    ['t4','운영팀','L2 퀵그립 밀대 리뷰 작성','2026-11-29'],
+    ['t5','운영팀','네이버 캘린더 연결','2026-11-29'],
+    ['t9','운영팀','아이폰 걸음 수 연결','2026-11-29'],
+    ['t12','운영팀','아이폰 미리 알림 연동','2026-11-29'],
+    ['t7','운영팀','Gmail 연결','2026-11-29'],
+    ['t13','운영팀','Gmail 광고·프로모션 6,888통 휴지통 정리 (중요 메일 112건 보존)','2026-11-29'],
+    ['t14','운영팀','네이버 메일 연결 및 광고·프로모션 4,831건 휴지통 정리 완료','2026-11-29'],
+    ['t6','운영팀','Google 캘린더 연결','2026-11-29'],
+    ['t8','운영팀','네이버페이 +350원 적립 확인','2026-11-29'],
+    ['t30','운영팀','다이소몰 리뷰 72건 작성·등록 (별점 + 텍스트 후기)','2026-11-30'],
+    ['t31','운영팀','다이소몰 작성 가능한 리뷰 0건 확인','2026-11-30'],
+    ['t32','운영팀','다이소몰 리뷰 포인트 적립 완료 — 702P 확인 · 다이소몰 770P (매장 694P · 유효기간 2027-06-01)','2026-12-01'],
+    ['t15','디자인팀','기린 지휘실 3D 미니어처 캐릭터 시안 제작 완료','2026-11-30'],
+    ['t16','디자인팀','기린 비서실 대시보드 UI 테마 및 반응형 레이아웃 구축','2026-11-29'],
+    ['t17','디자인팀','디자인팀 파트 신설 · 오피스 핀·현황 목록 반영','2026-11-29'],
+    ['t18','디자인팀','아이콘 세트·레퍼런스 정리, AI 크리에이티브 툴 현황 점검','2026-11-30'],
+    ['t19','디자인팀','MONG STUDIO 굿노트 다이어리 + 캐릭터 스티커 60종 상품 패키징','2026-11-29'],
+    ['t20','디자인팀','크몽 서비스 #884265 심사 제출 완료 (승인 대기 · 영업일 7일 이내)','2026-11-29'],
+    ['t21','디자인팀','3단 패키지 확정 — STANDARD 9,000 / DELUXE 12,000 / PREMIUM 18,000원 (상업용 연 300개)','2026-11-29'],
+    ['t22','디자인팀','일본 BOOTH 출시 보류 (소연님 요청 · 일본어판은 준비 완료)','2026-11-29'],
+    ['t23','디자인팀','크몽 승인 결과 확인 · 승인되면 판매 시작',null],
+    ['t28','디자인팀','디자인팀 책상 세팅 · 모니터·태블릿·색상 팔레트','2026-11-30'],
+    ['t37','디자인팀','인스타툰 카드뉴스 30장(1080×1350) + 재사용 템플릿 3종 제작 완료','2026-11-30'],
+    ['t40','디자인팀','인스타툰 EP.01 6장 상황별 새 일러스트(v2) 완성 · 1080×1350 · 해부 오류 0건','2026-11-30'],
+    ['t24','콘텐츠기획팀','기획팀 → 콘텐츠기획팀으로 이름 변경 · 캐릭터 세계관·콘텐츠 소재 담당','2026-11-30'],
+    ['t25','콘텐츠기획팀','디지털 상품 시장조사 30개 아이디어 · 상위 5개 선정','2026-11-29'],
+    ['t26','콘텐츠기획팀','BOOTH·크몽 정책·경쟁가·수익·홍보 30일 관리표 작성','2026-11-29'],
+    ['t27','콘텐츠기획팀','다음 상품 기획안 정리 · 콘텐츠제작팀에 전달',null],
+    ['t36','콘텐츠기획팀','인스타툰 「MONG : 몽글몽글한 우리」 5편 콘티·캡션·해시태그 완성 (EP.01~05)','2026-11-30'],
+    ['t38','콘텐츠기획팀','인스타툰 5편·소개 카드 4장은 11/30 오후 EP.01 v2 확인 후 보류로 정리','2026-11-30'],
+    ['t29','지휘실','오피스 캐릭터를 동물 모자 쓴 사람으로 개편','2026-11-30'],
+    ['t33','지휘실','오피스 공간 확장 · 6개 구역 전체 재배치 (복도·여백 확보)','2026-11-30'],
+    ['t34','지휘실','운영 3석과 기획·디자인팀이 서로 마주 보게 재배치 (v1.17)','2026-11-30'],
+    ['t35','지휘실','다섯 자리 책상을 지휘실 쪽으로 조금 당기고 오피스 핀 8개를 책상 위 정확한 좌표로 재정렬 (v1.18)','2026-11-30'],
+    ['t39','지휘실','Notion(소연 김의 Notion) 연결 · 개인 홈 › 🦒 기린 비서실 · 대화 및 업무 정리 페이지 생성','2026-11-29'],
+    ['t41','지휘실','오피스를 9개 팀 체계로 개편 · 팀마다 책상과 동물 모자 캐릭터 9명 배치 (v1.22)','2026-11-30'],
+    ['t42','지휘실','오피스 공간 확대 · 핀 12개 좌표 재정렬 (데스크톱·모바일 겹침 0건)','2026-11-30'],
+    ['t43','경영기획팀','경영기획팀 신설 · 사업계획·목표·일정 관리 담당','2026-11-30'],
+    ['t44','콘텐츠제작팀','콘텐츠제작팀 신설 · 드로잉·채색·파일 제작 담당','2026-11-30'],
+    ['t45','품질관리팀','품질관리팀 신설 · 검수·제출 규격 담당','2026-11-30'],
+    ['t46','상품운영팀','상품운영팀 신설 · 키워드·플랫폼 등록·심사 담당','2026-11-30'],
+    ['t47','마케팅팀','마케팅팀 신설 · SNS·브랜드 이미지 담당','2026-11-30'],
+    ['t48','경영지원팀','경영지원팀 신설 · 매출·정산·라이선스 담당','2026-11-30'],
+    ['t49','운영팀','다음 구매 건 리뷰 준비 (쿠팡·다이소몰·네이버페이 구매 내역 확인)',null],
+    ['t50','경영기획팀','12월 목표·일정 초안 정리 · 지휘실 보고',null],
+    ['t51','콘텐츠제작팀','굿노트 다이어리 표지·캐릭터 스티커 이미지 제작','2026-11-29'],
+    ['t52','품질관리팀','검수 기준표(해상도·오탈자·제출 규격) 확정','2026-12-01'],
+    ['t53','상품운영팀','크몽 #884265 승인 결과 확인 · 승인되면 판매 시작',null],
+    ['t54','마케팅팀','인스타툰 재개 시 업로드 순서·해시태그 확정',null],
+    ['t55','경영지원팀','라이선스·정산 조건표 정리','2026-11-29'],
+    ['t56','지휘실','비슷한 팀끼리 마주 보는 3개 협업 포드로 책상 재배치 · 오피스 그림 새로 제작 (v1.23)','2026-11-30'],
+    ['t57','지휘실','캐릭터 숨쉬기·타이핑 모션과 자리에서 일어나 걷는 움직임 구현 (v1.24)','2026-12-01'],
+    ['t58','지휘실','아이폰 홈 화면 웹앱(PWA) 설정 — 전체 화면·기린 아이콘 (v1.24)','2026-12-01'],
+    ['t59','지휘실','핀 12개 초록 점은 그대로 두고 이름표만 옮겨 캐릭터 얼굴 가림 0건 · 이름표 겹침 0건 (v1.25)','2026-12-01'],
+    ['t60','상품운영팀','툴디 크리에이터 등록 완료 — 활동명 MONGSTUDIO · IBK기업은행 계좌 등록 확인','2026-12-01'],
+    ['t61','콘텐츠제작팀','툴디용 50종 여백 전처리 완료 — PNG 37 + SVG 13 · 규격 검사 50/50 통과','2026-12-01'],
+    ['t62','상품운영팀','툴디 1차 30종 심사 제출 완료 (12/1 15:12 · AI 비트맵 23 + 벡터 요소 7 · 무료 등록)','2026-12-01'],
+    ['t63','상품운영팀','툴디 1차 심사 결과 확인 · 자리가 나면 2차 20종(31~50번) 업로드',null],
+    ['t64','상품운영팀','Gumroad 계정 개설·프로필 세팅 완료 — MONG STUDIO · 스토어 sunbeam150.gumroad.com','2026-12-01'],
+    ['t65','콘텐츠제작팀','Gumroad 영문 50종 번들 패키지 제작 — 판매용 ZIP 7종 + 1280×720 커버 7장 + 영문 카탈로그','2026-12-01'],
+    ['t66','상품운영팀','Gumroad 7개 상품 초안(Draft) 업로드 완료 — 무료 $0+ 1 · $7.99 5 · 번들 $19.99','2026-12-01'],
+    ['t67','경영지원팀','Gumroad 정산(Stripe KYC) 연결·7종 Publish 완료 — 판매 중 (sunbeam150.gumroad.com)','2026-12-01'],
+    ['t68','마케팅팀','Gumroad 무료 샘플팩 배포(SNS·Pinterest) — 외부 공개는 소연님 승인 후',null],
+    ['t69','상품운영팀','크라우드픽 계정·작가 신청(STEP.3) 완료 — MONG STUDIO · kms***@gmail.com','2026-12-01'],
+    ['t70','콘텐츠제작팀','크라우드픽용 순수 벡터 13종 2,500px 투명 PNG 변환 완료 — AI 미사용 · 합계 1.62MB','2026-12-01'],
+    ['t71','상품운영팀','크라우드픽 1차 5컷 업로드·심사 제출 완료 (12/1 17:21 · PNG ￦1,000 고정 · 심사 중 5/13)','2026-12-01'],
+    ['t72','상품운영팀','크라우드픽 1차 심사 결과 확인 · 승인되면 2차 8컷 업로드',null],
+    ['t73','디자인팀','Gumroad 프로필 로고(MONG STUDIO)·800×800 정사각 썸네일 7종 적용 — 7종 모두 판매 중 유지','2026-12-01'],
+    ['t74','디자인팀','MONG STUDIO DAY 01 꽃·식물 30종 제작 — 파스텔 보태니컬 Vol.01 · QA PASS 30/30 (12/2 09:00)','2026-12-02'],
+    ['t75','상품운영팀','Gumroad "Pastel Botanical 30" 공개(Publish) 완료 — $8.99 판매 중 · ZIP 2개 · sunbeam150.gumroad.com/l/pastel-botanical-30','2026-12-02'],
+    ['t76','상품운영팀','미리캔버스·툴디 30종 메타데이터 CSV 준비 — 심사 한도로 업로드 대기',null],
+    ['t77','경영지원팀','Adobe Stock 기여자 정산·세금 등록 완료 — PayPal(kms***@gmail.com) Connected · W-8BEN 검증 완료(2029-12-31 만료)','2026-12-02'],
+    ['t78','상품운영팀','Adobe Stock 샘플 5종 심사 제출 완료 (12/2 22:16 · 사각 프레임 SVG + 헤드폰·화장품·피오니·수국 PNG · 전부 In review · New 탭 0건)','2026-12-02'],
+    ['t79','상품운영팀','Adobe Stock 샘플 5종 심사 결과 확인 — PNG 4건 Quality Issues 미수락 · 벡터 1건 In review (12/4)','2026-12-04'],
+    ['t80','디자인팀','MONG STUDIO DAY 02 계절·시즌 30종 제작 — 스위트 발렌타인 Vol.02 · QA PASS 30/30 (12/3 09:00)','2026-12-03'],
+    ['t81','품질관리팀','DAY 02 60파일 전수 검수 — 순백·금지색 0px · 중복 0/435쌍 · 026 재작업 후 PASS','2026-12-03'],
+    ['t82','상품운영팀','Gumroad DAY 02 「Sweet Valentine 30」 초안 저장 ($8.99 · ZIP 4개 52.9MB · 태그 10개)','2026-12-03'],
+    ['t83','상품운영팀','Gumroad DAY 02 「Sweet Valentine 30」 공개(Publish) 완료(12/3 오전) — $8.99 판매 중 · sunbeam150.gumroad.com/l/sweet-valentine-30','2026-12-03'],
+    ['t84','상품운영팀','Adobe Stock 벡터 1건(mong_vec_dc08_frame.svg #2266503100) 심사 결과 확인',null],
+    ['t85','품질관리팀','Adobe Stock 미수락 PNG 4건 원본 재점검 — 초점 흐림·경계 아티팩트 원인 확인 후 통과 컷만 재선별',null],
+    ['t86','경영지원팀','Kling AI 스탠다드 월간 구독(₩14,000) 해지 — 소연님 직접 해지 · 자동 갱신 중지 · 환불 요청 없음','2026-12-04'],
+    ['t87','디자인팀','MONG STUDIO DAY 03 꾸미기 요소 30종 제작 — 미드나이트 셀레스철 Vol.03 · 벡터 SVG 30 + PNG 60 · QA PASS 30/30 (12/4 09:00)','2026-12-04'],
+    ['t88','콘텐츠제작팀','이미지 생성 크레딧 소진(429) 확인 — 유료 결제 없이 진짜 벡터(SVG) 제작 노선으로 전환 · 이 세트는 AI 미사용','2026-12-04'],
+    ['t89','품질관리팀','DAY 03 90파일 전수 검수 — 순백·금지색 0px · 할로 0 · 018·023 재작업 후 PASS','2026-12-04'],
+    ['t90','상품운영팀','Gumroad DAY 03 「Midnight Celestial 30」 비공개 초안 저장 ($8.99 · ZIP 5개 29.8MB · 태그 10개 · AI 미사용 표기)','2026-12-04'],
+    ['t91','상품운영팀','Gumroad DAY 03 「Midnight Celestial 30」 공개(Publish) 완료(12/4 10:24) — $8.99 판매 중 · sunbeam150.gumroad.com/l/midnight-celestial-30','2026-12-04'],
+    ['t92','운영팀','미리캔버스·툴디 DAY 03 크롭 PNG·SVG·메타데이터 CSV 준비 — 심사 슬롯이 열리면 업로드',null],
+    ['t93','경영지원팀','이미지 생성 크레딧 충전 여부 결정 — 다음 세트(DAY 04 음식·카페)의 제작 방식이 갈린다',null]
+  ].map(function(r){
+    return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
+  });
   /* 이전 기본 목록(t1~t18)이 저장돼 있으면 새 기본 목록으로 한 번만 갱신하고,
      소연님이 직접 추가한 작업은 그대로 살려 둔다. */
   (function migrate(){
@@ -936,6 +951,8 @@
     /* 개편으로 사라진 파트 이름은 새 팀 이름으로 옮겨, 직접 추가한 작업이 필터에서 사라지지 않게 한다. */
     var PART_RENAME = { '쇼핑·쿠팡': '운영팀', '포인트·리뷰': '운영팀', '다이소몰': '운영팀', '일정·메일': '운영팀', '기획팀': '콘텐츠기획팀' };
     custom.forEach(function(t){ if(PART_RENAME[t.part]){ t.part = PART_RENAME[t.part]; } });
+    /* 완료 표시만 있고 완료일이 없는 직접 추가 작업은 오늘 완료로 채워 7일 규칙에 포함한다. */
+    custom.forEach(function(t){ if(t.done && !t.completedAt){ t.completedAt = localDateStr(); } });
     set(K + 'tasks', DEFAULT_TASKS.concat(custom));
     /* v1.24에서 모션 토글이 '캐릭터 움직임'까지 담당하게 되어, 처음 v1.24를 열 때는 켜진 상태로 보여 준다. */
     if(get(K + 'dataVersion', 1) < 25){ set(K + 'motion', true); }
@@ -1107,209 +1124,119 @@
     meeting: {
       name: '대회의실', sub: '회의실 · 업무 브리핑',
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
-      role: '아홉 팀의 진행 상황을 한자리에 모아 브리핑을 준비하는 공간이에요. 팀별로 올린 안건 중 소연님이 결정해 주셔야 하는 일을 여기서 정리하고, 회의 메모도 함께 남겨둡니다.',
+      role: '아홉 팀의 진행 상황을 모아, 소연님이 결정할 안건만 브리핑으로 정리하는 공간이에요.',
       recent: [
-        'MONG STUDIO DAY 03 꾸미기 요소 30종 Gumroad $8.99 공개(Publish) 완료(12/4 10:24) — 판매 페이지·스토어프론트 노출 확인 · 판매 중 10종',
-        'Adobe Stock 샘플 5종 결과(PNG 4건 Quality Issues 미수락 · 벡터 1건 In review)와 Kling AI 구독 해지를 안건에 올려 확인',
-        'MONG STUDIO DAY 02 계절·시즌 30종 완성(12/3 09:00 · QA PASS 30/30)과 Gumroad $8.99 공개 완료를 안건에 올려 확인',
-        'Adobe Stock 샘플 5종 심사 제출(12/2 22:16)을 안건에 올려 확인 — In review 5건',
-        '오늘의 브리핑 안건 10건 정리 — 끝난 안건은 회의실 목록에서 내리고, 결정·확인이 남은 안건만 남김',
-        'MONG STUDIO DAY 01 꽃·식물 30종 완성(12/2 09:52 · QA PASS 30/30)을 안건에 올려 확인',
-        'Gumroad "Pastel Botanical 30" 공개(Publish) 완료(12/2 10:15 · $8.99)를 안건에 올려 확인',
-        '크라우드픽 1차 5컷 심사 제출(12/1 17:21)을 안건에 올려 확인',
-        'Gumroad 프로필 로고·800×800 정사각 썸네일 7종 적용을 안건에 올려 확인',
-        'Gumroad 7종 전부 공개(Publish) 완료(12/1 16:26)를 안건에 올려 확인',
-        'Gumroad 7개 상품 초안 업로드(무료 1 · $7.99 5 · $19.99 번들)를 안건에 올려 확인',
-        '툴디 1차 30종 심사 제출(12/1 15:12)을 안건에 올려 확인',
-        '이름표가 캐릭터 얼굴을 가리지 않게 핀 12개 위치 조정(v1.25)을 안건에 올려 확인',
-        '캐릭터 산책·말풍선 모션과 아이폰 홈 화면 웹앱(v1.24)을 안건에 올려 확인',
-        '다이소몰 리뷰 포인트 702P 적립 확인(총 770P) 반영',
-        '팀별 마주보기 포드 배치(v1.23)를 안건에 올려 확인',
-        '9개 팀 개편에 맞춰 안건의 파트 이름 정리',
-        '인스타툰 5편 보류(11/30 오후) 반영',
-        '네이버·Google 캘린더·Gmail·네이버 메일·아이폰 연결 상태 반영',
-        '체크한 안건은 다음 날 자동으로 숨겨져요 · 회의 메모는 회의실 탭에 자동 저장'
+        'DAY 03 셀레스철 30종 Gumroad $8.99 공개(12/4 10:24) — 판매 중 10종',
+        'Adobe Stock PNG 4건 미수락 · 벡터 1건 In review, Kling AI 구독 해지 확인'
       ],
       action: { tab: 'meeting', label: '회의실 탭 열기' }
     },
     command: {
       name: '지휘실', sub: '기린 · 총괄 비서',
       tone: 'blue', status: '권한 설정 · 되돌리기 힘든 일만 허락 받기', statusTone: 'blue',
-      role: '아홉 팀을 총괄하는 자리예요. 운영·콘텐츠기획·디자인팀과 경영기획·콘텐츠제작·품질관리·상품운영·마케팅·경영지원팀을 조율하고, 소연님 확인이 필요한 일만 모아 보고합니다. 결정이 필요한 순간에만 말을 걸어요. 책상 앞에는 게스트 의자 두 개와 작은 티테이블, 따뜻한 러그를 둔 소통 공간이 있어요. 오피스 바닥은 창작·디자인 포드(4석), 운영·상품·마케팅 포드(3석), 경영 포드(2석)로 나뉘어 있고, 포드마다 팀들이 서로 마주 보고 앉아요.',
+      role: '아홉 팀을 총괄하고, 소연님 확인이 필요한 일만 모아 보고하는 자리예요.',
       recent: [
-        'MONG STUDIO DAY 03 꾸미기 요소 30종(미드나이트 셀레스철 Vol.03) Gumroad $8.99 공개 완료(12/4 10:24) — 판매 중 · 진짜 벡터 SVG 30 + 투명 PNG 60 · QA PASS 30/30',
-        'Adobe Stock 샘플 5종 결과 확인(12/4) — PNG 4건 Quality Issues 미수락 · 벡터 1건 In review → 재선별·재도전 예정, Kling AI 구독(₩14,000) 해지 확인',
-        'MONG STUDIO DAY 02 계절·시즌 30종(스위트 발렌타인 Vol.02) 제작·QA PASS 30/30 · Gumroad $8.99 공개(Publish) 완료(12/3 오전) — 판매 중',
-        'Adobe Stock 기여자 정산·세금 등록 후 샘플 5종 심사 제출 완료(12/2 22:16) — In review 5건 · 심사 최대 8주',
-        'MONG STUDIO DAY 01 꽃·식물 30종 Gumroad $8.99 공개(Publish) 완료(12/2 10:15) — 판매 중',
-        '크라우드픽 계정·작가 등록(17:05) · 순수 벡터 13종 PNG 변환 · 1차 5컷 심사 제출까지 완료',
-        'Gumroad 7종 판매 중 유지 — 프로필 로고·800×800 정사각 썸네일 7종 적용',
-        'Gumroad 7종 전부 공개(Publish) 완료 — 판매 중 · 정산 계좌(IBKOKRSE · ••••1017, KRW) 연결 확인',
-        '툴디 크리에이터 등록·1차 30종 심사 제출 완료 — 2차 20종은 자리가 나면 업로드',
-        '이름표가 캐릭터 얼굴을 가리지 않도록 12개 이름표 위치·모바일 크기 수정 (v1.25)',
-        '캐릭터가 자리에서 일어나 걷고 말풍선으로 반응하는 모션 · 아이폰 홈 화면 웹앱(PWA) 개편 (v1.24)',
-        '비슷한 팀끼리 마주 보는 3개 협업 포드로 책상 재배치 · 오피스 그림 새로 제작 (v1.23)',
-        '창작·디자인 4석 / 운영·상품·마케팅 3석 / 경영 2석으로 나누고 핀 12개를 새 책상 좌표에 재정렬',
-        '오피스를 9개 팀 체계로 개편 · 팀마다 책상과 동물 모자 캐릭터 9명 배치 (v1.22)',
-        '오피스 공간을 크게 넓히고 핀 12개를 책상·구역 좌표에 맞춰 재정렬',
-        '운영 3석을 운영팀 하나로 통합 · 기획팀을 콘텐츠기획팀으로 변경',
-        'Notion(소연 김의 Notion) 연결 · 「개인 홈 › 🦒 기린 비서실 · 대화 및 업무 정리」 페이지 생성',
-        'MONG STUDIO 크몽 심사 제출 완료 · 승인 대기 중(영업일 7일 이내)',
-        '인스타툰 5편은 11/30 오후 EP.01 v2 확인 후 보류 · 콘티·30장·템플릿 보관',
-        '네이버 메일·캘린더·Gmail·아이폰 연결 상태 반영',
-        '권한 설정 “되돌리기 힘든 일만 허락 받기” 적용 중'
+        'DAY 03 공개까지 마치고 Gumroad 판매 10종 유지',
+        '남은 결정은 이미지 생성 크레딧 충전 여부 하나'
       ],
       action: { tab: 'status', label: '가동 현황 보기' }
     },
     ops: {
-      name: '운영팀', sub: '쇼핑·쿠팡 · 포인트·리뷰 · 일정·메일 (3석 통합)',
-      tone: 'green', status: '연결 11개 유지 · 쿠팡 23건 · 다이소몰 72건 리뷰 완료 · 다이소몰 770P', statusTone: 'green',
-      role: '쇼핑·쿠팡, 포인트·리뷰, 일정·메일 세 자리를 하나로 합친 팀이에요. 주문·배송 확인과 리뷰 작성, 포인트 적립 확인, 캘린더·메일·생활 기록까지 매일의 운영을 맡습니다. 리뷰는 소연님 확인을 받은 뒤에 올려요.',
+      name: '운영팀', sub: '쇼핑·쿠팡 · 포인트·리뷰 · 일정·메일',
+      tone: 'green', status: '쿠팡 23건 · 다이소몰 72건 리뷰 완료 · 다이소몰 770P', statusTone: 'green',
+      role: '주문·배송과 리뷰·포인트, 캘린더·메일까지 매일의 운영을 맡아요.',
       recent: [
-        '이번 개편에서 쇼핑·포인트·일정·메일 세 자리를 운영팀 하나로 통합',
-        '쿠팡 리뷰 23건 등록 완료 · 작성 가능 0건',
-        '다이소몰 리뷰 포인트 완료 — 702P 적립 확인 · 다이소몰 770P (매장 694P)',
-        '네이버페이 리뷰 2건 · +350원 적립 · 잔액 1,404원',
-        'Gmail 광고·프로모션 6,888통 정리 완료 (중요 메일 112건 보존)',
-        '네이버 메일 광고·프로모션 4,831통 정리 완료',
-        '네이버·Google 캘린더, 아이폰 걸음 수·미리 알림 연결 완료'
+        '다이소몰 리뷰 72건 · 포인트 770P 적립 확인',
+        'Gmail 6,888통 · 네이버 메일 4,831통 정리 완료'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     plan: {
-      name: '콘텐츠기획팀', sub: '캐릭터 세계관 · 콘텐츠 소재 · 상품 기획 · 시즌 테마',
-      tone: 'blue', status: '인스타툰 EP.01 v2 확인 후 보류 (11/30 오후) · 30장 파일 보관', statusTone: 'gray',
-      role: '캐릭터 세계관과 콘텐츠 소재를 정하고, 어떤 상품을 어떤 구성으로 낼지 기획하는 자리예요. 시장조사와 경쟁 상품을 살펴 기획안을 만들고, 시즌 테마를 정해 디자인·제작팀에 넘깁니다.',
+      name: '콘텐츠기획팀', sub: '세계관 · 소재 · 상품 기획',
+      tone: 'blue', status: '인스타툰 보류 · 다음 상품 기획 중', statusTone: 'gray',
+      role: '캐릭터 세계관과 콘텐츠 소재, 다음 상품 기획을 맡아요.',
       recent: [
-        '이번 개편에서 기획팀 → 콘텐츠기획팀으로 이름 변경',
-        '인스타툰 5편은 11/30 오후 EP.01 v2 확인 후 보류 · 파일은 그대로 보관',
-        '인스타툰 「MONG : 몽글몽글한 우리」 5편 콘티·캡션·해시태그 완성 (EP.01~05)',
-        '콘텐츠 소재 40개에서 3~4주차 공감 5편 선정 · 업로드 순서 정리',
-        '디지털 상품 시장조사 30개 아이디어 · 상위 5개 선정',
-        'BOOTH·크몽 정책·경쟁가·수익·홍보 30일 관리표 작성',
-        '크몽 3단 패키지 구성·가격 기획 — 9,000 / 12,000 / 18,000원'
+        '인스타툰 5편은 EP.01 v2 확인 후 보류 · 파일 보관',
+        '다음 상품 기획안 정리 중'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     design: {
-      name: '디자인팀', sub: '캐릭터 디자인 · 스케치 · 컬러 팔레트 · 디자인 가이드',
-      tone: 'amber', status: 'DAY 03 셀레스철 30종 벡터 제작·검수 완료 · Gumroad $8.99 판매 중', statusTone: 'green',
-      role: '캐릭터 디자인과 스케치, 컬러 팔레트, 디자인 가이드를 맡는 자리예요. 기획안을 시안으로 옮기고, MONG STUDIO 굿노트 다이어리·캐릭터 스티커의 디자인을 다듬습니다.',
+      name: '디자인팀', sub: '캐릭터 · 시안 · 컬러 · 가이드',
+      tone: 'amber', status: 'DAY 03 벡터 30종 제작·검수 완료 · $8.99 판매 중', statusTone: 'green',
+      role: '캐릭터 디자인과 상품 시안, 컬러·디자인 가이드를 맡아요.',
       recent: [
-        'MONG STUDIO DAY 03 꾸미기 요소 30종(미드나이트 셀레스철 Vol.03) 직접 벡터 제작·QA PASS 30/30 — 018·023 재작업 · Gumroad $8.99 판매 중(12/4)',
-        'MONG STUDIO DAY 02 계절·시즌 30종(스위트 발렌타인 Vol.02) 제작·QA PASS 30/30 · 026 재작업 · Gumroad $8.99 판매 중(12/3)',
-        'MONG STUDIO DAY 01 꽃·식물 30종(파스텔 보태니컬 Vol.01) 제작·QA PASS 30/30 · Gumroad $8.99 공개(12/2 10:15)',
-        'Gumroad 프로필 로고·800×800 정사각 썸네일 7종 적용 완료 — 7종 모두 판매 중 유지',
-        '인스타툰 EP.01 6장 상황별 새 일러스트(v2) 완성 · 1080×1350 · 해부 오류 0건',
-        '인스타툰 카드뉴스 30장 + 재사용 템플릿 3종 제작',
-        '크몽 서비스 #884265 심사 제출 완료 · 승인 대기 중(영업일 7일 이내)',
-        '3단 패키지 확정 — STANDARD 9,000 / DELUXE 12,000 / PREMIUM 18,000원',
-        '패키지 ZIP 3종 25MB 이하로 경량화 · 다이어리 하이퍼링크 2,304개 유지',
-        '기린 지휘실 3D 미니어처 캐릭터 시안 · 대시보드 UI 테마 제작'
+        'DAY 03 셀레스철 30종 직접 벡터 제작 · QA PASS 30/30',
+        'DAY 02 발렌타인 30종 제작 · 026 재작업 후 PASS'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     mgmt: {
-      name: '경영기획팀', sub: '사업계획 · 시장조사 · 경쟁사 분석 · 목표 설정 · 일정 관리',
-      tone: 'blue', status: '신설 · 12월 목표와 일정 정리 중', statusTone: 'blue',
-      role: '사업계획과 시장조사, 경쟁사 분석, 목표 설정과 일정 관리를 맡는 자리예요. 팀이 무엇을 언제까지 하면 되는지 정리해서 지휘실에 올립니다.',
+      name: '경영기획팀', sub: '사업계획 · 목표 · 일정',
+      tone: 'blue', status: '12월 목표·일정 초안 정리 중', statusTone: 'blue',
+      role: '사업계획과 목표, 일정을 정리해 지휘실에 올려요.',
       recent: [
-        '이번 개편에서 신설 · 사업계획·목표·일정 관리 담당',
-        '9개 팀 체계에 맞춘 12월 목표·일정 초안 준비',
-        '크몽 승인 이후 판매 로드맵 점검 대기',
-        '경쟁사·플랫폼 정책 조사표는 다음 브리핑부터'
+        '12월 목표·일정 초안 준비',
+        '크몽 승인 이후 판매 로드맵 점검 대기'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     produce: {
-      name: '콘텐츠제작팀', sub: '드로잉 · 채색 · 이미지 편집 · 배경 제거 · 파일 제작',
-      tone: 'green', status: '크라우드픽 13종 PNG 변환 완료 · 툴디용 50종 전처리 완료', statusTone: 'green',
-      role: '드로잉과 채색, 이미지 편집, 배경 제거, 파일 제작을 맡는 자리예요. 디자인팀이 잡은 가이드대로 실제 이미지와 납품 파일을 만듭니다.',
+      name: '콘텐츠제작팀', sub: '드로잉 · 채색 · 파일 제작',
+      tone: 'green', status: '크라우드픽 13종 변환 · 툴디 50종 전처리 완료', statusTone: 'green',
+      role: '드로잉과 채색, 배경 제거, 납품 파일 제작을 맡아요.',
       recent: [
-        '크라우드픽용 순수 벡터 13종 2,500px 투명 PNG 변환 완료 — AI 미사용 · 59~261KB · 합계 1.62MB',
-        'Gumroad 영문 50종 번들 패키지 완료 — 판매용 ZIP 7종 + 1280×720 커버 7장 + 영문 카탈로그',
-        '툴디용 50종 여백 전처리 완료 — PNG 37 + SVG 13, 규격 검사 50/50 통과',
-        '이번 개편에서 신설 · 드로잉·채색·파일 제작 담당',
-        '굿노트 다이어리 표지·캐릭터 스티커 이미지 제작 요청 대기',
-        '인스타툰 카드뉴스 파일 제작 지원 준비',
-        '배경 제거·해상도 변환 작업 순서 정리'
+        '크라우드픽용 순수 벡터 13종 PNG 변환 완료',
+        '툴디용 50종 전처리 · 규격 검사 50/50 통과'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     quality: {
-      name: '품질관리팀', sub: '디자인 검수 · 오탈자 · 해상도 · 제출 규격 확인',
-      tone: 'amber', status: '툴디 50종 규격 전수 검사 50/50 통과 · 크라우드픽 5컷 규격 확인', statusTone: 'green',
-      role: '디자인 검수와 오탈자, 해상도, 제출 규격을 확인하는 자리예요. 크몽·BOOTH·툴디 규격에 맞는지 마지막으로 살펴보고, 문제가 있으면 제작팀으로 돌려보냅니다.',
+      name: '품질관리팀', sub: '검수 · 해상도 · 제출 규격',
+      tone: 'amber', status: 'DAY 03 90파일 전수 검수 PASS', statusTone: 'green',
+      role: '디자인 검수와 해상도·제출 규격 확인을 맡아요.',
       recent: [
-        '크라우드픽 1차 5컷 규격 확인 — 2,500px · 투명 배경 · 여백 최소화 · 상업적 용도',
-        '툴디 규격 전수 검사 50/50 통과 — PNG 여백 최대 2.07% · SVG 아트보드 채움 96% 이상',
-        '이번 개편에서 신설 · 검수·제출 규격 확인 담당',
-        '크몽 제출 규격(ZIP 25MB 이하 · 1080×1350) 점검 기준 정리',
-        '인스타툰 30장 해상도·오탈자 검수 이력 인계',
-        '다음 상품부터 제작 → 검수 → 등록 순서로 진행'
+        'DAY 03 90파일 검수 · 018·023 재작업 후 PASS',
+        'DAY 02 60파일 검수 · 026 재작업 후 PASS'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     product: {
-      name: '상품운영팀', sub: '키워드 작성 · 플랫폼 등록 · 심사 · 반려 및 재등록',
-      tone: 'blue', status: 'Gumroad 10종 판매 중(DAY 03 공개) · Adobe Stock PNG 4건 미수락 · 벡터 1건 In review · 크라우드픽 5/13·툴디 30종 심사 대기', statusTone: 'green',
-      role: '상품 키워드와 소개 문구를 쓰고, 크몽·툴디·BOOTH에 등록하고, 심사와 반려·재등록을 맡는 자리예요. 심사 중에는 수정할 수 없어서 결과를 기다리며 상태를 기록합니다.',
+      name: '상품운영팀', sub: '키워드 · 등록 · 심사',
+      tone: 'blue', status: 'Gumroad 10종 판매 중 · 심사 4곳 진행 중', statusTone: 'green',
+      role: '상품 키워드와 소개 문구, 플랫폼 등록과 심사·재등록을 맡아요.',
       recent: [
-        'Gumroad DAY 03 「Midnight Celestial 30」 공개(Publish) 완료(12/4 10:24 · $8.99) — 판매 페이지·스토어프론트 $8.99 노출 확인 · 판매 중 10종',
-        'Adobe Stock 샘플 5종 심사 결과(12/4) — PNG 4건 Quality Issues 미수락(헤드폰·화장품·피오니·수국 · 초점 흐림·경계 노이즈) · 벡터 1건(mong_vec_dc08_frame.svg #2266503100)만 In review',
-        'Adobe Stock 재도전 계획 — 벡터 결과 확인 뒤 3,000px 원본에서 통과 가능한 컷만 재선별해 재제출',
-        'Adobe Stock 메타데이터 정리 — 사각 프레임(벡터·Graphic Resources), 헤드폰·화장품(Graphic Resources), 피오니·수국(Plants and Flowers) · AI 생성 표시',
-        'Gumroad "Pastel Botanical 30" 공개(Publish) 완료(12/2 10:15 · $8.99 · ZIP 2개) — 판매 중 · 스토어 첫 카드 노출 확인',
-        '미리캔버스 30종·툴디 30종 업로드용 메타데이터 CSV 준비 완료 — 심사 슬롯 대기',
-        '크라우드픽 계정·작가 신청(STEP.3) 완료 · 1차 5컷 심사 제출(12/1 17:21 · 평균 10~14일)',
-        '크라우드픽 2차 8컷은 1차 심사가 끝나면 업로드 — 파일·메타데이터 준비 완료',
-        'Gumroad 7개 상품 전부 공개(Publish) 완료(12/1 16:26) — 판매 중 · 스토어 sunbeam150.gumroad.com',
-        '툴디 크리에이터 등록(활동명 MONGSTUDIO) · 1차 30종 심사 제출(12/1 15:12)',
-        '툴디 2차 20종(31~50번)은 심사 슬롯이 열리면 업로드',
-        '이번 개편에서 신설 · 키워드·플랫폼 등록·심사 담당',
-        '크몽 #884265 승인 결과 확인 대기(영업일 7일 이내)',
-        'BOOTH 일본어판 7종 등록은 소연님 요청으로 보류',
-        '반려 시 재등록 절차 정리'
+        'Gumroad DAY 03 공개 완료 — 판매 중 10종',
+        'Adobe Stock PNG 4건 미수락 · 벡터 1건 In review'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     marketing: {
-      name: '마케팅팀', sub: 'SNS 운영 · 홍보 콘텐츠 · 브랜드 이미지 · 고객 분석',
-      tone: 'green', status: '신설 · 인스타툰 재개 시 업로드 준비', statusTone: 'gray',
-      role: 'SNS 운영과 홍보 콘텐츠, 브랜드 이미지, 고객 반응 분석을 맡는 자리예요. 인스타툰과 상품 소식이 소연님 이름으로 나가기 전에 지휘실을 거칩니다.',
+      name: '마케팅팀', sub: 'SNS · 홍보 · 브랜드',
+      tone: 'green', status: '인스타툰 재개 준비 · 외부 공개는 승인 대기', statusTone: 'gray',
+      role: 'SNS 운영과 홍보 콘텐츠, 브랜드 이미지를 맡아요.',
       recent: [
-        '이번 개편에서 신설 · SNS·브랜드 이미지 담당',
-        '인스타툰 5편 재개 시 업로드 순서·해시태그 준비',
-        '캐릭터·브랜드 소개 카드 4장 보관 중 (업로드는 승인 후)',
-        '고객 유입·반응 분석은 판매 시작 후'
+        '인스타툰 재개 시 업로드 순서·해시태그 준비',
+        'DAY 01 홍보·무료 샘플팩 배포는 승인 대기'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     support: {
-      name: '경영지원팀', sub: '매출 · 비용 · 정산 · 저작권 · 라이선스 · 자료 관리',
-      tone: 'gray', status: 'Kling AI 구독(₩14,000) 해지 완료 · Gumroad·Adobe Stock 정산 연결 · W-8BEN 검증', statusTone: 'green',
-      role: '매출과 비용, 정산, 저작권·라이선스, 자료 관리를 맡는 자리예요. 큰 지출이나 새 구독이 생기기 전에 소연님께 먼저 확인을 올립니다.',
+      name: '경영지원팀', sub: '매출 · 정산 · 라이선스',
+      tone: 'gray', status: 'Kling AI 해지 완료 · 정산 연결 · W-8BEN 검증', statusTone: 'green',
+      role: '매출·비용과 정산, 라이선스, 자료 관리를 맡아요.',
       recent: [
-        'Kling AI 스탠다드 월간 구독(₩14,000 · 네이버페이 결제 · 결제일 12/3) 해지 확인(12/4) — 소연님이 아이폰 설정에서 직접 해지 · 다음 갱신 중지 · 이번 결제분 환불 미진행',
-        'Adobe Stock 정산·세금 등록 완료 — PayPal(kms***@gmail.com) Connected · W-8BEN Validated(2029-12-31 만료)',
-        '크라우드픽 판매 단가 PNG ￦1,000 고정 확인 — 상업적 용도 판매 · 심사 중 수정 불가',
-        'Gumroad 정산 계좌(IBKOKRSE · ••••1017, KRW) 연결 완료 — 7종 판매 정산 가능 · 본인 정보 저장 확인',
-        '이번 개편에서 신설 · 매출·비용·정산 담당',
-        '툴디 정산 계좌(IBK기업은행)·활동명 MONGSTUDIO 등록 확인',
-        '3단 패키지 라이선스 조건(상업용 연 300개) 정리',
-        '정기구독 월 8만원대 점검 이력 인계',
-        '저작권·원본 자료 보관 목록 관리'
+        'Kling AI 구독(₩14,000) 해지 확인',
+        'Gumroad·Adobe Stock 정산 연결 · W-8BEN 검증'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     lounge: {
       name: '라운지', sub: '휴게 공간',
       tone: 'gray', status: '잠깐 쉬는 중', statusTone: 'gray',
-      role: '일이 몰릴 때 잠깐 숨을 고르는 자리예요. 아홉 팀 모두 여기서 한숨 돌리고, 급한 일이 생기면 지휘실에서 바로 알려드릴게요.',
+      role: '일이 몰릴 때 잠깐 숨을 고르는 자리예요.',
       recent: [
-        '커피 한 잔 충전 완료',
-        '다음 브리핑까지 대기',
-        '소연님도 잠깐 쉬어가세요'
+        '커피 한 잔 충전 완료'
       ]
     }
   };
@@ -1521,25 +1448,64 @@
   });
 
   /* ── 작업실 ───────────────────────────────────────────── */
+  /* 끝난 일은 '완료'로 모으고, 완료한 날로부터 7일이 지나면 목록과 저장본에서 지운다. */
+  var RETENTION_DAYS = 7;
   var tasks = get(K + 'tasks', null);
   if(!Array.isArray(tasks)){ tasks = DEFAULT_TASKS.slice(); }
+
+  function daysSince(dateStr){
+    var p = String(dateStr || '').split('-');
+    if(p.length !== 3){ return -1; }
+    var t = new Date(+p[0], +p[1] - 1, +p[2]).getTime();
+    var now = new Date();
+    var midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    return Math.floor((midnight - t) / 86400000);
+  }
+  function isExpired(t){
+    return !!(t && t.done && t.completedAt && daysSince(t.completedAt) >= RETENTION_DAYS);
+  }
+  function purgeExpiredTasks(){
+    var before = tasks.length;
+    tasks = tasks.filter(function(t){ return !isExpired(t); });
+    var gone = before - tasks.length;
+    if(gone > 0){ set(K + 'tasks', tasks); }
+    return gone;
+  }
+  var purgedTasks = purgeExpiredTasks();
 
   var taskFilter = 'all';
   var taskListEl = document.getElementById('taskList');
   var taskCountEl = document.getElementById('taskCount');
+  var taskNoteEl = document.getElementById('taskNote');
+
+  function openTasksOf(part){
+    return tasks.filter(function(t){ return !t.done && (!part || t.part === part); });
+  }
+  function doneTasks(){
+    return tasks.filter(function(t){ return t.done; }).sort(function(a, b){
+      return String(b.completedAt || '').localeCompare(String(a.completedAt || ''));
+    });
+  }
+  function shortDate(dateStr){
+    var p = String(dateStr || '').split('-');
+    return p.length === 3 ? ((+p[1]) + '/' + (+p[2])) : '';
+  }
 
   function renderTasks(){
-    var shown = tasks.filter(function(t){
-      if(taskFilter === 'all'){ return true; }
-      if(taskFilter === '완료'){ return t.done; }
-      return t.part === taskFilter;
-    });
+    purgedTasks += purgeExpiredTasks();
+    var shown;
+    if(taskFilter === '완료'){ shown = doneTasks(); }
+    else if(taskFilter === 'all'){ shown = openTasksOf(null); }
+    else{ shown = openTasksOf(taskFilter); }
 
+    taskListEl.classList.toggle('archive', taskFilter === '완료');
     taskListEl.innerHTML = '';
     if(!shown.length){
       var e = document.createElement('li');
       e.className = 'empty';
-      e.textContent = taskFilter === '완료' ? '아직 끝난 작업이 없어요.' : '이 파트에 남은 작업이 없어요.';
+      e.textContent = taskFilter === '완료'
+        ? '아직 완료한 일이 없어요.'
+        : '남은 작업이 없어요. 끝낸 일은 완료 탭에 모여 있어요.';
       taskListEl.appendChild(e);
     }
     shown.forEach(function(t){
@@ -1550,13 +1516,15 @@
       btn.type = 'button';
       btn.className = 'chk' + (t.done ? ' on' : '');
       btn.setAttribute('aria-pressed', t.done ? 'true' : 'false');
-      btn.setAttribute('aria-label', t.text + ' 완료 표시');
+      btn.setAttribute('aria-label', t.text + (t.done ? ' 완료 해제' : ' 완료 표시'));
       btn.innerHTML = CHECK;
       btn.addEventListener('click', function(){
         t.done = !t.done;
+        t.completedAt = t.done ? TODAY : null;
         set(K + 'tasks', tasks);
         renderTasks();
         renderStatus();
+        toast(t.done ? '완료로 옮겼어요 · 7일 뒤 자동 정리' : '다시 진행 중으로 옮겼어요');
       });
 
       var txt = document.createElement('div');
@@ -1567,7 +1535,7 @@
       txt.appendChild(main);
       var part = document.createElement('span');
       part.className = 'ipart';
-      part.textContent = t.part;
+      part.textContent = t.part + (t.done && t.completedAt ? ' · ' + shortDate(t.completedAt) + ' 완료' : '');
       txt.appendChild(part);
 
       var del = document.createElement('button');
@@ -1589,8 +1557,11 @@
       taskListEl.appendChild(li);
     });
 
-    var done = tasks.filter(function(t){ return t.done; }).length;
-    taskCountEl.textContent = '남은 ' + (tasks.length - done) + ' · 완료 ' + done;
+    var open = openTasksOf(null).length;
+    var done = doneTasks().length;
+    taskCountEl.textContent = '남은 ' + open + ' · 완료 ' + done;
+    taskNoteEl.textContent = '완료한 일은 ' + RETENTION_DAYS + '일 뒤 자동으로 정리돼요'
+      + (purgedTasks ? ' · 오늘 ' + purgedTasks + '건 정리' : '');
   }
 
   document.getElementById('addTask').addEventListener('click', addTask);
@@ -1605,7 +1576,8 @@
       id: 't' + Date.now(),
       part: document.getElementById('taskPart').value,
       text: text,
-      done: false
+      done: false,
+      completedAt: null
     });
     set(K + 'tasks', tasks);
     input.value = '';
@@ -1626,30 +1598,30 @@
 
   /* ── 현황 ─────────────────────────────────────────────── */
   var TEAM_STATUS = [
-    { name: '운영팀', sub: '쇼핑·포인트·일정·메일 통합 · 다이소몰 770P 적립 확인', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '운영팀', sub: '쇼핑·포인트·일정·메일 · 다이소몰 770P', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '콘텐츠기획팀', sub: '인스타툰 보류 · 다음 상품 기획', tone: 'blue', pill: '보류', cls: 'gray' },
-    { name: '디자인팀', sub: 'DAY 03 셀레스철 30종 벡터 제작·검수 완료 ($8.99 판매 중)', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '경영기획팀', sub: '12월 목표·일정 초안 준비', tone: 'blue', pill: '신설', cls: 'green' },
-    { name: '콘텐츠제작팀', sub: '크라우드픽 13종 PNG 변환 · 툴디용 50종 전처리 완료', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '품질관리팀', sub: '툴디 50종 검수 50/50 · 크라우드픽 5컷 규격 확인', tone: 'amber', pill: '가동 중', cls: 'green' },
-    { name: '상품운영팀', sub: 'Gumroad 10종 판매 중(DAY 03 공개) · Adobe Stock 벡터 1건 In review · PNG 4건 미수락(재선별) · 크라우드픽 5/13 · 툴디 30종 심사', tone: 'blue', pill: '가동 중', cls: 'green' },
-    { name: '마케팅팀', sub: '인스타툰 재개 시 업로드 준비', tone: 'green', pill: '신설', cls: 'green' },
-    { name: '경영지원팀', sub: 'Kling AI 구독 해지(₩14,000) · Gumroad·Adobe Stock 정산 연결 · W-8BEN 검증', tone: 'gray', pill: '가동 중', cls: 'green' },
-    { name: '지휘실', sub: '기린 · 총괄 비서 · 9개 팀 조율', tone: 'blue', pill: '가동 중', cls: 'green' }
+    { name: '디자인팀', sub: 'DAY 03 벡터 30종 완료 · 판매 중', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '경영기획팀', sub: '12월 목표·일정 초안', tone: 'blue', pill: '신설', cls: 'green' },
+    { name: '콘텐츠제작팀', sub: '크라우드픽 13종 변환 · 툴디 50종 전처리', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '품질관리팀', sub: '툴디 50/50 · DAY 03 90파일 검수', tone: 'amber', pill: '가동 중', cls: 'green' },
+    { name: '상품운영팀', sub: 'Gumroad 10종 판매 · 심사 4곳', tone: 'blue', pill: '가동 중', cls: 'green' },
+    { name: '마케팅팀', sub: '인스타툰 재개 준비', tone: 'green', pill: '신설', cls: 'green' },
+    { name: '경영지원팀', sub: 'Kling 해지 · 정산 연결 · W-8BEN', tone: 'gray', pill: '가동 중', cls: 'green' },
+    { name: '지휘실', sub: '기린 · 9개 팀 조율', tone: 'blue', pill: '가동 중', cls: 'green' }
   ];
 
   var CONNECTION_STATUS = [
-    { name: '쿠팡', sub: '김*연 계정 · 리뷰 23건 등록 완료, 남은 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: '네이버페이', sub: 'ms*** · 리뷰 2건, +350원 적립 · 잔액 1,404원', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: '다이소몰', sub: '리뷰 72건 완료 · 포인트 770P (702P 적립 확인 · 매장 694P)', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: '네이버 캘린더', sub: 'ms*** · 오늘·12월 예정 일정 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: 'Gmail', sub: 'kms***@gmail.com · 구독 갱신·영수증·중요 알림 확인', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: '네이버 메일', sub: 'ms***@naver.com · 광고·프로모션 4,831건 휴지통 정리 완료', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: '아이폰 걸음 수', sub: '최근 확인 55걸음(11/29) · 약 34m', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: '아이폰 미리 알림', sub: '미리 알림 연동 완료 · 미완료 1건', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: 'Google 캘린더', sub: '향후 30일 예정 일정 0건 · 아침 브리핑에 함께 정리', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: 'Notion', sub: '소연 김의 Notion · KILIN WORK OS · 디자인 작업목록에 Adobe Stock 건 반영', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: 'Adobe Stock', sub: '기여자 포털 · PayPal 정산 연결 · W-8BEN 검증 완료(2029-12-31) · 샘플 PNG 4건 미수락 · 벡터 1건 In review', tone: 'green', pill: '연결 완료', cls: 'green' }
+    { name: '쿠팡', sub: '리뷰 23건 완료 · 남은 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: '네이버페이', sub: '리뷰 2건 · +350원 · 잔액 1,404원', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: '다이소몰', sub: '리뷰 72건 · 포인트 770P', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: '네이버 캘린더', sub: '12월 예정 일정 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: 'Gmail', sub: '구독·영수증·중요 알림 확인', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: '네이버 메일', sub: '광고·프로모션 4,831통 정리 완료', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: '아이폰 걸음 수', sub: '최근 55걸음(11/29) · 약 34m', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: '아이폰 미리 알림', sub: '연동 완료 · 미완료 1건', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: 'Google 캘린더', sub: '30일 예정 일정 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: 'Notion', sub: 'KILIN WORK OS · 디자인 작업목록', tone: 'green', pill: '연결 완료', cls: 'green' },
+    { name: 'Adobe Stock', sub: 'PNG 4건 미수락 · 벡터 1건 심사', tone: 'green', pill: '연결 완료', cls: 'green' }
   ];
 
   function rowHtml(p){
