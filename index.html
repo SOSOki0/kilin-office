@@ -483,17 +483,17 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.40</span>
-        <h2>DAY 04 베이커리·카페 요소 30종, Gumroad 초안까지 저장 완료</h2>
-        <p>판매 중 <b>10종</b> · 심사 중 <b>4곳</b> · 남은 결정은 <b>DAY 04 공개(Publish) 승인</b>이에요.</p>
+        <span class="badge">Workspace · v1.41</span>
+        <h2>DAY 04 버터 베이커리 30종, Gumroad $8.99로 판매 시작</h2>
+        <p>판매 중 <b>11종</b> · 심사 중 <b>4곳</b> · 남은 결정은 <b>이미지 생성 크레딧 충전</b>이에요.</p>
       </div>
 
       <div class="chips">
         <button class="chip on" id="motionToggle" type="button" aria-pressed="true"><i class="mdot"></i>모션 ON</button>
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>가동 9팀 · 3개 포드</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Gumroad 10종 판매 중</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Gumroad 11종 판매 중</span>
         <span class="chip"><i class="mdot" style="background:#f0a92a"></i>심사 중 4곳 · 크몽·툴디·크라우드픽·Adobe</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>결정 1건 · DAY 04 공개</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>결정 1건 · 이미지 크레딧</span>
       </div>
 
       <div class="office-grid">
@@ -672,9 +672,9 @@
             <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/midnight-celestial-30" target="_blank" rel="noopener">판매 중</a>
           </div>
           <div class="part-row">
-            <span class="ring tone-amber"></span>
-            <div class="pr-main"><b>Gumroad DAY 04 버터 베이커리</b><span>12/5 초안 · $8.99 · 벡터 SVG 30 + PNG 60 · 비공개</span></div>
-            <span class="pill amber">초안</span>
+            <span class="ring tone-green"></span>
+            <div class="pr-main"><b>Gumroad DAY 04 버터 베이커리</b><span>12/5 공개 · $8.99 · 벡터 SVG 30 + PNG 60</span></div>
+            <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/butter-bakery-morning-30" target="_blank" rel="noopener">판매 중</a>
           </div>
           <div class="part-row">
             <span class="ring tone-green"></span>
@@ -718,7 +718,7 @@
       <div class="card">
         <div class="section-title">
                     <h2>Gumroad 스토어</h2>
-          <span class="count">판매 중 10종 · 12/5 DAY 04 초안 준비</span>
+          <span class="count">판매 중 11종 · 12/5 DAY 04 판매 시작</span>
         </div>
         <div class="part-row">
           <span class="ring tone-green"></span>
@@ -726,8 +726,13 @@
           <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/" target="_blank" rel="noopener">스토어 열기</a>
         </div>
         <details class="fold">
-          <summary>판매 상품 10종 보기</summary>
+          <summary>판매 상품 11종 보기</summary>
           <div style="margin-top:2px">
+            <div class="part-row">
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>Butter Bakery Morning 30</b><span>베이커리·카페 30종 · SVG 30 + PNG 60 · AI 미사용</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/butter-bakery-morning-30" target="_blank" rel="noopener">$8.99</a>
+            </div>
             <div class="part-row">
               <span class="ring tone-green"></span>
               <div class="pr-main"><b>Midnight Celestial 30</b><span>별밤 요소 30종 · SVG 30 + PNG 60 · AI 미사용</span></div>
@@ -821,7 +826,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.40</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.41</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -850,7 +855,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 42;
+  var DATA_VERSION = 43;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -947,7 +952,7 @@
     ['t95','품질관리팀','DAY 04 90파일 전수 검수 — 순백·금지색 0px · 크롭 여백 1.14~1.17% · 해시 오탐 3쌍 육안 PASS','2026-12-05'],
     ['t96','상품운영팀','Gumroad DAY 04 「Butter Bakery Morning 30」 비공개 초안 저장 ($8.99 · ZIP 7개 30.9MB · 태그 10개 · 환불 없음 · AI 미사용)','2026-12-05'],
     ['t97','운영팀','미리캔버스·툴디 DAY 04 크롭 PNG·SVG·메타데이터 CSV 준비 — 심사 슬롯이 열리면 업로드',null],
-    ['t98','상품운영팀','Gumroad DAY 04 공개(Publish) 승인 대기 — 소연님 확인 후 공개 · sunbeam150.gumroad.com/l/butter-bakery-morning-30',null]
+    ['t98','상품운영팀','Gumroad DAY 04 「Butter Bakery Morning 30」 공개(Publish) 완료(12/5 11:20) — $8.99 판매 중 · 스토어프론트 노출 확인 · sunbeam150.gumroad.com/l/butter-bakery-morning-30','2026-12-05']
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -955,7 +960,7 @@
      소연님이 직접 추가한 작업은 그대로 살려 둔다. */
   (function migrate(){
     if(get(K + 'dataVersion', 1) >= DATA_VERSION){ return; }
-    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1, t19: 1, t20: 1, t21: 1, t22: 1, t23: 1, t24: 1, t25: 1, t26: 1, t27: 1, t28: 1, t29: 1, t30: 1, t31: 1, t32: 1, t33: 1, t34: 1, t35: 1, t36: 1, t37: 1, t38: 1, t39: 1, t40: 1, t41: 1, t42: 1, t43: 1, t44: 1, t45: 1, t46: 1, t47: 1, t48: 1, t49: 1, t50: 1, t51: 1, t52: 1, t53: 1, t54: 1, t55: 1, t56: 1, t57: 1, t58: 1, t59: 1, t60: 1, t61: 1, t62: 1, t63: 1, t64: 1, t65: 1, t66: 1, t67: 1, t68: 1, t69: 1, t70: 1, t71: 1, t72: 1, t73: 1, t74: 1, t75: 1, t76: 1, t77: 1, t78: 1, t79: 1, t80: 1, t81: 1, t82: 1, t83: 1, t84: 1, t85: 1, t86: 1, t87: 1, t88: 1, t89: 1, t90: 1, t91: 1, t92: 1, t93: 1 };
+    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1, t19: 1, t20: 1, t21: 1, t22: 1, t23: 1, t24: 1, t25: 1, t26: 1, t27: 1, t28: 1, t29: 1, t30: 1, t31: 1, t32: 1, t33: 1, t34: 1, t35: 1, t36: 1, t37: 1, t38: 1, t39: 1, t40: 1, t41: 1, t42: 1, t43: 1, t44: 1, t45: 1, t46: 1, t47: 1, t48: 1, t49: 1, t50: 1, t51: 1, t52: 1, t53: 1, t54: 1, t55: 1, t56: 1, t57: 1, t58: 1, t59: 1, t60: 1, t61: 1, t62: 1, t63: 1, t64: 1, t65: 1, t66: 1, t67: 1, t68: 1, t69: 1, t70: 1, t71: 1, t72: 1, t73: 1, t74: 1, t75: 1, t76: 1, t77: 1, t78: 1, t79: 1, t80: 1, t81: 1, t82: 1, t83: 1, t84: 1, t85: 1, t86: 1, t87: 1, t88: 1, t89: 1, t90: 1, t91: 1, t92: 1, t93: 1, t94: 1, t95: 1, t96: 1, t97: 1, t98: 1 };
     var saved = get(K + 'tasks', null);
     var custom = Array.isArray(saved) ? saved.filter(function(t){ return !OLD_DEFAULT_IDS[t.id]; }) : [];
     /* 개편으로 사라진 파트 이름은 새 팀 이름으로 옮겨, 직접 추가한 작업이 필터에서 사라지지 않게 한다. */
@@ -963,6 +968,10 @@
     custom.forEach(function(t){ if(PART_RENAME[t.part]){ t.part = PART_RENAME[t.part]; } });
     /* 완료 표시만 있고 완료일이 없는 직접 추가 작업은 오늘 완료로 채워 7일 규칙에 포함한다. */
     custom.forEach(function(t){ if(t.done && !t.completedAt){ t.completedAt = localDateStr(); } });
+    /* 기본 목록과 같은 id가 남아 있으면 한 번만 보이도록 중복을 걸러 낸다. */
+    var defIds = {};
+    DEFAULT_TASKS.forEach(function(t){ defIds[t.id] = 1; });
+    custom = custom.filter(function(t){ return !defIds[t.id]; });
     set(K + 'tasks', DEFAULT_TASKS.concat(custom));
     /* v1.24에서 모션 토글이 '캐릭터 움직임'까지 담당하게 되어, 처음 v1.24를 열 때는 켜진 상태로 보여 준다. */
     if(get(K + 'dataVersion', 1) < 25){ set(K + 'motion', true); }
@@ -1136,8 +1145,8 @@
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
       role: '아홉 팀의 진행 상황을 모아, 소연님이 결정할 안건만 브리핑으로 정리하는 공간이에요.',
       recent: [
-        'DAY 04 버터 베이커리 30종 제작 완료, Gumroad 초안(12/5) — 공개 승인 대기',
-        'DAY 03 셀레스철 30종 Gumroad $8.99 공개(12/4) — 판매 중 10종'
+        'DAY 04 버터 베이커리 30종 Gumroad $8.99 공개(12/5 11:20) — 판매 중 11종',
+        'DAY 03 셀레스철 30종 Gumroad $8.99 공개(12/4)'
       ],
       action: { tab: 'meeting', label: '회의실 탭 열기' }
     },
@@ -1146,8 +1155,8 @@
       tone: 'blue', status: '권한 설정 · 되돌리기 힘든 일만 허락 받기', statusTone: 'blue',
       role: '아홉 팀을 총괄하고, 소연님 확인이 필요한 일만 모아 보고하는 자리예요.',
       recent: [
-        'DAY 04 베이커리 30종 제작·검수 후 Gumroad 초안 저장',
-        '남은 결정은 DAY 04 공개(Publish) 승인 하나'
+        'DAY 04 베이커리 30종 제작·검수 후 Gumroad $8.99 공개 완료',
+        '남은 결정은 이미지 생성 크레딧 충전 여부 하나'
       ],
       action: { tab: 'status', label: '가동 현황 보기' }
     },
@@ -1173,7 +1182,7 @@
     },
     design: {
       name: '디자인팀', sub: '캐릭터 · 시안 · 컬러 · 가이드',
-      tone: 'amber', status: 'DAY 04 베이커리 30종 제작 완료 · Gumroad 초안', statusTone: 'green',
+      tone: 'amber', status: 'DAY 04 베이커리 30종 제작 · Gumroad $8.99 판매 중', statusTone: 'green',
       role: '캐릭터 디자인과 상품 시안, 컬러·디자인 가이드를 맡아요.',
       recent: [
         'DAY 04 버터 베이커리 30종 직접 벡터 제작 · QA PASS 30/30',
@@ -1213,11 +1222,11 @@
     },
     product: {
       name: '상품운영팀', sub: '키워드 · 등록 · 심사',
-      tone: 'blue', status: 'Gumroad 10종 판매 중 · DAY 04 초안 저장', statusTone: 'green',
+      tone: 'blue', status: 'Gumroad 11종 판매 중 · DAY 04 공개 완료', statusTone: 'green',
       role: '상품 키워드와 소개 문구, 플랫폼 등록과 심사·재등록을 맡아요.',
       recent: [
-        'Gumroad DAY 04 초안 저장($8.99·비공개) — 공개 승인 대기',
-        'Gumroad DAY 03 공개 완료 — 판매 중 10종'
+        'Gumroad DAY 04 공개 완료($8.99) — 판매 중 11종',
+        'Gumroad DAY 03 공개 완료 — 셀레스철 30종 $8.99'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
@@ -1309,7 +1318,7 @@
 
   /* ── 회의실: 브리핑 안건 ──────────────────────────────── */
   var AGENDA = [
-    { part: '상품운영팀', text: 'DAY 04 음식·카페 30종(12/5 09:00) 제작 준비 — Gumroad $8.99 공개까지 DAY 03과 같은 흐름으로 진행할지 확인', who: 'MONG STUDIO' },
+    { part: '마케팅팀', text: 'DAY 04까지 네 시리즈 모두 판매 중(11종) — 첫 판매를 만들 홍보 채널(Instagram·Pinterest·X) 우선순위와 무료 샘플팩 배포를 결정', who: '소연님' },
     { part: '경영지원팀', text: '이미지 생성 크레딧 소진(12/4) — 충전해서 AI 손그림 톤으로 돌아갈지, 벡터 노선으로 계속 갈지 결정', who: '소연님' },
     { part: '마케팅팀', text: 'DAY 02 발렌타인 30종을 2월 시즌에 맞춰 미리캔버스·툴디 심사 슬롯이 열리면 올릴지 결정', who: '소연님' },
     { part: '상품운영팀', text: '크라우드픽 1차 5컷 심사 결과 확인 (심사 중 5/13 · 평균 10~14일) — 통과하면 2차 8컷 업로드, 반려·증빙 요구가 오면 크라우드픽을 접을지 판단', who: '상품운영팀' },
@@ -1614,7 +1623,7 @@
     { name: '경영기획팀', sub: '12월 목표·일정 초안', tone: 'blue', pill: '신설', cls: 'green' },
     { name: '콘텐츠제작팀', sub: '크라우드픽 13종 변환 · 툴디 50종 전처리', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '품질관리팀', sub: '툴디 50/50 · DAY 03 90파일 검수', tone: 'amber', pill: '가동 중', cls: 'green' },
-    { name: '상품운영팀', sub: 'Gumroad 10종 판매 · 심사 4곳', tone: 'blue', pill: '가동 중', cls: 'green' },
+    { name: '상품운영팀', sub: 'Gumroad 11종 판매 · 심사 4곳', tone: 'blue', pill: '가동 중', cls: 'green' },
     { name: '마케팅팀', sub: '인스타툰 재개 준비', tone: 'green', pill: '신설', cls: 'green' },
     { name: '경영지원팀', sub: 'Kling 해지 · 정산 연결 · W-8BEN', tone: 'gray', pill: '가동 중', cls: 'green' },
     { name: '지휘실', sub: '기린 · 9개 팀 조율', tone: 'blue', pill: '가동 중', cls: 'green' }
