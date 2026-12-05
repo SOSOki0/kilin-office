@@ -483,9 +483,9 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.39</span>
-        <h2>DAY 03 별밤 요소 30종, Gumroad에 $8.99로 공개 완료</h2>
-        <p>판매 중 <b>10종</b> · 심사 중 <b>4곳</b> · 남은 결정은 <b>이미지 크레딧 충전 여부</b> 하나예요.</p>
+        <span class="badge">Workspace · v1.40</span>
+        <h2>DAY 04 베이커리·카페 요소 30종, Gumroad 초안까지 저장 완료</h2>
+        <p>판매 중 <b>10종</b> · 심사 중 <b>4곳</b> · 남은 결정은 <b>DAY 04 공개(Publish) 승인</b>이에요.</p>
       </div>
 
       <div class="chips">
@@ -672,6 +672,11 @@
             <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/midnight-celestial-30" target="_blank" rel="noopener">판매 중</a>
           </div>
           <div class="part-row">
+            <span class="ring tone-amber"></span>
+            <div class="pr-main"><b>Gumroad DAY 04 버터 베이커리</b><span>12/5 초안 · $8.99 · 벡터 SVG 30 + PNG 60 · 비공개</span></div>
+            <span class="pill amber">초안</span>
+          </div>
+          <div class="part-row">
             <span class="ring tone-green"></span>
             <div class="pr-main"><b>Gumroad 7종 (영문)</b><span>12/1 공개 · 무료 1 + $7.99 5 + 번들 $19.99</span></div>
             <span class="pill green">판매 중</span>
@@ -713,7 +718,7 @@
       <div class="card">
         <div class="section-title">
                     <h2>Gumroad 스토어</h2>
-          <span class="count">판매 중 10종 · 12/4 DAY 03 공개</span>
+          <span class="count">판매 중 10종 · 12/5 DAY 04 초안 준비</span>
         </div>
         <div class="part-row">
           <span class="ring tone-green"></span>
@@ -816,7 +821,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.39</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.40</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -845,7 +850,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 40;
+  var DATA_VERSION = 41;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -937,7 +942,12 @@
     ['t90','상품운영팀','Gumroad DAY 03 「Midnight Celestial 30」 비공개 초안 저장 ($8.99 · ZIP 5개 29.8MB · 태그 10개 · AI 미사용 표기)','2026-12-04'],
     ['t91','상품운영팀','Gumroad DAY 03 「Midnight Celestial 30」 공개(Publish) 완료(12/4 10:24) — $8.99 판매 중 · sunbeam150.gumroad.com/l/midnight-celestial-30','2026-12-04'],
     ['t92','운영팀','미리캔버스·툴디 DAY 03 크롭 PNG·SVG·메타데이터 CSV 준비 — 심사 슬롯이 열리면 업로드',null],
-    ['t93','경영지원팀','이미지 생성 크레딧 충전 여부 결정 — 다음 세트(DAY 04 음식·카페)의 제작 방식이 갈린다',null]
+    ['t93','경영지원팀','이미지 생성 크레딧 충전 여부 결정 — 다음 세트(DAY 04 음식·카페)의 제작 방식이 갈린다',null],
+    ['t94','디자인팀','MONG STUDIO DAY 04 음식·카페 30종 제작 — 버터 베이커리 모닝 Vol.04 · 벡터 SVG 30 + PNG 60 · QA PASS 30/30 (12/5 09:00)','2026-12-05'],
+    ['t95','품질관리팀','DAY 04 90파일 전수 검수 — 순백·금지색 0px · 크롭 여백 1.14~1.17% · 해시 오탐 3쌍 육안 PASS','2026-12-05'],
+    ['t96','상품운영팀','Gumroad DAY 04 「Butter Bakery Morning 30」 비공개 초안 저장 ($8.99 · ZIP 7개 30.9MB · 태그 10개 · 환불 없음 · AI 미사용)','2026-12-05'],
+    ['t97','운영팀','미리캔버스·툴디 DAY 04 크롭 PNG·SVG·메타데이터 CSV 준비 — 심사 슬롯이 열리면 업로드',null],
+    ['t98','상품운영팀','Gumroad DAY 04 공개(Publish) 승인 대기 — 소연님 확인 후 공개 · sunbeam150.gumroad.com/l/butter-bakery-morning-30',null]
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -1163,11 +1173,11 @@
     },
     design: {
       name: '디자인팀', sub: '캐릭터 · 시안 · 컬러 · 가이드',
-      tone: 'amber', status: 'DAY 03 벡터 30종 제작·검수 완료 · $8.99 판매 중', statusTone: 'green',
+      tone: 'amber', status: 'DAY 04 베이커리 30종 제작 완료 · Gumroad 초안', statusTone: 'green',
       role: '캐릭터 디자인과 상품 시안, 컬러·디자인 가이드를 맡아요.',
       recent: [
-        'DAY 03 셀레스철 30종 직접 벡터 제작 · QA PASS 30/30',
-        'DAY 02 발렌타인 30종 제작 · 026 재작업 후 PASS'
+        'DAY 04 버터 베이커리 30종 직접 벡터 제작 · QA PASS 30/30',
+        'DAY 03 셀레스철 30종 직접 벡터 제작 · QA PASS 30/30'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
@@ -1193,21 +1203,21 @@
     },
     quality: {
       name: '품질관리팀', sub: '검수 · 해상도 · 제출 규격',
-      tone: 'amber', status: 'DAY 03 90파일 전수 검수 PASS', statusTone: 'green',
+      tone: 'amber', status: 'DAY 04 90파일 전수 검수 PASS', statusTone: 'green',
       role: '디자인 검수와 해상도·제출 규격 확인을 맡아요.',
       recent: [
-        'DAY 03 90파일 검수 · 018·023 재작업 후 PASS',
-        'DAY 02 60파일 검수 · 026 재작업 후 PASS'
+        'DAY 04 90파일 검수 · 크롭 여백 1.14~1.17% · 오탐 3쌍 육안 PASS',
+        'DAY 03 90파일 검수 · 018·023 재작업 후 PASS'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     product: {
       name: '상품운영팀', sub: '키워드 · 등록 · 심사',
-      tone: 'blue', status: 'Gumroad 10종 판매 중 · 심사 4곳 진행 중', statusTone: 'green',
+      tone: 'blue', status: 'Gumroad 10종 판매 중 · DAY 04 초안 저장', statusTone: 'green',
       role: '상품 키워드와 소개 문구, 플랫폼 등록과 심사·재등록을 맡아요.',
       recent: [
-        'Gumroad DAY 03 공개 완료 — 판매 중 10종',
-        'Adobe Stock PNG 4건 미수락 · 벡터 1건 In review'
+        'Gumroad DAY 04 초안 저장($8.99·비공개) — 공개 승인 대기',
+        'Gumroad DAY 03 공개 완료 — 판매 중 10종'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
