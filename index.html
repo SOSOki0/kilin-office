@@ -483,17 +483,18 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.42</span>
-        <h2>DAY 05 볼드 바우하우스 30종 완성, Gumroad 초안 $8.99 저장</h2>
-        <p>판매 중 <b>11종</b> · 초안 <b>1건</b> · 심사 중 <b>4곳</b> · 남은 결정은 <b>공개 승인</b>과 <b>이미지 생성 크레딧</b>이에요.</p>
+        <span class="badge">Workspace · v1.43</span>
+        <h2>DAY 05 볼드 바우하우스, Gumroad $8.99 공개 완료 — 판매 중 12종</h2>
+        <p>판매 중 <b>12종</b> · 초안 <b>0건</b> · 심사 중 <b>4곳</b> · 남은 결정은 <b>이미지 생성 크레딧</b>과 <b>첫 판매 홍보</b>예요.</p>
       </div>
 
       <div class="chips">
         <button class="chip on" id="motionToggle" type="button" aria-pressed="true"><i class="mdot"></i>모션 ON</button>
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>가동 9팀 · 3개 포드</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Gumroad 11종 판매 중 · 초안 1</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Gumroad 12종 판매 중 · 초안 0</span>
         <span class="chip"><i class="mdot" style="background:#f0a92a"></i>심사 중 4곳 · 크몽·툴디·크라우드픽·Adobe</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>결정 2건 · DAY 05 공개 · 크레딧</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>Adobe Stock A 4종 In review</span>
+        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>결정 2건 · 크레딧 · 첫 판매 홍보</span>
       </div>
 
       <div class="office-grid">
@@ -718,7 +719,7 @@
       <div class="card">
         <div class="section-title">
                     <h2>Gumroad 스토어</h2>
-          <span class="count">판매 중 11종 · DAY 05 초안 승인 대기</span>
+          <span class="count">판매 중 12종 · 초안 0건</span>
         </div>
         <div class="part-row">
           <span class="ring tone-green"></span>
@@ -726,12 +727,12 @@
           <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/" target="_blank" rel="noopener">스토어 열기</a>
         </div>
         <details class="fold">
-          <summary>판매 상품 11종 + 초안 1건 보기</summary>
+          <summary>판매 상품 12종 보기</summary>
           <div style="margin-top:2px">
             <div class="part-row">
-              <span class="ring tone-amber"></span>
-              <div class="pr-main"><b>Gumroad DAY 05 볼드 바우하우스</b><span>12/6 초안 저장 · $8.99 · 벡터 SVG 30 + PNG 60</span></div>
-              <a class="pill amber" style="text-decoration:none" href="https://gumroad.com/products/zcqdfe/edit" target="_blank" rel="noopener">초안 · 승인 대기</a>
+              <span class="ring tone-green"></span>
+              <div class="pr-main"><b>Gumroad DAY 05 볼드 바우하우스</b><span>12/6 공개 완료 · $8.99 · 벡터 SVG 30 + PNG 60 · 환불 없음 · AI 미사용</span></div>
+              <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/bold-bauhaus-30" target="_blank" rel="noopener">$8.99</a>
             </div>
             <div class="part-row">
               <span class="ring tone-green"></span>
@@ -790,7 +791,7 @@
             </div>
           </div>
         </details>
-        <p class="hint">한국에서는 ₩11,929 · ₩10,602 · ₩26,524로 보여요. 판매 0건이라 Discover 노출은 판매 1건 뒤에 열려요.</p>
+        <p class="hint">DAY 05는 12/6 09:47 공개했고 판매 페이지에 “No refunds allowed”가 표시돼요. 판매 0건이라 Discover 노출은 판매 1건 뒤에 열려요.</p>
       </div>
 
       <div class="card">
@@ -831,7 +832,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.42</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.43</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -860,7 +861,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 44;
+  var DATA_VERSION = 45;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -962,7 +963,8 @@
     ['t100','품질관리팀','DAY 05 90파일 전수 검수 — 순백·금지색 0px · 여백 1.0~1.17% · 평균해시 오탐 1쌍(020↔030) 육안 PASS','2026-12-06'],
     ['t101','상품운영팀','Gumroad DAY 05 「Bold Bauhaus 30」 비공개 초안 저장 ($8.99 · ZIP 7개 24.2MB · 태그 10개 · Vector Graphics)','2026-12-06'],
     ['t102','운영팀','미리캔버스·툴디 DAY 05 크롭 PNG·SVG·메타데이터 CSV 준비 — 심사 슬롯이 열리면 업로드',null],
-    ['t103','상품운영팀','Gumroad DAY 05 「Bold Bauhaus 30」 공개 승인 대기 — 환불 정책 No refunds allowed 변경 후 Publish',null]
+    ['t103','상품운영팀','Gumroad DAY 05 「Bold Bauhaus 30」 공개(Publish) 완료(12/6 09:47) — $8.99 판매 중 · 환불 정책 No refunds allowed · sunbeam150.gumroad.com/l/bold-bauhaus-30','2026-12-06'],
+    ['t104','상품운영팀','Adobe Stock A 4종(셀레스철 우표·마카롱 3종) 제출 완료 — In review 4건 · 심사 최대 8주','2026-12-06']
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -970,7 +972,7 @@
      소연님이 직접 추가한 작업은 그대로 살려 둔다. */
   (function migrate(){
     if(get(K + 'dataVersion', 1) >= DATA_VERSION){ return; }
-    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1, t19: 1, t20: 1, t21: 1, t22: 1, t23: 1, t24: 1, t25: 1, t26: 1, t27: 1, t28: 1, t29: 1, t30: 1, t31: 1, t32: 1, t33: 1, t34: 1, t35: 1, t36: 1, t37: 1, t38: 1, t39: 1, t40: 1, t41: 1, t42: 1, t43: 1, t44: 1, t45: 1, t46: 1, t47: 1, t48: 1, t49: 1, t50: 1, t51: 1, t52: 1, t53: 1, t54: 1, t55: 1, t56: 1, t57: 1, t58: 1, t59: 1, t60: 1, t61: 1, t62: 1, t63: 1, t64: 1, t65: 1, t66: 1, t67: 1, t68: 1, t69: 1, t70: 1, t71: 1, t72: 1, t73: 1, t74: 1, t75: 1, t76: 1, t77: 1, t78: 1, t79: 1, t80: 1, t81: 1, t82: 1, t83: 1, t84: 1, t85: 1, t86: 1, t87: 1, t88: 1, t89: 1, t90: 1, t91: 1, t92: 1, t93: 1, t94: 1, t95: 1, t96: 1, t97: 1, t98: 1 };
+    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1, t19: 1, t20: 1, t21: 1, t22: 1, t23: 1, t24: 1, t25: 1, t26: 1, t27: 1, t28: 1, t29: 1, t30: 1, t31: 1, t32: 1, t33: 1, t34: 1, t35: 1, t36: 1, t37: 1, t38: 1, t39: 1, t40: 1, t41: 1, t42: 1, t43: 1, t44: 1, t45: 1, t46: 1, t47: 1, t48: 1, t49: 1, t50: 1, t51: 1, t52: 1, t53: 1, t54: 1, t55: 1, t56: 1, t57: 1, t58: 1, t59: 1, t60: 1, t61: 1, t62: 1, t63: 1, t64: 1, t65: 1, t66: 1, t67: 1, t68: 1, t69: 1, t70: 1, t71: 1, t72: 1, t73: 1, t74: 1, t75: 1, t76: 1, t77: 1, t78: 1, t79: 1, t80: 1, t81: 1, t82: 1, t83: 1, t84: 1, t85: 1, t86: 1, t87: 1, t88: 1, t89: 1, t90: 1, t91: 1, t92: 1, t93: 1, t94: 1, t95: 1, t96: 1, t97: 1, t98: 1, t99: 1, t100: 1, t101: 1, t102: 1, t103: 1 };
     var saved = get(K + 'tasks', null);
     var custom = Array.isArray(saved) ? saved.filter(function(t){ return !OLD_DEFAULT_IDS[t.id]; }) : [];
     /* 개편으로 사라진 파트 이름은 새 팀 이름으로 옮겨, 직접 추가한 작업이 필터에서 사라지지 않게 한다. */
@@ -1155,8 +1157,8 @@
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
       role: '아홉 팀의 진행 상황을 모아, 소연님이 결정할 안건만 브리핑으로 정리하는 공간이에요.',
       recent: [
-        'DAY 05 볼드 바우하우스 30종 완성 · Gumroad 초안 $8.99(12/6) — 공개 승인 대기',
-        'DAY 04 버터 베이커리 30종 판매 중 — 누적 11종'
+        'DAY 05 볼드 바우하우스 30종 $8.99 공개 완료(12/6) — 판매 중 12종',
+        'Adobe Stock A 4종 In review · 심사 최대 8주'
       ],
       action: { tab: 'meeting', label: '회의실 탭 열기' }
     },
@@ -1165,8 +1167,8 @@
       tone: 'blue', status: '권한 설정 · 되돌리기 힘든 일만 허락 받기', statusTone: 'blue',
       role: '아홉 팀을 총괄하고, 소연님 확인이 필요한 일만 모아 보고하는 자리예요.',
       recent: [
-        'DAY 05 도형 30종을 0원 벡터로 완성 — Gumroad 초안 저장',
-        '남은 결정은 DAY 05 공개 승인과 이미지 생성 크레딧 충전'
+        'DAY 05 도형 30종 Gumroad $8.99 공개 · 환불 정책 No refunds allowed 적용',
+        '남은 결정은 이미지 생성 크레딧 충전과 첫 판매 홍보'
       ],
       action: { tab: 'status', label: '가동 현황 보기' }
     },
@@ -1192,11 +1194,11 @@
     },
     design: {
       name: '디자인팀', sub: '캐릭터 · 시안 · 컬러 · 가이드',
-      tone: 'amber', status: 'DAY 05 볼드 바우하우스 30종 제작 · Gumroad 초안 $8.99', statusTone: 'green',
+      tone: 'amber', status: 'DAY 05 볼드 바우하우스 30종 판매 중 · DAY 06은 12/7', statusTone: 'green',
       role: '캐릭터 디자인과 상품 시안, 컬러·디자인 가이드를 맡아요.',
       recent: [
-        'DAY 05 추상·도형 30종 직접 벡터 제작 · QA PASS 30/30',
-        'DAY 04 버터 베이커리 30종 판매 중'
+        'DAY 05 추상·도형 30종 Gumroad 판매 중($8.99)',
+        'DAY 06 업무·교육 30종은 12/7 09:00 착수 예정'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
@@ -1232,11 +1234,11 @@
     },
     product: {
       name: '상품운영팀', sub: '키워드 · 등록 · 심사',
-      tone: 'blue', status: 'Gumroad 11종 판매 중 · DAY 05 초안 승인 대기', statusTone: 'amber',
+      tone: 'blue', status: 'Gumroad 12종 판매 중 · Adobe A 4종 In review', statusTone: 'green',
       role: '상품 키워드와 소개 문구, 플랫폼 등록과 심사·재등록을 맡아요.',
       recent: [
-        'Gumroad DAY 05 초안 저장($8.99) — 공개 승인 대기',
-        'Gumroad DAY 04 공개 완료 — 누적 11종 판매 중'
+        'Gumroad DAY 05 $8.99 공개 완료 — 판매 중 12종',
+        'Adobe Stock A 4종 In review 제출 완료'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
@@ -1328,8 +1330,8 @@
 
   /* ── 회의실: 브리핑 안건 ──────────────────────────────── */
   var AGENDA = [
-    { part: '상품운영팀', text: 'DAY 05 볼드 바우하우스 30종 Gumroad 초안($8.99) — 공개 승인과 함께 환불 정책(현재 30일 보증 → No refunds allowed) 변경 여부를 결정', who: '소연님' },
-    { part: '마케팅팀', text: 'DAY 04까지 네 시리즈 모두 판매 중(11종) — 첫 판매를 만들 홍보 채널(Instagram·Pinterest·X) 우선순위와 무료 샘플팩 배포를 결정', who: '소연님' },
+    { part: '상품운영팀', text: 'Adobe Stock A 4종(셀레스철 우표·마카롱 3종) In review(12/6 제출, 최대 8주) — 결과가 나오면 77종 후속 업로드와 Shutterstock 진행을 결정', who: '소연님' },
+    { part: '마케팅팀', text: 'DAY 05까지 다섯 시리즈 모두 판매 중(12종) — 첫 판매를 만들 홍보 채널(Instagram·Pinterest·X) 우선순위와 무료 샘플팩 배포를 결정', who: '소연님' },
     { part: '경영지원팀', text: '이미지 생성 크레딧 소진(12/4) — 충전해서 AI 손그림 톤으로 돌아갈지, 벡터 노선으로 계속 갈지 결정', who: '소연님' },
     { part: '마케팅팀', text: 'DAY 02 발렌타인 30종을 2월 시즌에 맞춰 미리캔버스·툴디 심사 슬롯이 열리면 올릴지 결정', who: '소연님' },
     { part: '상품운영팀', text: '크라우드픽 1차 5컷 심사 결과 확인 (심사 중 5/13 · 평균 10~14일) — 통과하면 2차 8컷 업로드, 반려·증빙 요구가 오면 크라우드픽을 접을지 판단', who: '상품운영팀' },
@@ -1630,11 +1632,11 @@
   var TEAM_STATUS = [
     { name: '운영팀', sub: '쇼핑·포인트·일정·메일 · 다이소몰 770P', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '콘텐츠기획팀', sub: '인스타툰 보류 · 다음 상품 기획', tone: 'blue', pill: '보류', cls: 'gray' },
-    { name: '디자인팀', sub: 'DAY 03 벡터 30종 완료 · 판매 중', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '디자인팀', sub: 'DAY 05 볼드 바우하우스 판매 중 · DAY 06 12/7', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '경영기획팀', sub: '12월 목표·일정 초안', tone: 'blue', pill: '신설', cls: 'green' },
     { name: '콘텐츠제작팀', sub: '크라우드픽 13종 변환 · 툴디 50종 전처리', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '품질관리팀', sub: '툴디 50/50 · DAY 03 90파일 검수', tone: 'amber', pill: '가동 중', cls: 'green' },
-    { name: '상품운영팀', sub: 'Gumroad 11종 판매 · 심사 4곳', tone: 'blue', pill: '가동 중', cls: 'green' },
+    { name: '품질관리팀', sub: 'DAY 05 90파일 검수 PASS · 순백·금지색 0px', tone: 'amber', pill: '가동 중', cls: 'green' },
+    { name: '상품운영팀', sub: 'Gumroad 12종 판매 중 · Adobe A 4 In review', tone: 'blue', pill: '가동 중', cls: 'green' },
     { name: '마케팅팀', sub: '인스타툰 재개 준비', tone: 'green', pill: '신설', cls: 'green' },
     { name: '경영지원팀', sub: 'Kling 해지 · 정산 연결 · W-8BEN', tone: 'gray', pill: '가동 중', cls: 'green' },
     { name: '지휘실', sub: '기린 · 9개 팀 조율', tone: 'blue', pill: '가동 중', cls: 'green' }
@@ -1651,7 +1653,7 @@
     { name: '아이폰 미리 알림', sub: '연동 완료 · 미완료 1건', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: 'Google 캘린더', sub: '30일 예정 일정 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: 'Notion', sub: 'KILIN WORK OS · 디자인 작업목록', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: 'Adobe Stock', sub: 'PNG 4건 미수락 · 벡터 1건 심사', tone: 'green', pill: '연결 완료', cls: 'green' }
+    { name: 'Adobe Stock', sub: 'A 4종 In review · 벡터 1건 심사 · PNG 4건 미수락', tone: 'green', pill: '연결 완료', cls: 'green' }
   ];
 
   function rowHtml(p){
