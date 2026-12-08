@@ -483,9 +483,9 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.46</span>
-        <h2>DAY 07 파티 팝 리본 30종 공개 — $8.99 판매 중 · 누적 14종</h2>
-        <p>판매 중 <b>14종</b> · 초안 <b>0건</b> · 심사 중 <b>4곳</b> · 오늘 <b>DAY 07 리본·장식 30종</b>을 Gumroad에 <b>$8.99</b>로 공개하고 Pinterest 핀과 Behance 프로젝트까지 올렸어요. 누적 판매는 아직 0건이에요.</p>
+        <span class="badge">Workspace · v1.47</span>
+        <h2>미리캔버스 20건 심사 제출 — 18건 승인 · 거부 2건 보정 재제출 · 크몽 판매 시작</h2>
+        <p>미리캔버스 1차 20종이 <b>18건 승인·2건 거부</b>로 끝났어요. 거부 2건과 제출 예정 30건의 여백을 전수 보정해 <b>20건을 다시 심사 제출</b>(심사 대기 <b>20/20</b>)했고, 제출 예정 <b>12건</b>은 다음 슬롯을 기다려요. 크몽 <b>#884265</b>(굿노트 다이어리 + 캐릭터 스티커 60종)도 오늘 <b>승인 완료</b>되어 판매를 시작했어요.</p>
       </div>
 
       <div class="chips">
@@ -493,7 +493,8 @@
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>가동 9팀 · 3개 포드</span>
         <span class="chip"><i class="mdot" style="background:#3fb789"></i>Gumroad 14종 판매 중 · 초안 0</span>
         <span class="chip"><i class="mdot" style="background:#e8497b"></i>DAY 07 파티 팝 리본 · $8.99 공개</span>
-        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>툴디 대기 30/30 · 미리캔버스 제출 예정 30</span>
+        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>미리캔버스 18건 승인 · 심사 대기 20/20 · 대기 12</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>크몽 #884265 승인 완료 · 판매 중</span>
         <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>Adobe Stock A 4종 In review</span>
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>결정 2건 · 크레딧 충전 · Adobe 결과</span>
       </div>
@@ -640,17 +641,22 @@
       <div class="card">
         <div class="section-title">
                     <h2>MONG STUDIO 출시 현황</h2>
-          <span class="count">판매 8 · 심사 4 · 대기 2 · 보류 2</span>
+          <span class="count">판매 9 · 심사 4 · 대기 2 · 보류 2</span>
         </div>
         <div style="margin-top:8px">
           <div class="part-row">
             <span class="ring tone-amber"></span>
-            <div class="pr-main"><b>크몽 #884265</b><span>굿노트 다이어리 + 캐릭터 스티커 60종 · 승인 대기(영업일 7일)</span></div>
-            <span class="pill amber">심사 제출</span>
+            <div class="pr-main"><b>크몽 #884265</b><span>굿노트 다이어리 + 캐릭터 스티커 60종 · 12/8 승인 완료 · 판매 중</span></div>
+            <span class="pill green">판매 중</span>
           </div>
           <div class="part-row">
             <span class="ring tone-amber"></span>
             <div class="pr-main"><b>툴디 1차 30종</b><span>12/1 제출 · AI 23 + 벡터 7 · 심사 대기 30/30</span></div>
+            <span class="pill amber">심사 대기</span>
+          </div>
+          <div class="part-row">
+            <span class="ring tone-amber"></span>
+            <div class="pr-main"><b>미리캔버스 2차 32종</b><span>12/8 여백 보정 후 20건 제출 · 심사 대기 20/20 · 제출 예정 12</span></div>
             <span class="pill amber">심사 대기</span>
           </div>
           <div class="part-row">
@@ -858,7 +864,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.46</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.47</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -887,7 +893,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 48;
+  var DATA_VERSION = 49;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -1001,7 +1007,12 @@
     ['t112','운영팀','플랫폼 슬롯 확인 — 미리캔버스 제출 예정 30·심사 대기 0·거부됨 2 → 제출 안 함 / 툴디 심사 대기 30/30 가득 → 업로드 불가','2026-12-08'],
     ['t113','상품운영팀','Gumroad DAY 07 「Party Pop Ribbon 30」 공개(Publish) 완료(12/8 12:05) — $8.99 판매 중 · 환불 없음 · 스토어프론트 첫 칸 · sunbeam150.gumroad.com/l/party-pop-ribbon-30','2026-12-08'],
     ['t114','마케팅팀','DAY 07 Pinterest 핀 공개 — 1000×1500 신규 제작 · Graphic Design Assets 보드 · Gumroad 링크 연결','2026-12-08'],
-    ['t115','마케팅팀','DAY 07 Behance 프로젝트 공개(12/8 12:19) — 슬라이드 4장 · 태그 10개 · Gumroad 링크 · 비AI 고지 · behance.net/gallery/259620337','2026-12-08']
+    ['t115','마케팅팀','DAY 07 Behance 프로젝트 공개(12/8 12:19) — 슬라이드 4장 · 태그 10개 · Gumroad 링크 · 비AI 고지 · behance.net/gallery/259620337','2026-12-08'],
+    ['t116','상품운영팀','미리캔버스 1차 20종 심사 결과 확인 — 18건 승인·공개 / 2건 거부(양 얼굴 = 크롭, 핫초코 = 잘림·배경제거)', '2026-12-08'],
+    ['t117','디자인팀','미리캔버스 32건 여백 전수 보정 — SVG 11건 아트보드 밀착(여백 1.8~4.6%) · PNG 21건 알파 크롭 · 핫초코 손잡이 안쪽 흰 구멍 103,619px 투명화','2026-12-08'],
+    ['t118','상품운영팀','미리캔버스 제출 예정 보정본 교체 업로드 + 기존 30건 삭제 — 메타데이터·AI 표기 유지, 거부 2건 삭제 후 재업로드', '2026-12-08'],
+    ['t119','상품운영팀','미리캔버스 20건 심사 제출 완료(12/8 16:41) — 심사 대기 20/20 · 제출 예정 12(꾸미기 SVG 10 + 시계·우산) 다음 슬롯 대기', '2026-12-08'],
+    ['t120','상품운영팀','크몽 #884265 승인 완료(12/8) — 「몽 스튜디오 굿노트 다이어리 + 캐릭터 스티커 60종」 판매 시작', '2026-12-08']
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -1194,8 +1205,8 @@
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
       role: '아홉 팀의 진행 상황을 모아, 소연님이 결정할 안건만 브리핑으로 정리하는 공간이에요.',
       recent: [
-        'DAY 07 파티 팝 리본 30종 Gumroad $8.99 공개(12/8) — 누적 판매 중 14종',
-        'Pinterest DAY 07 핀 공개 · Adobe Stock A 4종 In review'
+        '미리캔버스 18건 승인 · 20건 재제출(12/8) — 누적 심사 대기 20/20',
+        '크몽 #884265 승인 완료 · DAY 07 Gumroad $8.99 공개(누적 14종)'
       ],
       action: { tab: 'meeting', label: '회의실 탭 열기' }
     },
@@ -1205,7 +1216,7 @@
       role: '아홉 팀을 총괄하고, 소연님 확인이 필요한 일만 모아 보고하는 자리예요.',
       recent: [
         'DAY 07 파티 팝 리본 Gumroad $8.99 공개 완료 · 판매 중 14종',
-        '남은 결정은 이미지 생성 크레딧 충전과 Adobe Stock 결과 확인'
+        '미리캔버스 20건 심사 제출(12/8) · 크몽 #884265 승인 완료'
       ],
       action: { tab: 'status', label: '가동 현황 보기' }
     },
@@ -1231,11 +1242,11 @@
     },
     design: {
       name: '디자인팀', sub: '캐릭터 · 시안 · 컬러 · 가이드',
-      tone: 'green', status: 'DAY 07 파티 팝 리본 30종 완성 · $8.99 판매 중', statusTone: 'green',
+      tone: 'green', status: '미리캔버스 여백 보정 32건 · DAY 07 판매 중', statusTone: 'green',
       role: '캐릭터 디자인과 상품 시안, 컬러·디자인 가이드를 맡아요.',
       recent: [
-        'DAY 07 리본·장식 30종 완성 — 벡터 SVG 30 + PNG 60 · QA PASS 30/30',
-        'Gumroad $8.99 공개 완료 · 다음 DAY 08 프레임·테두리(12/9 09:00)'
+        '미리캔버스 32건 여백 보정 — SVG 아트보드 밀착 · PNG 알파 크롭 · 핫초코 흰 구멍 투명화',
+        'DAY 07 리본·장식 30종 완성 · 다음 DAY 08 프레임·테두리(12/9 09:00)'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
@@ -1244,8 +1255,8 @@
       tone: 'blue', status: '12월 목표·일정 초안 정리 중', statusTone: 'blue',
       role: '사업계획과 목표, 일정을 정리해 지휘실에 올려요.',
       recent: [
-        '12월 목표·일정 초안 준비',
-        '크몽 승인 이후 판매 로드맵 점검 대기'
+        '미리캔버스 20건 심사 제출(12/8) — 18건 승인 · 거부 2건 보정 재제출',
+        '크몽 #884265 승인 완료(12/8) — 판매 로드맵 점검'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
@@ -1271,11 +1282,11 @@
     },
     product: {
       name: '상품운영팀', sub: '키워드 · 등록 · 심사',
-      tone: 'blue', status: 'Gumroad 14종 판매 중 · 초안 0건 · Adobe A 4종 In review', statusTone: 'green',
+      tone: 'blue', status: 'Gumroad 14종 판매 중 · 크몽 #884265 승인 · 미리캔버스 20건 심사 중', statusTone: 'green',
       role: '상품 키워드와 소개 문구, 플랫폼 등록과 심사·재등록을 맡아요.',
       recent: [
-        'Gumroad DAY 07 $8.99 공개 완료 — 판매 중 14종 · 초안 0건',
-        'Adobe Stock A 4종 In review 제출 완료'
+        '미리캔버스 20건 심사 제출 — 심사 대기 20/20 · 제출 예정 12',
+        '크몽 #884265 승인 완료(12/8) — 판매 시작'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
@@ -1368,14 +1379,14 @@
   /* ── 회의실: 브리핑 안건 ──────────────────────────────── */
   var AGENDA = [
     { part: '마케팅팀', text: 'DAY 07 파티 팝 리본 30종 Gumroad $8.99 공개 완료(14종 판매 중) — Pinterest 핀까지 올렸고, 첫 판매를 위한 Instagram·X 홍보 순서와 무료 샘플팩 배포 여부를 결정', who: '소연님' },
-    { part: '품질관리팀', text: '미리캔버스 「거부됨 2건」 내용 확인 — 어떤 요소가 어떤 사유로 반려됐는지 보고 재제출·제외를 결정 (이번 DAY 07 제출분은 아님)', who: '상품운영팀' },
+    { part: '품질관리팀', text: '미리캔버스 20건 심사 결과 대기(최대 10일) — 거부가 나오면 사유를 확인해 보정 재제출, 승인되면 제출 예정 12건(꾸미기 SVG 10 + 시계·우산)을 다음 슬롯에 바로 제출', who: '상품운영팀' },
     { part: '상품운영팀', text: 'Adobe Stock A 4종(셀레스철 우표·마카롱 3종) In review(12/6 제출, 최대 8주) — 결과가 나오면 77종 후속 업로드와 Shutterstock 진행을 결정', who: '소연님' },
     { part: '경영지원팀', text: '이미지 생성 크레딧 소진(12/4) — 충전해서 AI 손그림 톤으로 돌아갈지, 벡터 노선으로 계속 갈지 결정', who: '소연님' },
     { part: '마케팅팀', text: 'DAY 02 발렌타인 30종을 2월 시즌에 맞춰 미리캔버스·툴디 심사 슬롯이 열리면 올릴지 결정', who: '소연님' },
     { part: '상품운영팀', text: '크라우드픽 1차 5컷 심사 결과 확인 (심사 중 5/13 · 평균 10~14일) — 통과하면 2차 8컷 업로드, 반려·증빙 요구가 오면 크라우드픽을 접을지 판단', who: '상품운영팀' },
     { part: '상품운영팀', text: 'Adobe Stock 벡터 1건(mong_vec_dc08_frame.svg #2266503100) 결과 확인 — PNG 4건은 Quality Issues 미수락이라, 재도전을 벡터 위주로 좁힐지·원본 재작업까지 할지 결정', who: '소연님' },
     { part: '상품운영팀', text: '툴디 1차 30종 심사 결과 확인 · 자리가 나면 2차 20종(31~50번) 업로드', who: '상품운영팀' },
-    { part: '디자인팀', text: '크몽 #884265 승인 결과 확인 대기 (11/30 09:36 제출 · 영업일 7일 이내) · 반려되면 재등록 절차 확인', who: 'MONG STUDIO' },
+    { part: '디자인팀', text: '크몽 #884265 승인 완료(12/8) — 상세페이지·가격(9,000/12,000/18,000원) 노출과 첫 문의 대응을 확인하고, 판매가 나오면 판매 로드맵을 점검', who: 'MONG STUDIO' },
     { part: '상품운영팀', text: 'Gumroad 번들 33.1MB를 Part1·Part2로 나눠 둔 상태 — 그대로 둘지 단일 ZIP·bundle 타입으로 바꿀지 결정', who: '소연님' },
     { part: '마케팅팀', text: 'Gumroad 무료 샘플팩을 SNS·Pinterest에 배포할지 결정 — 외부 공개는 소연님 승인 후', who: '소연님' },
     { part: '마케팅팀', text: 'DAY 01 「Pastel Botanical 30」($8.99) 홍보를 인스타그램·Pinterest·X에서 시작할지 결정 — 외부 공개는 소연님 승인 후', who: '소연님' },
