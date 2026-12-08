@@ -484,8 +484,8 @@
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
         <span class="badge">Workspace · v1.48</span>
-        <h2>Adobe Stock 첫 승인 3건 공개 — B 4종 제출 준비</h2>
-        <p>Adobe Stock에 낸 A 4종의 결과가 나왔어요. <b>체리 타르트·테라코타 티포트·마카롱 3종이 승인·공개</b>되었고, 셀레스철 우표 1건은 <b>유사 콘텐츠</b>로 미수락됐어요(품질 문제 아님). 이어서 B 4종(참깨 베이글·시나몬롤·셀레스철 씰·베이커리 배지)을 업로드하고 메타데이터까지 넣었고, 지금 <b>사람 인증(캡차)</b>만 남았어요. A 4종 심사는 최대 8주, 지금 수입은 <b>$0.00</b>이에요.</p>
+        <h2>Adobe Stock 첫 승인 3건 공개 — B 4종 심사 제출</h2>
+        <p>Adobe Stock에 낸 A 4종의 결과가 나왔어요. <b>체리 타르트·테라코타 티포트·마카롱 3종이 승인·공개</b>되었고, 셀레스철 우표 1건은 <b>유사 콘텐츠</b>로 미수락됐어요(품질 문제 아님). 이어서 B 4종(참깨 베이글·시나몬롤·셀레스철 씰·베이커리 배지)을 업로드해 <b>심사 제출</b>까지 마쳤어요(In review 4건, 심사 최대 8주). 지금 수입은 <b>$0.00</b>이에요.</p>
       </div>
 
       <div class="chips">
@@ -496,7 +496,7 @@
         <span class="chip"><i class="mdot" style="background:#f0a92a"></i>미리캔버스 18건 승인 · 심사 대기 20/20 · 대기 12</span>
         <span class="chip"><i class="mdot" style="background:#3fb789"></i>크몽 #884265 승인 완료 · 판매 중</span>
         <span class="chip"><i class="mdot" style="background:#3fb789"></i>Adobe Stock 첫 승인 3건 · 공개 중</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>Adobe Stock B 4종 제출 준비</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>Adobe Stock B 4종 In review</span>
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>결정 2건 · 크레딧 충전 · 77종 후속</span>
       </div>
 
@@ -712,7 +712,7 @@
           </div>
           <div class="part-row">
             <span class="ring tone-amber"></span>
-            <div class="pr-main"><b>Adobe Stock A 4종 + B 4종</b><span>A 4종: 3건 승인·공개 / 1건 미수락(유사 콘텐츠) · B 4종 제출 준비</span></div>
+            <div class="pr-main"><b>Adobe Stock A 4종 + B 4종</b><span>A 4종: 3건 승인·공개 / 1건 미수락(유사 콘텐츠) · B 4종 In review</span></div>
             <span class="pill green">승인 3 · 심사 4</span>
           </div>
           <div class="part-row">
@@ -894,7 +894,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 50;
+  var DATA_VERSION = 51;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -1017,7 +1017,7 @@
     ['t121','상품운영팀','미리캔버스 제출 예정 12건 — 20건 심사가 끝나 슬롯이 비면 바로 제출(꾸미기 SVG 10 + 시계·우산)',null],
     ['t122','상품운영팀','Adobe Stock A 4종 심사 결과 — 3건 승인·공개(체리 타르트·테라코타 티포트·마카롱 3종) / 1건 미수락(셀레스철 우표 #2269390053 · Similar content in our collection) · 수익 $0.00·다운로드 0','2026-12-09'],
     ['t123','상품운영팀','Adobe Stock B 4종 업로드·메타데이터 완료 — 베이글 #2271862411 · 시나몬롤 #2271864975 · 셀레스철 씰 #2271865268 · 베이커리 배지 #2271865594 (Vectors · 키워드 35~36 · AI 미사용 · 인물·재산 없음)','2026-12-09'],
-    ['t124','상품운영팀','Adobe Stock B 4종 제출 — 업로드·메타데이터 완료 · 사람 인증(캡차) 확인 후 Submit 대기',null],
+    ['t124','상품운영팀','Adobe Stock B 4종 심사 제출 완료(12/9 07:47) — In review 4건(베이글·시나몬롤·셀레스철 씰·베이커리 배지) · 심사 최대 8주','2026-12-09'],
     ['t125','상품운영팀','Adobe Stock 미수락 1건(셀레스철 우표) 다음 후보 — 흔한 씰·프레임 대신 구성이 겹친 복합 일러스트로 차별화',null]
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
@@ -1708,7 +1708,7 @@
     { name: '아이폰 미리 알림', sub: '연동 완료 · 미완료 1건', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: 'Google 캘린더', sub: '30일 예정 일정 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: 'Notion', sub: 'KILIN WORK OS · 디자인 작업목록', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: 'Adobe Stock', sub: '첫 승인 3건 공개 · 1건 미수락 · B 4건 제출 준비', tone: 'green', pill: '연결 완료', cls: 'green' }
+    { name: 'Adobe Stock', sub: '첫 승인 3건 공개 · 1건 미수락 · B 4건 In review', tone: 'green', pill: '연결 완료', cls: 'green' }
   ];
 
   function rowHtml(p){
