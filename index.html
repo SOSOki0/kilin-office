@@ -483,7 +483,7 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.47</span>
+        <span class="badge">Workspace · v1.48</span>
         <h2>미리캔버스 20건 심사 제출 — 18건 승인 · 거부 2건 보정 재제출 · 크몽 판매 시작</h2>
         <p>미리캔버스 1차 20종이 <b>18건 승인·2건 거부</b>로 끝났어요. 거부 2건과 제출 예정 30건의 여백을 전수 보정해 <b>20건을 다시 심사 제출</b>(심사 대기 <b>20/20</b>)했고, 제출 예정 <b>12건</b>은 다음 슬롯을 기다려요. 크몽 <b>#884265</b>(굿노트 다이어리 + 캐릭터 스티커 60종)도 오늘 <b>승인 완료</b>되어 판매를 시작했어요.</p>
       </div>
@@ -495,8 +495,9 @@
         <span class="chip"><i class="mdot" style="background:#e8497b"></i>DAY 07 파티 팝 리본 · $8.99 공개</span>
         <span class="chip"><i class="mdot" style="background:#f0a92a"></i>미리캔버스 18건 승인 · 심사 대기 20/20 · 대기 12</span>
         <span class="chip"><i class="mdot" style="background:#3fb789"></i>크몽 #884265 승인 완료 · 판매 중</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>Adobe Stock A 4종 In review</span>
-        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>결정 2건 · 크레딧 충전 · Adobe 결과</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Adobe Stock 첫 승인 3건 · 공개 중</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>Adobe Stock B 4종 제출 준비</span>
+        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>결정 2건 · 크레딧 충전 · 77종 후속</span>
       </div>
 
       <div class="office-grid">
@@ -711,8 +712,8 @@
           </div>
           <div class="part-row">
             <span class="ring tone-amber"></span>
-            <div class="pr-main"><b>Adobe Stock 5종 + A 4종</b><span>A 4종 In review · PNG 4건 미수락 · 벡터 1건 In review</span></div>
-            <span class="pill amber">미수락 4 · 심사 5</span>
+            <div class="pr-main"><b>Adobe Stock A 4종 + B 4종</b><span>A 4종: 3건 승인·공개 / 1건 미수락(유사 콘텐츠) · B 4종 제출 준비</span></div>
+            <span class="pill green">승인 3 · 심사 4</span>
           </div>
           <div class="part-row">
             <span class="ring tone-gray"></span>
@@ -864,7 +865,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.47</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.48</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -893,7 +894,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 49;
+  var DATA_VERSION = 50;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -1013,7 +1014,11 @@
     ['t118','상품운영팀','미리캔버스 제출 예정 보정본 교체 업로드 + 기존 30건 삭제 — 메타데이터·AI 표기 유지, 거부 2건 삭제 후 재업로드', '2026-12-08'],
     ['t119','상품운영팀','미리캔버스 20건 심사 제출 완료(12/8 16:41) — 심사 대기 20/20 · 제출 예정 12(꾸미기 SVG 10 + 시계·우산) 다음 슬롯 대기', '2026-12-08'],
     ['t120','상품운영팀','크몽 #884265 승인 완료(12/8) — 「몽 스튜디오 굿노트 다이어리 + 캐릭터 스티커 60종」 판매 시작', '2026-12-08'],
-    ['t121','상품운영팀','미리캔버스 제출 예정 12건 — 20건 심사가 끝나 슬롯이 비면 바로 제출(꾸미기 SVG 10 + 시계·우산)',null]
+    ['t121','상품운영팀','미리캔버스 제출 예정 12건 — 20건 심사가 끝나 슬롯이 비면 바로 제출(꾸미기 SVG 10 + 시계·우산)',null],
+    ['t122','상품운영팀','Adobe Stock A 4종 심사 결과 — 3건 승인·공개(체리 타르트·테라코타 티포트·마카롱 3종) / 1건 미수락(셀레스철 우표 #2269390053 · Similar content in our collection) · 수익 $0.00·다운로드 0','2026-12-09'],
+    ['t123','상품운영팀','Adobe Stock B 4종 업로드·메타데이터 완료 — 베이글 #2271862411 · 시나몬롤 #2271864975 · 셀레스철 씰 #2271865268 · 베이커리 배지 #2271865594 (Vectors · 키워드 35~36 · AI 미사용 · 인물·재산 없음)','2026-12-09'],
+    ['t124','상품운영팀','Adobe Stock B 4종 제출 — 업로드·메타데이터 완료 · 사람 인증(캡차) 확인 후 Submit 대기',null],
+    ['t125','상품운영팀','Adobe Stock 미수락 1건(셀레스철 우표) 다음 후보 — 흔한 씰·프레임 대신 구성이 겹친 복합 일러스트로 차별화',null]
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -1021,7 +1026,7 @@
      소연님이 직접 추가한 작업은 그대로 살려 둔다. */
   (function migrate(){
     if(get(K + 'dataVersion', 1) >= DATA_VERSION){ return; }
-    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1, t19: 1, t20: 1, t21: 1, t22: 1, t23: 1, t24: 1, t25: 1, t26: 1, t27: 1, t28: 1, t29: 1, t30: 1, t31: 1, t32: 1, t33: 1, t34: 1, t35: 1, t36: 1, t37: 1, t38: 1, t39: 1, t40: 1, t41: 1, t42: 1, t43: 1, t44: 1, t45: 1, t46: 1, t47: 1, t48: 1, t49: 1, t50: 1, t51: 1, t52: 1, t53: 1, t54: 1, t55: 1, t56: 1, t57: 1, t58: 1, t59: 1, t60: 1, t61: 1, t62: 1, t63: 1, t64: 1, t65: 1, t66: 1, t67: 1, t68: 1, t69: 1, t70: 1, t71: 1, t72: 1, t73: 1, t74: 1, t75: 1, t76: 1, t77: 1, t78: 1, t79: 1, t80: 1, t81: 1, t82: 1, t83: 1, t84: 1, t85: 1, t86: 1, t87: 1, t88: 1, t89: 1, t90: 1, t91: 1, t92: 1, t93: 1, t94: 1, t95: 1, t96: 1, t97: 1, t98: 1, t99: 1, t100: 1, t101: 1, t102: 1, t103: 1, t104: 1, t105: 1, t106: 1, t107: 1, t108: 1, t109: 1, t110: 1, t111: 1, t112: 1, t114: 1, t115: 1, t116: 1, t117: 1, t118: 1, t119: 1, t120: 1, t121: 1 };
+    var OLD_DEFAULT_IDS = { t1: 1, t2: 1, t3: 1, t4: 1, t5: 1, t6: 1, t7: 1, t8: 1, t9: 1, t10: 1, t11: 1, t12: 1, t13: 1, t14: 1, t15: 1, t16: 1, t17: 1, t18: 1, t19: 1, t20: 1, t21: 1, t22: 1, t23: 1, t24: 1, t25: 1, t26: 1, t27: 1, t28: 1, t29: 1, t30: 1, t31: 1, t32: 1, t33: 1, t34: 1, t35: 1, t36: 1, t37: 1, t38: 1, t39: 1, t40: 1, t41: 1, t42: 1, t43: 1, t44: 1, t45: 1, t46: 1, t47: 1, t48: 1, t49: 1, t50: 1, t51: 1, t52: 1, t53: 1, t54: 1, t55: 1, t56: 1, t57: 1, t58: 1, t59: 1, t60: 1, t61: 1, t62: 1, t63: 1, t64: 1, t65: 1, t66: 1, t67: 1, t68: 1, t69: 1, t70: 1, t71: 1, t72: 1, t73: 1, t74: 1, t75: 1, t76: 1, t77: 1, t78: 1, t79: 1, t80: 1, t81: 1, t82: 1, t83: 1, t84: 1, t85: 1, t86: 1, t87: 1, t88: 1, t89: 1, t90: 1, t91: 1, t92: 1, t93: 1, t94: 1, t95: 1, t96: 1, t97: 1, t98: 1, t99: 1, t100: 1, t101: 1, t102: 1, t103: 1, t104: 1, t105: 1, t106: 1, t107: 1, t108: 1, t109: 1, t110: 1, t111: 1, t112: 1, t114: 1, t115: 1, t116: 1, t117: 1, t118: 1, t119: 1, t120: 1, t121: 1, t122: 1, t123: 1, t124: 1, t125: 1 };
     var saved = get(K + 'tasks', null);
     var custom = Array.isArray(saved) ? saved.filter(function(t){ return !OLD_DEFAULT_IDS[t.id]; }) : [];
     /* 개편으로 사라진 파트 이름은 새 팀 이름으로 옮겨, 직접 추가한 작업이 필터에서 사라지지 않게 한다. */
@@ -1381,11 +1386,11 @@
   var AGENDA = [
     { part: '마케팅팀', text: 'DAY 07 파티 팝 리본 30종 Gumroad $8.99 공개 완료(14종 판매 중) — Pinterest 핀까지 올렸고, 첫 판매를 위한 Instagram·X 홍보 순서와 무료 샘플팩 배포 여부를 결정', who: '소연님' },
     { part: '품질관리팀', text: '미리캔버스 20건 심사 결과 대기(최대 10일) — 거부가 나오면 사유를 확인해 보정 재제출, 승인되면 제출 예정 12건(꾸미기 SVG 10 + 시계·우산)을 다음 슬롯에 바로 제출', who: '상품운영팀' },
-    { part: '상품운영팀', text: 'Adobe Stock A 4종(셀레스철 우표·마카롱 3종) In review(12/6 제출, 최대 8주) — 결과가 나오면 77종 후속 업로드와 Shutterstock 진행을 결정', who: '소연님' },
+    { part: '상품운영팀', text: 'Adobe Stock 첫 승인 3건 공개(체리 타르트·테라코타 티포트·마카롱) — B 4종 심사(최대 8주) 결과를 본 뒤 77종 후속 업로드와 Shutterstock 진행을 결정', who: '소연님' },
     { part: '경영지원팀', text: '이미지 생성 크레딧 소진(12/4) — 충전해서 AI 손그림 톤으로 돌아갈지, 벡터 노선으로 계속 갈지 결정', who: '소연님' },
     { part: '마케팅팀', text: 'DAY 02 발렌타인 30종을 2월 시즌에 맞춰 미리캔버스·툴디 심사 슬롯이 열리면 올릴지 결정', who: '소연님' },
     { part: '상품운영팀', text: '크라우드픽 1차 5컷 심사 결과 확인 (심사 중 5/13 · 평균 10~14일) — 통과하면 2차 8컷 업로드, 반려·증빙 요구가 오면 크라우드픽을 접을지 판단', who: '상품운영팀' },
-    { part: '상품운영팀', text: 'Adobe Stock 벡터 1건(mong_vec_dc08_frame.svg #2266503100) 결과 확인 — PNG 4건은 Quality Issues 미수락이라, 재도전을 벡터 위주로 좁힐지·원본 재작업까지 할지 결정', who: '소연님' },
+    { part: '품질관리팀', text: 'Adobe Stock 미수락 1건(셀레스철 우표 #2269390053 · Similar content) — 같은 시리즈를 다시 내기보다 빵·음료를 한 화면에 담은 복합 일러스트로 차별화할지 결정', who: '상품운영팀' },
     { part: '상품운영팀', text: '툴디 1차 30종 심사 결과 확인 · 자리가 나면 2차 20종(31~50번) 업로드', who: '상품운영팀' },
     { part: '디자인팀', text: '크몽 #884265 승인 완료(12/8) — 상세페이지·가격(9,000/12,000/18,000원) 노출과 첫 문의 대응을 확인하고, 판매가 나오면 판매 로드맵을 점검', who: 'MONG STUDIO' },
     { part: '상품운영팀', text: 'Gumroad 번들 33.1MB를 Part1·Part2로 나눠 둔 상태 — 그대로 둘지 단일 ZIP·bundle 타입으로 바꿀지 결정', who: '소연님' },
@@ -1686,7 +1691,7 @@
     { name: '경영기획팀', sub: '12월 목표·일정 초안', tone: 'blue', pill: '신설', cls: 'green' },
     { name: '콘텐츠제작팀', sub: '크라우드픽 13종 변환 · 툴디 50종 전처리', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '품질관리팀', sub: 'DAY 07 90파일 검수 PASS · 순백·금지색 0px', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '상품운영팀', sub: 'Gumroad 14종 판매 중 · 초안 0건 · Adobe A 4 In review', tone: 'blue', pill: '가동 중', cls: 'green' },
+    { name: '상품운영팀', sub: 'Gumroad 14종 판매 중 · Adobe 3건 승인 · B 4 심사', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '마케팅팀', sub: 'Pinterest·Behance DAY 07 공개 완료', tone: 'green', pill: '신설', cls: 'green' },
     { name: '경영지원팀', sub: 'Kling 해지 · 정산 연결 · W-8BEN', tone: 'gray', pill: '가동 중', cls: 'green' },
     { name: '지휘실', sub: '기린 · 9개 팀 조율', tone: 'blue', pill: '가동 중', cls: 'green' }
@@ -1703,7 +1708,7 @@
     { name: '아이폰 미리 알림', sub: '연동 완료 · 미완료 1건', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: 'Google 캘린더', sub: '30일 예정 일정 0건', tone: 'green', pill: '연결 완료', cls: 'green' },
     { name: 'Notion', sub: 'KILIN WORK OS · 디자인 작업목록', tone: 'green', pill: '연결 완료', cls: 'green' },
-    { name: 'Adobe Stock', sub: 'A 4종 In review · 벡터 1건 심사 · PNG 4건 미수락', tone: 'green', pill: '연결 완료', cls: 'green' }
+    { name: 'Adobe Stock', sub: '첫 승인 3건 공개 · 1건 미수락 · B 4건 제출 준비', tone: 'green', pill: '연결 완료', cls: 'green' }
   ];
 
   function rowHtml(p){
