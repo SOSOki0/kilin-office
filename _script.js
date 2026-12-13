@@ -20,7 +20,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 68;
+  var DATA_VERSION = 69;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -205,7 +205,11 @@
     ['t183','상품운영팀','Gumroad DAY 03 (2차) 「Stitch Patch 30 — Vintage Embroidered Patch Stickers」 비공개 초안 저장(12/13 09:36) — $8.99 · No refunds allowed · Design > Graphics · 태그 10 · ZIP 8개(ALL 8.09MB) · Unpublished','2026-12-13'],
     ['t184','운영팀','DAY 03 (2차) 패키지·문서 — ZIP 8개 · Asset_List · License · Read_Me · 미리캔버스·툴디 CSV · 그리드 2080×2550 · 썸네일 800 · 커버 1280×720 · 목업 3종(데님 자켓·캔버스 토트·스티커 시트)','2026-12-13'],
     ['t185','운영팀','DAY 03 (2차) 현황판 갱신 — Notion KILIN WORK OS(등록 승인) · 디자인 작업목록(진행 중) · 기린 비서실 v1.65 · notes','2026-12-13'],
-    ['t186','마케팅팀','Gumroad DAY 03 (2차) 공개 승인 대기 — 승인 후 Publish + Pinterest 핀·Behance 프로젝트·Instagram 캐러셀 업로드','2026-12-13']
+    ['t186','마케팅팀','Gumroad DAY 03 (2차) 공개 승인 → Publish + Pinterest 핀·Behance 프로젝트·Instagram 캐러셀 업로드 완료','2026-12-13'],
+    ['t187','상품운영팀','Gumroad DAY 03 (2차) 「Stitch Patch 30」 공개(Publish) 완료(12/13 09:41) — $8.99 · No refunds allowed · 상품 목록 19건 전부 Published(초안 0) · sunbeam150.gumroad.com/l/stitch-patch-denim-marigold-30','2026-12-13'],
+    ['t188','디자인팀','DAY 03 (2차) 홍보 이미지 제작 — 핀 1000×1500(+2000×3000) · Behance 슬라이드 5장 · 인스타 4장(1080×1350) · soft_blob 마스크 블러 · Pretendard','2026-12-13'],
+    ['t189','마케팅팀','DAY 03 (2차) 홍보 3곳 게시 — Pinterest 핀(09:47) · Behance 프로젝트(09:53 · 슬라이드 5장·태그 10개·비AI 고지) · Instagram @from.mongstudio 캐러셀 4장(09:58 · 게시물 12)','2026-12-13'],
+    ['t190','운영팀','DAY 03 (2차) 현황판 갱신 — Notion KILIN WORK OS(완료 + 마케팅 3행)·디자인 작업목록 · notes · 기린 비서실 v1.66 · SW v166','2026-12-13']
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -398,7 +402,7 @@
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
       role: '아홉 팀의 진행 상황을 모아, 소연님이 결정할 안건만 브리핑으로 정리하는 공간이에요.',
       recent: [
-        'DAY 03 (2차) 스티치 패치 30종 초안 완료 — 공개(Publish) 승인 대기',
+        'DAY 03 (2차) 스티치 패치 30종 09:41 공개 — 판매 19종 · Pinterest·Behance·Instagram 게시',
         '미리캔버스 20건 심사 대기(최대 10일) · 제출 예정 12건 대기'
       ],
       action: { tab: 'meeting', label: '회의실 탭 열기' }
@@ -408,7 +412,7 @@
       tone: 'blue', status: '권한 설정 · 되돌리기 힘든 일만 허락 받기', statusTone: 'blue',
       role: '아홉 팀을 총괄하고, 소연님 확인이 필요한 일만 모아 보고하는 자리예요.',
       recent: [
-        'DAY 03 (2차) 빈티지 스티치 패치 30종 완성(12/13) — 90파일 · QA 30/30 PASS · Gumroad \$8.99 비공개 초안 · Publish 승인 대기',
+        'DAY 03 (2차) 빈티지 스티치 패치 30종 공개 완료(12/13 09:41) — \$8.99 · 판매 19종 · Pinterest·Behance·Instagram 게시',
         'Instagram @from.mongstudio 밀린 6건(Vol.06~11) 게시 완료 — 4:5 캐러셀 24장 · 프로필 게시물 11 · 다음 실행부터 매일 자동 게시',
         'AI 노션 템플릿 6호 「이사·자취·독립 준비 올인원 키트」 노션 공개 · 크몽 단품 #910928 9,000원 + 1~6호 세트 #910938 39,000원 심사 제출(12/12 13:02) · 승인 대기 중',
         'DAY 01 (2차) 테라코타 & 에메랄드 30종 Gumroad \$8.99 공개 완료 · 판매 중',
@@ -439,10 +443,10 @@
     },
     design: {
       name: '디자인팀', sub: '캐릭터 · 시안 · 컬러 · 가이드',
-      tone: 'green', status: 'DAY 03 (2차) 30종 출하 · Gumroad 공개 승인 대기', statusTone: 'green',
+      tone: 'green', status: 'DAY 03 (2차) 30종 공개 · 판매 19종 · 홍보 3곳 게시', statusTone: 'green',
       role: '캐릭터 디자인과 상품 시안, 컬러·디자인 가이드를 맡아요.',
       recent: [
-        'DAY 03 (2차) 빈티지 스티치 패치 30종 작도(12/13) — 데님·브릭·마리골드 · 자수 테두리·러닝 스티치 · 90파일',
+        'DAY 03 (2차) 빈티지 스티치 패치 30종 09:41 공개 — 데님·브릭·마리골드 · 자수 테두리·러닝 스티치 · 90파일',
         'Vol.12 실루엣 15종 변주(원·쉴드·아치·스캘럽·육각·툴립·버섯·딸기·번개·편자 등) · 목업 3종 제작'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
@@ -470,31 +474,31 @@
     },
     quality: {
       name: '품질관리팀', sub: '검수 · 해상도 · 제출 규격',
-      tone: 'green', status: 'DAY 02 (2차) 검수 PASS 30/30 · 흰 프린지 0px', statusTone: 'green',
+      tone: 'green', status: 'DAY 03 (2차) 검수 PASS 30/30 · 수정 8라운드', statusTone: 'green',
       role: '디자인 검수와 해상도·제출 규격 확인을 맡아요.',
       recent: [
-        'DAY 01 (2차) 90파일 전수 검수 PASS 30/30 — 순백·준백·순흑 0px · 여백 1.00%',
+        'DAY 03 (2차) 90파일 전수 검수 PASS 30/30 — 순백·순흑 0px · 모서리 알파 0 · 외형 유사도 최소 0.0568',
         'SVG 30/30 viewBox 정상 · 실루엣 중복 없음(최근접 009↔010 0.075)'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     product: {
       name: '상품운영팀', sub: '키워드 · 등록 · 심사',
-      tone: 'green', status: 'Gumroad 판매 18종 · 초안 0 · 미리캔버스 20건 심사 중', statusTone: 'green',
+      tone: 'green', status: 'Gumroad 판매 19종 · 초안 0 · 미리캔버스 20건 심사 중', statusTone: 'green',
       role: '상품 키워드와 소개 문구, 플랫폼 등록과 심사·재등록을 맡아요.',
       recent: [
-        'Gumroad DAY 01 (2차) 10:09 공개 — 상품 목록 17건 전부 Published · 스토어프론트 노출 확인',
+        'Gumroad DAY 03 (2차) 09:41 공개 — 상품 목록 19건 전부 Published(초안 0) · 스토어프론트 첫 칸 확인',
         '미리캔버스 20건 심사 대기 20/20 · 제출 예정 12'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     marketing: {
       name: '마케팅팀', sub: 'SNS · 홍보 · 브랜드',
-      tone: 'green', status: 'Instagram @from.mongstudio 밀린 6건 게시 완료 · 게시물 11', statusTone: 'green',
+      tone: 'green', status: 'DAY 03 (2차) 홍보 3곳 게시 완료 · Instagram 게시물 12', statusTone: 'green',
       role: 'SNS 운영과 홍보 콘텐츠, 브랜드 이미지를 맡아요.',
       recent: [
-        'Instagram @from.mongstudio 밀린 6건 게시(12/12 13:56) — Vol.06~11 4:5 캐러셀 24장 · 게시물 11',
-        'Pinterest·Behance DAY 02 (2차) 게시 — 핀 + 프로젝트 슬라이드 5장 · Gumroad 링크 연결'
+        'Instagram DAY 03 (2차) 4장 캐러셀 게시(12/13 09:58) — Vol.12 · 게시물 12',
+        'Pinterest 핀(09:47) · Behance 프로젝트(09:53) DAY 03 (2차) 게시 — Gumroad 링크 연결'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
@@ -577,7 +581,7 @@
   /* ── 회의실: 브리핑 안건 ──────────────────────────────── */
   var AGENDA = [
     { part: '상품운영팀', text: '크몽 AI 노션 템플릿 심사 대기 10건(#903708·#903749·#903759·#904936·#904949·#905463·#908099·#908113·#910928·#910938) — 승인·반려 결과가 오면 사유를 확인하고 반려 건은 보정 후 재제출할지 결정', who: '상품운영팀' },
-    { part: '마케팅팀', text: 'Instagram @from.mongstudio 밀린 6건 게시 완료(12/12 13:56 · 게시물 11) — 남은 홍보는 X(트위터) 시작 여부와 무료 샘플팩 배포를 결정', who: '소연님' },
+    { part: '마케팅팀', text: 'DAY 03 (2차) 홍보 3곳(Pinterest·Behance·Instagram) 게시 완료 — 남은 홍보는 X(트위터) 시작 여부와 무료 샘플팩 배포를 결정', who: '소연님' },
     { part: '품질관리팀', text: '미리캔버스 20건 심사 결과 대기(최대 10일) — 거부가 나오면 사유를 확인해 보정 재제출, 승인되면 제출 예정 12건(꾸미기 SVG 10 + 시계·우산)을 다음 슬롯에 바로 제출', who: '상품운영팀' },
     { part: '상품운영팀', text: 'Adobe Stock 누적 6건 공개(첫 3건 + B 3건) — 베이커리 배지 1건 심사(최대 8주)와 미수락 1건(셀레스철 우표) 후속을 본 뒤 77종 업로드와 Shutterstock 진행을 결정', who: '소연님' },
     { part: '경영지원팀', text: '이미지 생성 크레딧 소진(12/4) — 충전해서 AI 손그림 톤으로 돌아갈지, 벡터 노선으로 계속 갈지 결정', who: '소연님' },
@@ -880,12 +884,12 @@
   var TEAM_STATUS = [
     { name: '운영팀', sub: '쇼핑·포인트·일정·메일 · 다이소몰 770P', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '콘텐츠기획팀', sub: '인스타툰 보류 · 다음 상품 기획', tone: 'blue', pill: '보류', cls: 'gray' },
-    { name: '디자인팀', sub: 'DAY 02 (2차) 설빛 한지 30종 작도 완료', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '디자인팀', sub: 'DAY 03 (2차) 스티치 패치 30종 공개 · 홍보 이미지', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '경영기획팀', sub: '12월 목표·일정 초안', tone: 'blue', pill: '신설', cls: 'green' },
     { name: '콘텐츠제작팀', sub: '크라우드픽 1차 5컷 승인 · 툴디 50종 전처리', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '품질관리팀', sub: 'DAY 02 (2차) 검수 PASS 30/30 · 흰 프린지 0px', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '상품운영팀', sub: 'Gumroad DAY 02 (2차) 공개 완료 · 판매 18종', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '마케팅팀', sub: 'DAY 02 (2차) Pinterest 핀·Behance 게시 완료', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '품질관리팀', sub: 'DAY 03 (2차) 검수 PASS 30/30 · 수정 8라운드', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '상품운영팀', sub: 'Gumroad DAY 03 (2차) 공개 · 판매 19종 · 초안 0', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '마케팅팀', sub: 'DAY 03 (2차) Pinterest·Behance·Instagram 게시', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '경영지원팀', sub: 'Kling 해지 · 정산 연결 · W-8BEN', tone: 'gray', pill: '가동 중', cls: 'green' },
     { name: '지휘실', sub: '기린 · 9개 팀 조율', tone: 'blue', pill: '가동 중', cls: 'green' }
   ];
