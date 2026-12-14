@@ -20,7 +20,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 72;
+  var DATA_VERSION = 73;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -223,7 +223,13 @@
     ['t201','디자인팀','8호 PDF·ZIP 재생성 + 8종 세트 패키지 — MONGSTUDIO_8_Travel_Planner.zip 3.50MB · MONGSTUDIO_SET_8_AllInOne.zip 23.76MB(PDF 16종) · 세트 이미지 3장(메인 652×488 ₩51,000 · 상세 1300×2714·1300×700) · 카피 listing-copy-set8.md','2026-12-14'],
     ['t202','상품운영팀','크몽 2건 심사 제출 완료(12/14 11:35) — 8호 단품 #916507 9,000원 + 1~8호 8종 세트 #916550 51,000원 · 둘 다 승인 대기 중(영업일 7일 이내) · 등록 서비스 15/100','2026-12-14'],
     ['t203','운영팀','현황판 갱신 — Notion KILIN WORK OS(8호 심사 대기·1~8호 세트 행 신설)·notes · 기린 비서실 v1.69 · SW v169','2026-12-14'],
-    ['t204','상품운영팀','Adobe Stock 신규 벡터 5종 심사 제출 — In review 5건(1차 3건 · 2차 모카포트·꿀단지) · 누적 승인 6건·미수락 7건','2026-12-14']
+    ['t204','상품운영팀','Adobe Stock 신규 벡터 5종 심사 제출 — In review 5건(1차 3건 · 2차 모카포트·꿀단지) · 누적 승인 6건·미수락 7건','2026-12-14'],
+    ['t205','상품운영팀','Gumroad DAY 04 (2차) 「Matcha & Yuzu Tea House 30」 공개(Publish) 완료(12/15 06:45) — $8.99 · No refunds allowed · Includes 8 files 14.7MB · 상품 목록 20건 전부 Published(초안 0) · sunbeam150.gumroad.com/l/matcha-yuzu-tea-house-30','2026-12-15'],
+    ['t206','디자인팀','Vol.13 홍보 이미지 신규 제작 — Pinterest 핀 1000×1500(+2000×3000) · Behance 슬라이드 5장+표지 808×632 · Instagram 4장 1080×1350 · build_day13_promo.py·build_insta_13.py · 목업 3종 확대 검수(회색 얼룩·실명 없음)','2026-12-15'],
+    ['t207','마케팅팀','Pinterest 핀 게시 — Graphic Design Assets 보드(핀 9) · kr.pinterest.com/pin/734649758012040644/ · 제목 "Matcha & Yuzu Tea House Clip Art 30 — Cafe Illustrations (SVG + PNG)" · 설명 320자 + Gumroad 링크 · AI 표시 안 함','2026-12-15'],
+    ['t208','마케팅팀','Behance 프로젝트 공개 — gallery/259969069 · MONG STUDIO 표기 유지(실명 없음) · 슬라이드 5장(표지·30종 그리드·목업·시그니처 8종·구성) · 태그 10개 · 그래픽 디자인+일러스트레이션 · 본문 988자(비AI 고지·판매 URL)','2026-12-15'],
+    ['t209','마케팅팀','Instagram @from.mongstudio 캐러셀 게시 — instagram.com/p/Dg8fxGXEtjF/ · 4장 1080×1350(표지 콜라주→상품 커버→메뉴 카드 목업→13세트 라인업 CTA) · 캡션에 $8.99·프로필 링크 + 한/영 해시태그 24개 · 프로필 게시물 13','2026-12-15'],
+    ['t210','운영팀','현황판 갱신 — Notion KILIN WORK OS(완료·판매 중 + Pinterest·Behance·Instagram 3행 신설)·디자인 작업목록 완료 · notes · 기린 비서실 v1.70 · SW v170','2026-12-15']
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -899,12 +905,12 @@
   var TEAM_STATUS = [
     { name: '운영팀', sub: '쇼핑·포인트·일정·메일 · 다이소몰 770P', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '콘텐츠기획팀', sub: '인스타툰 보류 · 다음 상품 기획', tone: 'blue', pill: '보류', cls: 'gray' },
-    { name: '디자인팀', sub: 'DAY 03 (2차) 스티치 패치 30종 공개 · 홍보 이미지', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '디자인팀', sub: 'DAY 04 (2차) 홍보 이미지 핀·슬라이드 5·캐러셀 4 제작', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '경영기획팀', sub: '12월 목표·일정 초안', tone: 'blue', pill: '신설', cls: 'green' },
     { name: '콘텐츠제작팀', sub: '크라우드픽 1차 5컷 승인 · 툴디 50종 전처리', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '품질관리팀', sub: 'DAY 03 (2차) 검수 PASS 30/30 · 수정 8라운드', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '상품운영팀', sub: 'Gumroad DAY 03 (2차) 공개 · 판매 19종 · 초안 0', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '마케팅팀', sub: 'DAY 03 (2차) Pinterest·Behance·Instagram 게시', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '품질관리팀', sub: 'DAY 04 (2차) 검수 PASS 30/30 · 029 잘림 수정', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '상품운영팀', sub: 'Gumroad DAY 04 (2차) 공개 · 판매 20종 · 초안 0', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '마케팅팀', sub: 'DAY 04 (2차) Pinterest·Behance·Instagram 게시', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '경영지원팀', sub: 'Kling 해지 · 정산 연결 · W-8BEN', tone: 'gray', pill: '가동 중', cls: 'green' },
     { name: '지휘실', sub: '기린 · 9개 팀 조율', tone: 'blue', pill: '가동 중', cls: 'green' }
   ];
