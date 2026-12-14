@@ -483,9 +483,9 @@
     <!-- ═══ 오피스 ═══ -->
     <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
       <div class="card hero">
-        <span class="badge">Workspace · v1.68</span>
-        <h2>DAY 04 (2차) 말차 &amp; 유자 티하우스 30종 — Gumroad 비공개 초안 저장 완료 · 공개 승인 대기</h2>
-        <p>오늘의 음식·카페 회차는 <b>말차 &amp; 유자 티하우스(Vol.13)</b>로 만들었어요. 1차 베이커리(빵·버터)와 겹치지 않게 <b>다완·차센·유자차·모찌·파르페·노렌</b>으로 모티프를 옮기고, 그림체도 <b>외곽선 없는 종이 컷아웃</b>(offset 그림자 한 겹)로 새로 잡았습니다. <b>벡터 SVG 30 + 3000px 투명 PNG 30 + 크롭 PNG 30 = 90파일</b>, QA <b>30/30 PASS</b>, AI 생성 0회·비용 0원. Gumroad에는 <b>$8.99 · 환불 없음 · Design &gt; Graphics · 태그 10개</b>로 <b>비공개 초안(Unpublished)</b>까지만 저장해 두었고, <b>공개(Publish)는 소연님 승인 뒤에</b> 진행합니다.</p>
+        <span class="badge">Workspace · v1.69</span>
+        <h2>AI 노션 템플릿 8호 여행 플래너 + 1~8호 8종 세트 — 크몽 동시 심사 제출 완료</h2>
+        <p>10:30 자동 제작된 <b>8호 「여행 일정·예산·짐싸기 올인원 플래너」</b>(표 5개·체크리스트 30항목·프롬프트 30종)를 <b>노션에 웹 게시 + 템플릿 복제 허용</b>으로 공개했어요. 가이드 PDF 8p·프롬프트 PDF 23p·ZIP에 공개 링크를 반영하고, <b>1~8호 전체 8종 올인원 세트</b>(복제 링크 8개 + PDF 16종·프롬프트 240종)를 패키징했습니다. 이어 <b>크몽에 2건을 함께 심사 제출</b> — 8호 단품 <b>#916507 · 9,000원</b>, 8종 세트 <b>#916550 · 51,000원</b>, 둘 다 <b>승인 대기 중(영업일 7일 이내)</b>입니다.</p>
       </div>
 
       <div class="chips">
@@ -496,10 +496,10 @@
         <span class="chip"><i class="mdot" style="background:#3fb789"></i>Instagram @from.mongstudio 게시물 12 · DAY 03 (2차)까지 게시</span>
         <span class="chip"><i class="mdot" style="background:#f0a92a"></i>미리캔버스 18건 승인 · 심사 대기 20/20 · 대기 12</span>
         <span class="chip"><i class="mdot" style="background:#3fb789"></i>크몽 #884265 승인 완료 · 판매 중</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>크몽 #913194 7호 ADHD 단품 9,000원 · 승인 대기 중</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>크몽 #913207 1~7호 7종 세트 44,000원 · 승인 대기 중</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Adobe Stock 누적 6건 승인·공개</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>Adobe Stock 베이커리 배지 1건 심사 중</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>크몽 #916507 8호 여행 단품 9,000원 · 승인 대기 중</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>크몽 #916550 1~8호 8종 세트 51,000원 · 승인 대기 중</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Adobe Stock 승인 6건 · In review 5건</span>
+        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>Adobe Stock 미수락 7건</span>
         <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>크라우드픽 2차 8컷 심사 중 8건(12/11 제출) · 1차 승인 5</span>
         <span class="chip"><i class="mdot" style="background:#8b90a3"></i>결정 2건 · 이미지 크레딧 · Adobe 77종</span>
       </div>
@@ -929,7 +929,7 @@
     </section>
   </main>
 
-  <footer>Girin Office · 소연님 전용 비서실 · v1.68</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.69</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -958,7 +958,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 71;
+  var DATA_VERSION = 72;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -1156,7 +1156,12 @@
     ['t196','디자인팀','티하우스 30종 작도 — 티&다도 6 · 디저트 6 · 카페 음료 6 · 유자·재료 6 · 카페 소품 6 · AI 생성 0회 · 비용 0원','2026-12-14'],
     ['t197','품질관리팀','DAY 04 (2차) 90파일 검수 — 순백·순흑 0px · 모서리 알파 0 · 크롭 여백 확보 · SVG 30/30 · 등장 유사도 최소 0.0625·실루엣 0.0556 → PASS 30/30(수정 8라운드)','2026-12-14'],
     ['t198','상품운영팀','Gumroad DAY 04 (2차) 「Matcha & Yuzu Tea House 30」 비공개 초안 저장(12/14 09:36) + 029 컵 캐리어 결함 수정 후 ZIP 4개 교체(09:52) — $8.99 · No refunds allowed · Design > Graphics · 태그 10 · 파일 8개(ALL 7.3MB) · Unpublished','2026-12-14'],
-    ['t199','운영팀','DAY 04 (2차) 패키지·문서·현황판 — ZIP 8개 · Asset_List · License · Read_Me · CSV · 그리드 2080×2560 · 썸네일·커버·목업 3종 · Notion 두 보드 · 기린 비서실 v1.68 · SW v168','2026-12-14']
+    ['t199','운영팀','DAY 04 (2차) 패키지·문서·현황판 — ZIP 8개 · Asset_List · License · Read_Me · CSV · 그리드 2080×2560 · 썸네일·커버·목업 3종 · Notion 두 보드 · 기린 비서실 v1.68 · SW v168','2026-12-14'],
+    ['t200','콘텐츠제작팀','AI 노션 템플릿 8호 「여행 일정·예산·짐싸기 올인원 플래너」 노션 공개 — 웹 게시 + 템플릿 복제 허용(검색 인덱싱 OFF) · 공개 주소 436d39f2949081a2a1e7c5a72eb63df2','2026-12-14'],
+    ['t201','디자인팀','8호 PDF·ZIP 재생성 + 8종 세트 패키지 — 가이드 8p·프롬프트 23p에 공개 링크 반영 · MONGSTUDIO_8_Travel_Planner.zip 3.50MB · MONGSTUDIO_SET_8_AllInOne.zip 23.76MB(PDF 16종) · 세트 이미지 3장(메인 652×488 ₩51,000 · 상세 1300×2714·1300×700) · 카피 listing-copy-set8.md','2026-12-14'],
+    ['t202','상품운영팀','크몽 2건 심사 제출 완료(12/14 11:35) — 8호 단품 #916507 9,000원 + 1~8호 8종 세트 #916550 51,000원 · 둘 다 승인 대기 중(영업일 7일 이내) · 등록 서비스 15/100','2026-12-14'],
+    ['t203','운영팀','현황판 갱신 — Notion KILIN WORK OS(8호 심사 대기·1~8호 세트 행 신설)·notes · 기린 비서실 v1.69 · SW v169','2026-12-14'],
+    ['t204','상품운영팀','Adobe Stock 신규 벡터 5종 심사 제출 — In review 5건(1차 3건 · 2차 모카포트·꿀단지) · 누적 승인 6건·미수락 7건','2026-12-14']
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -1359,6 +1364,7 @@
       tone: 'blue', status: '권한 설정 · 되돌리기 힘든 일만 허락 받기', statusTone: 'blue',
       role: '아홉 팀을 총괄하고, 소연님 확인이 필요한 일만 모아 보고하는 자리예요.',
       recent: [
+        'AI 노션 템플릿 8호 「여행 일정·예산·짐싸기 올인원 플래너」 노션 공개 · 크몽 단품 #916507 9,000원 + 1~8호 8종 세트 #916550 51,000원 심사 제출(12/14 11:35) · 승인 대기 중',
         'AI 노션 템플릿 7호 「5분 컷 ADHD 데일리 플래너」 노션 공개 · 크몽 단품 #913194 9,000원 + 1~7호 7종 세트 #913207 44,000원 심사 제출(12/13 13:00) · 승인 대기 중',
         'DAY 03 (2차) 빈티지 스티치 패치 30종 공개 완료(12/13 09:41) — \$8.99 · 판매 19종 · Pinterest·Behance·Instagram 게시',
         'Instagram @from.mongstudio 밀린 6건(Vol.06~11) 게시 완료 — 4:5 캐러셀 24장 · 프로필 게시물 11 · 다음 실행부터 매일 자동 게시',
@@ -1413,6 +1419,7 @@
       tone: 'green', status: '크라우드픽 2차 8컷 심사 중(12/11) · 1차 5컷 승인', statusTone: 'amber',
       role: '드로잉과 채색, 배경 제거, 납품 파일 제작을 맡아요.',
       recent: [
+        'AI 노션 템플릿 8호 「여행 일정·예산·짐싸기 올인원 플래너」 공개 + 1~8호 8종 세트(복제 링크 8개·PDF 16종) 제작 완료(12/14)',
         'AI 노션 템플릿 7호 「5분 컷 ADHD 데일리 플래너」 공개 + 1~7호 7종 세트(복제 링크 7개·PDF 14종) 제작 완료(12/13)',
         '크라우드픽 2차 8컷 심사 제출(12/11) — PNG 2,500px · ￦1,000 · 상업적 용도 · 검색어 10개/컷',
         '크라우드픽 1차 5컷 전부 승인(12/11) — 순수 벡터 2,500px PNG 5컷 포트폴리오 공개',
@@ -1528,7 +1535,7 @@
 
   /* ── 회의실: 브리핑 안건 ──────────────────────────────── */
   var AGENDA = [
-    { part: '상품운영팀', text: '크몽 AI 노션 템플릿 심사 대기 12건(#903708·#903749·#903759·#904936·#904949·#905463·#908099·#908113·#910928·#910938·#913194·#913207) — 승인·반려 결과가 오면 사유를 확인하고 반려 건은 보정 후 재제출할지 결정', who: '상품운영팀' },
+    { part: '상품운영팀', text: '크몽 AI 노션 템플릿 심사 대기 14건(#903708·#903749·#903759·#904936·#904949·#905463·#908099·#908113·#910928·#910938·#913194·#913207·#916507·#916550) — 승인·반려 결과가 오면 사유를 확인하고 반려 건은 보정 후 재제출할지 결정', who: '상품운영팀' },
     { part: '마케팅팀', text: 'DAY 03 (2차) 홍보 3곳(Pinterest·Behance·Instagram) 게시 완료 — 남은 홍보는 X(트위터) 시작 여부와 무료 샘플팩 배포를 결정', who: '소연님' },
     { part: '품질관리팀', text: '미리캔버스 20건 심사 결과 대기(최대 10일) — 거부가 나오면 사유를 확인해 보정 재제출, 승인되면 제출 예정 12건(꾸미기 SVG 10 + 시계·우산)을 다음 슬롯에 바로 제출', who: '상품운영팀' },
     { part: '상품운영팀', text: 'Adobe Stock 누적 6건 공개(첫 3건 + B 3건) — 베이커리 배지 1건 심사(최대 8주)와 미수락 1건(셀레스철 우표) 후속을 본 뒤 77종 업로드와 Shutterstock 진행을 결정', who: '소연님' },
