@@ -19,7 +19,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 74;
+  var DATA_VERSION = 75;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -234,7 +234,13 @@
     ['t213','제작팀','90파일 납품 — SVG 30 + 3000×3000 PNG 30 + 크롭 PNG 30 · ZIP 8개(ALL 2.83MB) · 그리드 2080×2560 · 썸네일 800 · 커버 1280×720 · 목업 3종(포스터 월 · 플래너 · 스티커 시트)','2026-12-15'],
     ['t214','품질관리팀','DAY 05 (2차) 90파일 검수 — 순백·순흑 0px · 모서리 알파 0 · 크롭 여백 최소 1.2% · 외형 유사도 최소 0.0935(012↔030) → PASS 30/30(010 겹침 수정 1라운드)','2026-12-15'],
     ['t215','상품운영팀','Gumroad DAY 05 (2차) 「Mid-Century Warm Geometry 30」 비공개 초안 저장(12/15) — $8.99 · No refunds allowed · Design > Graphics · 태그 10개 · ZIP 8개 · gumroad.com/products/fpnlrl/edit','2026-12-15'],
-    ['t216','운영팀','현황판 갱신 — Notion KILIN WORK OS(등록 승인)·디자인 작업목록(진행 중) · notes · 기린 비서실 v1.71 · SW v171','2026-12-15']
+    ['t216','운영팀','현황판 갱신 — Notion KILIN WORK OS(등록 승인)·디자인 작업목록(진행 중) · notes · 기린 비서실 v1.71 · SW v171','2026-12-15'],
+    ['t217','콘텐츠기획팀','DAY 05 (2차) 홍보 카피 — Pinterest 제목·설명 320자 · Behance 본문(비AI 고지·판매 URL·1,000자 이내) · Instagram 캡션 한글 + 해시태그 24개','2026-12-15'],
+    ['t218','디자인팀','DAY 05 (2차) 홍보 이미지 신규 제작 — 핀 1000×1500(+2000×3000) · Behance 슬라이드 5장+표지 808×632 · 인스타 캐러셀 4장 1080×1350 · build_day14_promo.py·build_insta_14.py','2026-12-15'],
+    ['t219','상품운영팀','Gumroad DAY 05 (2차) 「Mid-Century Warm Geometry 30」 $8.99 공개(Publish) 완료(12/15 10:52) — No refunds allowed · Includes 8 files · 상품 목록 21건 전부 Published(초안 0) · sunbeam150.gumroad.com/l/mid-century-warm-geometry-30','2026-12-15'],
+    ['t220','마케팅팀','DAY 05 (2차) 홍보 3곳 게시 — Pinterest 734649758012043262 · Behance 259975151 · Instagram /p/Dg87FwdDpK- · 승인 없이 자동 게시한 첫 회차(프로필 게시물 14)','2026-12-15'],
+    ['t221','품질관리팀','홍보 이미지 검수 — 회색 얼룩 0 · 실명 노출 0 · 목업 3종 확대 확인 · 한글 Pretendard 깨짐 0 · 인스타 4장 순서·캡션 확인','2026-12-15'],
+    ['t222','운영팀','현황판 갱신 — Notion KILIN WORK OS(완료·판매 중 + Pinterest·Behance·Instagram 3행 신설)·디자인 작업목록 완료 · notes · 기린 비서실 v1.72 · SW v172','2026-12-15']
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -427,7 +433,7 @@
       tone: 'green', status: '상시 사용 중', statusTone: 'green',
       role: '아홉 팀의 진행 상황을 모아, 소연님이 결정할 안건만 브리핑으로 정리하는 공간이에요.',
       recent: [
-        'DAY 05 (2차) 미드센추리 웜 지오메트릭 30종 제작 · Gumroad 비공개 초안($8.99) — 공개 승인 대기',
+        'DAY 05 (2차) 미드센추리 웜 지오메트릭 30종 공개·홍보 4곳 완료(12/15) — 판매 21종 · 초안 0 · 특이사항 없음',
         '미리캔버스 20건 심사 대기(최대 10일) · 제출 예정 12건 대기'
       ],
       action: { tab: 'meeting', label: '회의실 탭 열기' }
@@ -437,7 +443,8 @@
       tone: 'blue', status: '권한 설정 · 되돌리기 힘든 일만 허락 받기', statusTone: 'blue',
       role: '아홉 팀을 총괄하고, 소연님 확인이 필요한 일만 모아 보고하는 자리예요.',
       recent: [
-        'DAY 05 (2차) 미드센추리 웜 지오메트릭 30종 제작 완료(12/15) — QA 30/30 · Gumroad $8.99 비공개 초안 저장 · 공개는 승인 후 진행',
+        'DAY 05 (2차) 미드센추리 웜 지오메트릭 30종 Gumroad $8.99 공개 완료(12/15 10:52) — 판매 21종 · 초안 0 · Pinterest·Behance·Instagram 게시(프로필 14)',
+        '승인 방식 변경(소연님 12/15 지시) — Gumroad·Pinterest·Behance·Instagram은 승인 없이 자동 게시, 미승인·특이사항만 보고',
         'DAY 04 (2차) 말차 & 유자 티하우스 30종 Gumroad $8.99 공개 완료(12/15 06:45) — 판매 20종 · 초안 0 · Pinterest·Behance·Instagram 게시',
         'AI 노션 템플릿 8호 「여행 일정·예산·짐싸기 올인원 플래너」 노션 공개 · 크몽 단품 #916507 9,000원 + 1~8호 8종 세트 #916550 51,000원 심사 제출(12/14 11:35) · 승인 대기 중',
         'AI 노션 템플릿 7호 「5분 컷 ADHD 데일리 플래너」 노션 공개 · 크몽 단품 #913194 9,000원 + 1~7호 7종 세트 #913207 44,000원 심사 제출(12/13 13:00) · 승인 대기 중',
@@ -471,11 +478,11 @@
     },
     design: {
       name: '디자인팀', sub: '캐릭터 · 시안 · 컬러 · 가이드',
-      tone: 'green', status: 'DAY 05 (2차) 30종 제작 · Gumroad 초안 승인 대기', statusTone: 'amber',
+      tone: 'green', status: 'DAY 05 (2차) 홍보 이미지 11장 제작 · 4곳 게시 완료', statusTone: 'green',
       role: '캐릭터 디자인과 상품 시안, 컬러·디자인 가이드를 맡아요.',
       recent: [
-        'DAY 05 (2차) 미드센추리 웜 지오메트릭 30종 제작 완료 — 아치·블롭·스타·체커·부메랑 5군 · 외곽선 0 플랫 면 · 90파일',
-        'Vol.14 팔레트 Teal·Sea·Mint·Mustard·Honey·Coral·Blush·Cream · 1차 볼드 바우하우스(원색·굵은 선)와 팔레트·그림체 분리'
+        'DAY 05 (2차) 홍보 이미지 신규 제작 — 핀 1000×1500(+2000×3000) · Behance 슬라이드 5장+표지 · 인스타 캐러셀 4장 1080×1350',
+        'DAY 05 (2차) 미드센추리 웜 지오메트릭 30종 제작 완료 — 아치·블롭·스타·체커·부메랑 5군 · 외곽선 0 플랫 면 · 90파일'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
@@ -514,21 +521,21 @@
     },
     product: {
       name: '상품운영팀', sub: '키워드 · 등록 · 심사',
-      tone: 'green', status: 'Gumroad 판매 20종 · 초안 1 · 미리캔버스 20건 심사 중', statusTone: 'green',
+      tone: 'green', status: 'Gumroad 판매 21종 · 초안 0 · 미리캔버스 20건 심사 중', statusTone: 'green',
       role: '상품 키워드와 소개 문구, 플랫폼 등록과 심사·재등록을 맡아요.',
       recent: [
-        'Gumroad DAY 05 (2차) 「Mid-Century Warm Geometry 30」 비공개 초안 저장(12/15) — $8.99 · No refunds allowed · 태그 10개 · ZIP 8개 · Publish는 승인 후',
+        'Gumroad DAY 05 (2차) 「Mid-Century Warm Geometry 30」 $8.99 공개 완료(12/15 10:52) — No refunds allowed · Includes 8 files · 상품 목록 21건 전부 Published',
         '미리캔버스 20건 심사 대기 20/20 · 제출 예정 12'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
     marketing: {
       name: '마케팅팀', sub: 'SNS · 홍보 · 브랜드',
-      tone: 'green', status: 'DAY 04 (2차)까지 홍보 3곳 게시 완료 · Instagram 게시물 13', statusTone: 'green',
+      tone: 'green', status: 'DAY 05 (2차)까지 홍보 3곳 게시 완료 · Instagram 게시물 14', statusTone: 'green',
       role: 'SNS 운영과 홍보 콘텐츠, 브랜드 이미지를 맡아요.',
       recent: [
-        'Instagram DAY 04 (2차) 4장 캐러셀 게시(12/15 07:11) — Vol.13 · 게시물 13',
-        'Pinterest 핀(07:00) · Behance 프로젝트(07:07) DAY 04 (2차) 게시 — Gumroad 링크 연결'
+        'Instagram DAY 05 (2차) 4장 캐러셀 게시(12/15 11:10) — Vol.14 · 게시물 14 · 해시태그 24개',
+        'Pinterest 핀(10:57) · Behance 프로젝트(11:00) DAY 05 (2차) 게시 — Gumroad 링크 연결 · 승인 없이 자동 게시'
       ],
       action: { tab: 'work', label: '작업실에서 이어서 보기' }
     },
@@ -914,12 +921,12 @@
   var TEAM_STATUS = [
     { name: '운영팀', sub: '쇼핑·포인트·일정·메일 · 다이소몰 770P', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '콘텐츠기획팀', sub: '인스타툰 보류 · 다음 상품 기획', tone: 'blue', pill: '보류', cls: 'gray' },
-    { name: '디자인팀', sub: 'DAY 04 (2차) 홍보 이미지 핀·슬라이드 5·캐러셀 4 제작', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '디자인팀', sub: 'DAY 05 (2차) 홍보 이미지 11장 제작', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '경영기획팀', sub: '12월 목표·일정 초안', tone: 'blue', pill: '신설', cls: 'green' },
     { name: '콘텐츠제작팀', sub: '크라우드픽 1차 5컷 승인 · 툴디 50종 전처리', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '품질관리팀', sub: 'DAY 04 (2차) 검수 PASS 30/30 · 029 잘림 수정', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '상품운영팀', sub: 'Gumroad DAY 04 (2차) 공개 · 판매 20종 · 초안 0', tone: 'green', pill: '가동 중', cls: 'green' },
-    { name: '마케팅팀', sub: 'DAY 04 (2차) Pinterest·Behance·Instagram 게시', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '품질관리팀', sub: 'DAY 05 (2차) 검수 PASS 30/30 · 홍보 이미지 검수', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '상품운영팀', sub: 'Gumroad DAY 05 (2차) 공개 · 판매 21종 · 초안 0', tone: 'green', pill: '가동 중', cls: 'green' },
+    { name: '마케팅팀', sub: 'DAY 05 (2차) Pinterest·Behance·Instagram 게시', tone: 'green', pill: '가동 중', cls: 'green' },
     { name: '경영지원팀', sub: 'Kling 해지 · 정산 연결 · W-8BEN', tone: 'gray', pill: '가동 중', cls: 'green' },
     { name: '지휘실', sub: '기린 · 9개 팀 조율', tone: 'blue', pill: '가동 중', cls: 'green' }
   ];
@@ -1354,4 +1361,3 @@
   renderStatus();
   renderNotes();
 })();
-
