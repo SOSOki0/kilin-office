@@ -19,7 +19,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 81;
+  var DATA_VERSION = 82;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -269,6 +269,11 @@
  ['t248','상품운영팀','Gumroad DAY 07 (2차) 「Vintage Velvet & Wax Seal 30」 $8.99 공개(Publish) — No refunds allowed · Design > Graphics · 태그 10 · Includes 8 files 15.9MB · 상품 목록 23건 전부 Published(초안 0) · sunbeam150.gumroad.com/l/velvet-ribbon-wax-seal-30','2026-12-17'],
  ['t249','마케팅팀','DAY 07 (2차) 홍보 — Pinterest 734649758012078856 · Behance 260084141 · Instagram /p/DhB-SB6Dqu4/ 캐러셀 + 릴스 /p/DhB_e5cCox2/ · 승인 없이 자동 게시(프로필 게시물 18 · 릴스 포함)','2026-12-17'],
  ['t250','운영팀','현황판 갱신 — Notion KILIN WORK OS(완료·판매 중 + Pinterest·Behance·Instagram 캐러셀·릴스 4행)·디자인 작업목록 완료 · notes · 기린 비서실 v1.78 · SW v178 · 미리캔버스 심사 대기 12(슬롯 없음) · 툴디 30건 선 확장 반려→재작업 · 일일 한도로 심사요청 이월','2026-12-17']
+ ['t251','콘텐츠제작팀','AI 노션 템플릿 11호 「직장인 자격증 D-day 스터디 OS」 제작 — 표 6개(시험정보·D-day·회독진도·오답취약·순공시간·접수타임라인·합격후 커리어)+루틴표+체크박스 32항목+프롬프트 30종(5분야×6종)','2026-12-17'],
+ ['t252','콘텐츠제작팀','11호 노션 공개 — 웹 게시 + 템플릿 복제 허용(검색 인덱싱 OFF·즐겨찾기 OFF)·전체 너비 ON · 공개 주소 439d39f2949081b99376e03c7ce31091','2026-12-17'],
+ ['t253','디자인팀','11호 PDF·ZIP — 가이드 8p 0.17MB(쪽 넘침 1회 조정) · 프롬프트 23p 0.30MB · MONGSTUDIO_11_Cert_Study_OS.zip 444KB · 세트 ZIP 5.99MB(PDF 22종·A4 약 340p, 25MB 이내) · 이미지 6장(메인 652×488 ₩9,000/₩69,000, 상세 1300×1946·1300×2299·1300×700)','2026-12-17'],
+ ['t254','상품운영팀','크몽 2건 심사 제출 완료(12/17 11:05) — 11호 단품 #936281 9,000원 + 1~11호 11종 세트 #936376 69,000원 · 승인 대기 중(영업일 7일 이내) · 등록 21/100(승인 전 14·판매중 7·비승인 0) · 세트 ZIP 첫 업로드 오류로 1회 재업로드 후 정상 제출','2026-12-17'],
+ ['t255','운영팀','현황판 갱신 — Notion KILIN WORK OS(11호·1~11호 세트 2행 심사 대기) · notes(12호 다음 순번) · work/ai-products/README · 기린 비서실 v1.79 · SW v179','2026-12-17']
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
