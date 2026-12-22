@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="기린 오피스">
 <meta name="application-name" content="기린 오피스">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest?v=200">
+<link rel="manifest" href="manifest.webmanifest?v=201">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/v24/apple-touch-icon.png">
 <title>Girin Office · 소연님 전용 비서실</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d2140'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='white' text-anchor='middle'%3EG.%3C/text%3E%3C/svg%3E">
@@ -650,6 +650,47 @@
   .chat-open2f:hover{background:#12162b;box-shadow:0 6px 16px rgba(10,14,30,.3)}
   .chat-open2f:focus-visible{outline:2px solid #9aa6ff;outline-offset:2px}
   @media(max-width:479px){ .chat-open2f{top:8px;right:8px;padding:6px 10px;font-size:10.5px} }
+
+  /* ═══════════════════════════════════════════════════════
+     v2.01 · gyuling 확정 브랜드 키트 (2층 앱 개발실) · 채팅방 미니 아이콘
+     ═══════════════════════════════════════════════════════ */
+  .chat-emoji.chat-brand{background:#FFF8EF;padding:0}
+  .chat-brand img{display:block;width:28px;height:28px;border-radius:7px;box-shadow:0 1px 3px rgba(20,26,48,.18)}
+  .gyk-card{padding:16px 16px 14px}
+  @media(min-width:640px){ .gyk-card{padding:18px 22px 16px} }
+  .gyk-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+  .gyk-head h2{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3}
+  .gyk-head .count{font-size:11.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .gyk-body{display:grid;gap:12px;margin-top:10px}
+  @media(min-width:920px){ .gyk-body{grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:16px;align-items:start} }
+  .gyk-brand-row{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(0,1fr);gap:8px}
+  .gyk-tile{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;padding:0;border:0;background:none;font:inherit;color:#6b5a45;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .gyk-tile-box{display:grid;place-items:center;width:100%;height:84px;padding:8px 10px;border-radius:15px;background:#FFF8EF;border:1px solid #f3e7d7;overflow:hidden;transition:box-shadow .2s,transform .2s}
+  @media(min-width:640px){ .gyk-tile-box{height:92px} }
+  .gyk-tile-box img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+  .gyk-icon-box img{width:54px;height:54px;border-radius:12px;box-shadow:0 3px 8px rgba(120,70,20,.2)}
+  @media(min-width:640px){ .gyk-icon-box img{width:58px;height:58px;border-radius:13px} }
+  .gyk-cap{font-size:11px;font-weight:800;line-height:1.3;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .gyk-gallery{min-width:0}
+  .gyk-gal-head{display:flex;align-items:baseline;gap:7px;min-width:0}
+  .gyk-gal-head b{font-size:12.5px;font-weight:800;color:#4a3a28;letter-spacing:-.015em;white-space:nowrap}
+  .gyk-gal-head span{font-size:11px;font-weight:700;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gyk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:7px}
+  @media(min-width:640px){ .gyk-grid{grid-template-columns:repeat(8,minmax(0,1fr))} }
+  .gyk-thumb{display:flex;flex-direction:column;min-width:0;padding:0;border:1px solid #f3e7d7;border-radius:13px;background:#FFF8EF;overflow:hidden;font:inherit;color:#6b5a45;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .2s,box-shadow .2s}
+  .gyk-thumb-img{display:block;width:100%;aspect-ratio:1/1;overflow:hidden;background:#fbf4ea}
+  .gyk-thumb-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .gyk-thumb-cap{display:block;padding:5px 2px 6px;font-size:10.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gyk-tile:hover .gyk-tile-box,.gyk-thumb:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(23,28,54,.12)}
+  .gyk-tile:focus-visible .gyk-tile-box,.gyk-thumb:focus-visible{outline:2px solid #9aa6ff;outline-offset:2px}
+  .gyk-hint{margin:9px 0 0;font-size:11px;font-weight:600;color:#9aa0b4;line-height:1.4}
+  .gyk-lightbox{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:26px 16px calc(26px + env(safe-area-inset-bottom));background:rgba(16,20,40,.74);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .gyk-lightbox[hidden]{display:none}
+  .gyk-lb-inner{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%}
+  .gyk-lb-img{display:block;max-width:min(92vw,640px);max-height:min(66vh,560px);width:auto;height:auto;border-radius:20px;background:#FFF8EF;box-shadow:0 20px 60px rgba(7,10,25,.45);object-fit:contain}
+  .gyk-lb-cap{margin:0;color:#fff;font-size:13px;font-weight:800;text-align:center;letter-spacing:-.01em;line-height:1.4;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .gyk-lb-close{position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(26,30,57,.88);color:#fff;font:inherit;font-size:22px;font-weight:700;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .gyk-lb-close:focus-visible{outline:2px solid #9aa6ff;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -659,7 +700,7 @@
     <div class="logo" aria-hidden="true">G.</div>
     <div class="brand">
       <h1>기린 오피스</h1>
-      <p>v2.00 · 12/22 16:30 기준</p>
+      <p>v2.01 · 12/22 17:30 기준</p>
     </div>
     <div class="live"><i></i>LIVE</div>
   </header>
@@ -695,7 +736,7 @@
           <div class="kpi">
             <b>4<i>팀</i></b>
             <span class="k-label">2층 앱 팀</span>
-            <span class="k-sub">gyuling(귤링) 라이브 오디오 — 4팀 분리 착수</span>
+            <span class="k-sub">gyuling(귤링) 라이브 오디오 — 브랜드 키트 확정</span>
           </div>
         </div>
       </div>
@@ -746,7 +787,7 @@
         </div>
         <ul class="todo-list">
           <li><i class="tdot amber"></i><span><b>OGQ 이모티콘 세트 03</b> — 26장 제작 완료 · PC 업로드 대기 (세트 01·02는 심사 중)</span></li>
-          <li><i class="tdot blue"></i><span><b>gyuling(귤링) 라이브 오디오</b> — 2층 4개 팀 분리 · 1차 산출물 4종 완료 (work/gyuling/teams/)</span></li>
+          <li><i class="tdot blue"></i><span><b>gyuling(귤링) 브랜드 키트 확정</b> — 로고 가로형 라이트 · 앱 아이콘 A안 · 3D 클레이 귤리 (2층 앱 개발실 반영)</span></li>
           <li><i class="tdot green"></i><span><b>DAY 03 (3차) 베리 그루브 30종</b> — Gumroad 공개 · Pinterest·Behance·Instagram + 릴스 완료</span></li>
           <li><i class="tdot blue"></i><span><b>크몽 16호 연말정산 OS·16종 세트 제출(12/22)</b> — #968719 9,000원 · #968790 99,000원 · 승인 대기</span></li>
         </ul>
@@ -1204,6 +1245,39 @@
           <div class="team-summary" id="teamSummary2"></div>
         </div>
       </div>
+      <div class="card gyk-card" id="gyulingBrandKit" aria-labelledby="gykTitle">
+        <div class="gyk-head">
+          <h2 id="gykTitle">🍊 gyuling 확정 브랜드 키트</h2>
+          <span class="count">확정 · 12/22</span>
+        </div>
+        <div class="gyk-body">
+          <div class="gyk-brand-row">
+            <button class="gyk-tile" type="button" data-gyk-src="assets/gyuling/logo-horizontal-light.webp" data-gyk-cap="gyuling 로고 · 가로형 라이트" data-gyk-alt="gyuling 가로형 로고 — 귤 모양 Sound Ring 심볼과 소문자 gyuling 워드마크, i 위 점이 귤 악센트">
+              <span class="gyk-tile-box"><img src="assets/gyuling/logo-horizontal-light.webp" alt="gyuling 가로형 로고 (라이트)" width="1200" height="339" decoding="async"></span>
+              <span class="gyk-cap">로고 · 가로형 라이트</span>
+            </button>
+            <button class="gyk-tile" type="button" data-gyk-src="assets/gyuling/icon-a-tangerine-256.webp" data-gyk-cap="gyuling 앱 아이콘 · A안(탠저린 솔리드)" data-gyk-alt="gyuling 앱 아이콘 A안 — 탠저린 솔리드 배경에 크림 귤과 오렌지 음파 5바, 초록 잎">
+              <span class="gyk-tile-box gyk-icon-box"><img src="assets/gyuling/icon-a-tangerine-256.webp" alt="gyuling 앱 아이콘 A안 (탠저린 솔리드)" width="256" height="256" decoding="async"></span>
+              <span class="gyk-cap">앱 아이콘 A안</span>
+            </button>
+          </div>
+          <div class="gyk-gallery">
+            <div class="gyk-gal-head"><b>3D 클레이 귤리</b><span>Style A · 대표 · 포즈 4종 · 표정 3종</span></div>
+            <div class="gyk-grid">
+                <button class="gyk-thumb" type="button" data-gyk-src="assets/gyuling/gyuli-main.webp" data-gyk-cap="3D 클레이 귤리 · 대표" data-gyk-alt="3D 클레이 귤리 대표 — 크림 헤드폰을 쓴 귤 모양 캐릭터"><span class="gyk-thumb-img"><img src="assets/gyuling/gyuli-main.webp" alt="3D 클레이 귤리 대표 — 크림 헤드폰을 쓴 귤 모양 캐릭터" width="512" height="512" decoding="async"></span><span class="gyk-thumb-cap">대표</span></button>
+                <button class="gyk-thumb" type="button" data-gyk-src="assets/gyuling/gyuli-wave.webp" data-gyk-cap="3D 클레이 귤리 · 손 흔들기 포즈" data-gyk-alt="3D 클레이 귤리 손 흔들기 포즈 — 손을 들어 반갑게 인사하는 모습"><span class="gyk-thumb-img"><img src="assets/gyuling/gyuli-wave.webp" alt="3D 클레이 귤리 손 흔들기 포즈 — 손을 들어 반갑게 인사하는 모습" width="512" height="512" decoding="async"></span><span class="gyk-thumb-cap">손 흔들기</span></button>
+                <button class="gyk-thumb" type="button" data-gyk-src="assets/gyuling/gyuli-mic.webp" data-gyk-cap="3D 클레이 귤리 · 방송 마이크 포즈" data-gyk-alt="3D 클레이 귤리 방송 마이크 포즈 — 핸드 마이크를 들고 노래하는 모습"><span class="gyk-thumb-img"><img src="assets/gyuling/gyuli-mic.webp" alt="3D 클레이 귤리 방송 마이크 포즈 — 핸드 마이크를 들고 노래하는 모습" width="512" height="512" decoding="async"></span><span class="gyk-thumb-cap">방송 마이크</span></button>
+                <button class="gyk-thumb" type="button" data-gyk-src="assets/gyuling/gyuli-gift.webp" data-gyk-cap="3D 클레이 귤리 · 마음 선물 포즈" data-gyk-alt="3D 클레이 귤리 마음 선물 포즈 — 핑크 하트를 양손으로 건네는 모습"><span class="gyk-thumb-img"><img src="assets/gyuling/gyuli-gift.webp" alt="3D 클레이 귤리 마음 선물 포즈 — 핑크 하트를 양손으로 건네는 모습" width="512" height="512" decoding="async"></span><span class="gyk-thumb-cap">마음 선물</span></button>
+                <button class="gyk-thumb" type="button" data-gyk-src="assets/gyuling/gyuli-goodnight.webp" data-gyk-cap="3D 클레이 귤리 · 굿나잇 포즈" data-gyk-alt="3D 클레이 귤리 굿나잇 포즈 — 구름 위에서 초승달과 함께 꾸벅 조는 모습"><span class="gyk-thumb-img"><img src="assets/gyuling/gyuli-goodnight.webp" alt="3D 클레이 귤리 굿나잇 포즈 — 구름 위에서 초승달과 함께 꾸벅 조는 모습" width="512" height="512" decoding="async"></span><span class="gyk-thumb-cap">굿나잇</span></button>
+                <button class="gyk-thumb" type="button" data-gyk-src="assets/gyuling/gyuli-laugh.webp" data-gyk-cap="3D 클레이 귤리 · 웃음 표정" data-gyk-alt="3D 클레이 귤리 웃음 표정 — 활짝 웃는 모습"><span class="gyk-thumb-img"><img src="assets/gyuling/gyuli-laugh.webp" alt="3D 클레이 귤리 웃음 표정 — 활짝 웃는 모습" width="512" height="512" decoding="async"></span><span class="gyk-thumb-cap">웃음</span></button>
+                <button class="gyk-thumb" type="button" data-gyk-src="assets/gyuling/gyuli-listen.webp" data-gyk-cap="3D 클레이 귤리 · 리스닝 표정" data-gyk-alt="3D 클레이 귤리 리스닝 표정 — 헤드폰을 쓰고 눈을 감은 모습"><span class="gyk-thumb-img"><img src="assets/gyuling/gyuli-listen.webp" alt="3D 클레이 귤리 리스닝 표정 — 헤드폰을 쓰고 눈을 감은 모습" width="512" height="512" decoding="async"></span><span class="gyk-thumb-cap">리스닝</span></button>
+                <button class="gyk-thumb" type="button" data-gyk-src="assets/gyuling/gyuli-wink.webp" data-gyk-cap="3D 클레이 귤리 · 윙크 표정" data-gyk-alt="3D 클레이 귤리 윙크 표정 — 한쪽 눈을 윙크하는 모습"><span class="gyk-thumb-img"><img src="assets/gyuling/gyuli-wink.webp" alt="3D 클레이 귤리 윙크 표정 — 한쪽 눈을 윙크하는 모습" width="512" height="512" decoding="async"></span><span class="gyk-thumb-cap">윙크</span></button>
+            </div>
+          </div>
+        </div>
+        <p class="gyk-hint">썸네일을 누르면 크게 볼 수 있어요.</p>
+      </div>
+      </div>
 
     </section>
 
@@ -1243,7 +1317,7 @@
         <div class="card chat-card">
           <div class="chat-head">
             <div class="chat-id">
-              <span class="chat-emoji" aria-hidden="true">🍊</span>
+              <span class="chat-emoji chat-brand" aria-hidden="true"><img src="assets/gyuling/icon-a-tangerine-96.webp" alt="" width="28" height="28" decoding="async"></span>
               <div class="chat-id-txt">
                 <h2>2층 · 앱 개발실 채팅방</h2>
                 <p>gyuling(귤링) 프로젝트 · 4개 팀 참여</p>
@@ -1358,7 +1432,15 @@
     </section>
   </main>
 
-  <footer>G. 기린 오피스 · 소연님 전용 비서실 · v2.00</footer>
+  <footer>G. 기린 오피스 · 소연님 전용 비서실 · v2.01</footer>
+</div>
+
+<div class="gyk-lightbox" id="gykLightbox" role="dialog" aria-modal="true" aria-labelledby="gykLbCap" hidden>
+  <button class="gyk-lb-close" id="gykLightboxClose" type="button" aria-label="확대 보기 닫기">×</button>
+  <figure class="gyk-lb-inner">
+    <img class="gyk-lb-img" id="gykLightboxImg" src="assets/gyuling/gyuli-main.webp" alt="" width="512" height="512" decoding="async">
+    <figcaption class="gyk-lb-cap" id="gykLbCap"></figcaption>
+  </figure>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1387,7 +1469,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 104;
+  var DATA_VERSION = 105;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -1713,11 +1795,12 @@
  ['t325','콘텐츠제작팀','AI 노션 템플릿 16호 「연말정산·세금 정산 준비 OS」 제작·노션 공개 — 표 6개(기본 정보·인적공제 카드·소득·세액공제 영수증 모음·의료비·교육비·기부금·월세·연금저축 항목별 트래커·간소화 서비스 미제공·수기 서류 체크·홈택스 제출 D-day 타임라인·전년 대비 환급·추가납부 메모)+연말정산 루틴 표+실제 체크박스 30항목+프롬프트 30종(5분야×6종) · 안전 문구: AI는 세무·법률 자문 아니며 공제 가능 여부·환급액·세액 단정 안 함 · 국세청·홈택스 최신 안내 및 회사/세무사 확인 기준 · 노션 공개 https://longhaired-dragonfly-189.notion.site/OS-43ed39f29490819eb32ed419d1078054 · 가이드 8p·프롬프트 23p · 크몽 단품 #968719(9,000원)·1~16호 16종 세트 #968790(99,000원) 심사 제출(12/22) → 승인 대기 중 · 등록 31/100(승인 전 16·판매중 15·비승인 0)','2026-12-22'],
  ['t326','운영팀','현황판 갱신 — Notion KILIN WORK OS(16호·1~16호 16종 세트 2행 심사 대기) · notes(크몽 현황 31/100·다음 17호 후보) · work/ai-products/README · 기린 비서실 v1.97 · SW v197 · DATA_VERSION 101','2026-12-22'],
  ['t327','앱기획팀','gyuling(귤링) 1차 기획 문서 완료 — work/gyuling/teams/01-planning.md (03 확정안: 정의·슬로건 "작은 목소리, 달콤한 울림." · 공식 명칭 귤디·링이·귤리 · 용어 11개 · 차별화 6종 · 5탭 IA·카테고리 12종·7화면 · 1차 MVP 11종/2차 6종/3차 4종 · 8단계 로드맵 · 신입 귤디·톡!·귤 상점·이용자 보호 정책)','2026-12-22'],
- ['t328','UI/UX디자인팀','gyuling(귤링) 1차 디자인 문서 완료 — work/gyuling/teams/02-design.md (Sound Ring 로고 규칙 · 03 컬러 토큰 · 귤리 캐릭터 · 귤라이브 무대 UI(음성 파동 링·2인 브리지·투명 귤톡·나뭇잎 #83BC79·조용히 듣기) · 와이어프레임 12화면 · 응원·선물 이펙트 8종 · v3 스크린샷 28장) · 다음: 로고·앱 아이콘 시안 → 귤리 캐릭터','2026-12-22'],
+ ['t328','UI/UX디자인팀','gyuling(귤링) 1차 디자인 문서 완료 — work/gyuling/teams/02-design.md (Sound Ring 로고 규칙 · 03 컬러 토큰 · 귤리 캐릭터 · 귤라이브 무대 UI(음성 파동 링·2인 브리지·투명 귤톡·나뭇잎 #83BC79·조용히 듣기) · 와이어프레임 12화면 · 응원·선물 이펙트 8종 · v3 스크린샷 28장) · 다음: 로고·앱 아이콘 시안 → 귤리 캐릭터 → 확정 t333','2026-12-22'],
  ['t329','개발팀','gyuling(귤링) 기술 설계 문서 완료(진행중) — work/gyuling/teams/03-engineering.md (Flutter·NestJS·PostgreSQL·LiveKit/Agora·WebSocket·S3·FCM·Next.js · DB 7테이블 · MVP 11종 구현 설계 · 관리자 10기능 · RLS·환경 변수 · 초기 비용 · v3→본 서비스 M0~M7) · 다음: LiveKit vs Agora PoC·스키마/API 리뷰·Flutter 스캐폴딩'],
  ['t330','QA·출시팀','gyuling(귤링) 1차 QA·출시 문서 완료(진행중) — work/gyuling/teams/04-qa-release.md (v3 검수 20상태: 콘솔 오류 0·외부 요청 0·가로 넘침 0·62/62 통과 · 음성 연동 QA 체크리스트 · 비공개 베타 2~4주 계획 · 법무·안전·App Store/Google Play 심사 체크리스트 · 03↔v3 갭 9항목) · 다음: 03 갭 재검수·LiveKit PoC QA 플랜'],
  ['t331','운영팀','기린 오피스 v1.99 — 회의실에 1층 비서실 / 2층 앱 개발실 전환 세그먼트 추가 · 2층 전용 채팅방(🍊 gyuling(귤링) 프로젝트 · 4개 팀 참여 · 팀 필터 칩 · 1차 회의 시드 4팀+안건 요약 · 메시지 입력/Enter 전송 · localStorage girin_office_chat_2f 유지) · 2층 오피스에 💬 2층 채팅방 열기 버튼 · DATA_VERSION 103 · SW girin-office-v199','2026-12-22'],
  ['t332','운영팀','기린 오피스 v2.00 — 2층 앱 개발실 채팅방 자동 팀 라우팅 & 1차 답변: 키워드 기반 앱기획·UI/UX디자인·개발·QA·출시 팀 자동 매칭(최대 2팀 · 키워드 없으면 앱기획팀 총괄 PM) · 0.7~1.2초 입력 중 표시 후 팀 문서(01~04-*.md) 반영 1차 답변 · 2팀은 0.8초 간격 순차 답변 · 자동 답변 토글(기본 ON) · 팀 명의 전송 시 자동 답변 차단 · 자동 답변도 girin_office_chat_2f에 저장 · DATA_VERSION 104 · SW girin-office-v200','2026-12-22'],
+ ['t333','UI/UX디자인팀','gyuling 로고·A안 아이콘·3D 클레이 귤리 확정(t328 후속) — 로고 가로형 라이트(i 점 귤 악센트) · 앱 아이콘 A안(탠저린 솔리드, B/C안은 보조 언급) · 3D 매트 클레이 귤리 Style A(대표 00-main · 포즈 4종 wave·mic·gift·goodnight · 표정 3종 laugh·listen·wink) · work/gyuling/brand · work/gyuling/character/v2-clay3d → assets/gyuling/ 경량 WebP 11종(93KB) · 기린 오피스 v2.01 2층 앱 개발실 브랜드 키트 카드(썸네일 확대) + 채팅방 헤더 미니 아이콘 · DATA_VERSION 105 · SW girin-office-v201','2026-12-22'],
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -2959,15 +3042,15 @@
     app_ux: {
       name: 'UI/UX디자인팀', sub: '화면 설계 · 프로토타입 · 디자인 시스템', tone: 'pink', part: 'UI/UX디자인팀',
       project: 'gyuling(귤링) · 라이브 오디오',
-      status: 'gyuling 1차 디자인 문서 완료', statusTone: 'green',
-      next: '다음: 로고·앱 아이콘 시안 → 귤리 캐릭터',
+      status: 'gyuling 브랜드 키트 확정', statusTone: 'green',
+      next: '다음: 디자인 시스템 → 화면 12종',
       role: '화면 설계와 프로토타입, 디자인 시스템을 만들어요.',
       recent: [
+        'gyuling 확정 브랜드 키트 — 로고 가로형 라이트 · 앱 아이콘 A안(탠저린 솔리드) · 3D 클레이 귤리 Style A(대표·포즈 4·표정 3) · work/gyuling/brand · work/gyuling/character/v2-clay3d · assets/gyuling/',
         'gyuling(귤링) 1차 디자인 — work/gyuling/teams/02-design.md · Sound Ring 로고 규칙 · 03 컬러 토큰(라이트 #FF8A34·#FFF8EF·#83BC79 / 다크 #19191D·#FF984D)',
-        '귤라이브 무대 UI — 음성 파동 링·2인 연결 브리지·투명 귤톡·나뭇잎 전송 #83BC79·조용히 듣기 · 응원/선물 이펙트 8종',
-        '와이어프레임 12화면 순서 · 핵심 6화면 설계 기준 · v3 스크린샷 28장(work/gyuling/screens-v3/) · 디자인 체크리스트'
+        '귤라이브 무대 UI — 음성 파동 링·2인 연결 브리지·투명 귤톡·나뭇잎 전송 #83BC79·조용히 듣기 · 응원/선물 이펙트 8종'
       ],
-      empty: '지금 진행 중인 작업이 없어요 — 다음: 로고·앱 아이콘 시안 → 귤리 캐릭터'
+      empty: '지금 진행 중인 작업이 없어요 — 다음: 디자인 시스템 → 화면 12종'
     },
     app_dev: {
       name: '개발팀', sub: '프론트 · 백엔드 구현 · 웹/앱 배포', tone: 'green', part: '개발팀',
@@ -3205,13 +3288,13 @@
     { id:'s4', sender:'QA·출시팀', timeLabel:'12/22 · 1차 회의',
       text:'비공개 베타는 2~4주 · 귤디 5~10명 · 링이 30~50명 규모로 계획했어요. 법무/정책·스토어 심사 체크리스트와 이전 v3 시제품 갭 9항목을 04-qa-release.md에 공유했습니다.' },
     { id:'s5', sender:'안건 요약', timeLabel:'12/22 · 다음 결정',
-      text:'다음 결정 — ① 로고·앱 아이콘 시안 먼저 시작 여부 ② LiveKit vs Agora PoC 우선 진행 여부' }
+      text:'다음 결정 — ① 확정 브랜드 키트(로고 가로형 · A안 아이콘 · 3D 클레이 귤리) 2층 앱 개발실 반영 완료 · ② LiveKit vs Agora PoC 우선 진행 여부' }
   ];
   /* ── v2.00: 2층 채팅방 자동 팀 라우팅 · 1차 답변 ──────────── */
   var CHAT2F_TEAM_ORDER = ['앱기획팀', 'UI/UX디자인팀', '개발팀', 'QA·출시팀'];
   var CHAT2F_KEYWORDS = {
     '앱기획팀': ['기획','기능','메뉴','탭','IA','명칭','귤디','링이','카테고리','MVP','로드맵','정책','수익','후원','선물','한 조각','귤나무','우편함','스푼','달보이스','보이스온'],
-    'UI/UX디자인팀': ['디자인','로고','아이콘','캐릭터','귤리','색','컬러','팔레트','다크','라이트','폰트','와이어프레임','화면','UI','UX','버튼','배치','이펙트'],
+    'UI/UX디자인팀': ['디자인','로고','아이콘','캐릭터','귤리','브랜드','클레이','색','컬러','팔레트','다크','라이트','폰트','와이어프레임','화면','UI','UX','버튼','배치','이펙트'],
     '개발팀': ['개발','서버','DB','데이터베이스','API','LiveKit','Agora','Flutter','NestJS','PostgreSQL','WebSocket','S3','FCM','Next.js','PoC','기술','비용','실시간','음성','코드','백엔드','관리자'],
     'QA·출시팀': ['QA','테스트','검수','베타','출시','스토어','앱스토어','플레이스토어','심사','신고','차단','금칙어','저작권','법무','약관','개인정보','녹음','버그','오류','갭']
   };
@@ -3270,9 +3353,9 @@
     ],
     'UI/UX디자인팀': [
       { keys:['로고','아이콘','Sound Ring','워드마크','심볼'],
-        text:'브랜드 로고 & 앱 아이콘은 03 확정안 12단계의 1순위(02-design.md)예요. 확정 2번 Sound Ring 시안 — 둥근 귤 실루엣 + 아이보리 음파 바 5개 + 초록 잎 1장 + 소문자 gyuling 워드마크 — 을 기준선으로 잡고 가로형·세로형·심볼 단독 3종을 먼저 그려요. 앱 아이콘은 모서리 반경 22.37% 둥근 사각에 #FF8A34 배경 vs Cream 배경 2안을 비교하고 iOS 1024·Android 512 사이즈로 뽑으면 돼요.' },
+        text:'브랜드 로고 & 앱 아이콘은 확정됐어요 — 로고는 가로형 라이트(Sound Ring 심볼 + 소문자 gyuling 워드마크, i 점 귤 악센트), 앱 아이콘은 A안 탠저린 솔리드(#FF8A34 타일 + 크림 귤 + 오렌지 음파 5바 + 초록 잎)예요. B안(밀크 크림)·C안(미드나잇)은 보조 시안으로만 남아요. 자산은 work/gyuling/brand/ · assets/gyuling/에 있어요.' },
       { keys:['캐릭터','귤리'],
-        text:'귤리는 동그랗고 살짝 납작한 귤 몸통 + 머리 위 초록 잎 1장 + 헤드폰 착용이 기본이에요. 3D 젤리 질감에 Tangerine #FF8A34 계열·잎 #83BC79, 선 없이 면 중심으로 그리고 표정 6종(미소·웃음·놀람·응원·자기·듣기)과 포즈 5종을 캐릭터 시트로 정리하는 순서예요.' },
+        text:'귤리는 3D 매트 클레이 Style A로 확정됐어요 — 귤 몸통 + 머리 위 초록 잎 1장 + 크림 헤드폰, Tangerine #FF8A34·잎 #83BC79·Cocoa 포인트. 확정 자산은 대표 00-main · 포즈 4종(손 흔들기·방송 마이크·마음 선물·굿나잇) · 표정 3종(웃음·리스닝·윙크)이고 work/gyuling/character/v2-clay3d/에 있어요.' },
       { keys:['색','컬러','팔레트','다크','라이트','토큰'],
         text:'03 확정 컬러 토큰은 라이트 Tangerine #FF8A34 · Soft Orange #FFBC83 · Cream #FFF8EF · Leaf Green #83BC79 · Peach Pink #FFB8B2 · Cocoa #453A35, 다크 Midnight #19191D · Card #26262D · #FF984D · #F8F5F1 · #ADAAB2예요. v3 시제품은 이전 팔레트라 03 토큰으로 교체가 먼저예요.' },
       { keys:['폰트','타이포'],
@@ -3282,7 +3365,7 @@
       { keys:['이펙트'],
         text:'응원·선물 이펙트는 8종 — 귤 한 알(1) · 귤하트(10) · 귤주스(30) · 귤케이크(50) · 귤바구니(100) · 귤나무(300) · 별빛귤(500) · 귤섬(1,000)이고, 무료 톡!은 귤·하트 소형 파티클로 유료와 구분해요. 이펙트 끄기·간소화 설정과 조용히 듣기 중 숨김도 함께 넣어요.' },
       { keys:[],
-        text:'디자인 순서는 ① 브랜드 로고 & 앱 아이콘 → ② 귤리 캐릭터 → ③ 디자인 시스템 → ④ 화면 12종이에요(02-design.md). 확정 팔레트는 #FF8A34 · #FFF8EF · #83BC79 · #19191D이고, 지금은 로고·아이콘 시안이 가장 먼저예요.' }
+        text:'디자인 순서는 ① 브랜드 로고 & 앱 아이콘 → ② 귤리 캐릭터 → ③ 디자인 시스템 → ④ 화면 12종이에요(02-design.md). 확정 팔레트는 #FF8A34 · #FFF8EF · #83BC79 · #19191D이고, 로고 가로형·앱 아이콘 A안·3D 클레이 귤리까지 확정돼 2층 앱 개발실 브랜드 키트 카드에 모아 뒀어요. 다음은 디자인 시스템 → 화면 12종이에요.' }
     ],
     '개발팀': [
       { keys:['LiveKit','Agora','WebRTC','SFU'],
@@ -3530,6 +3613,32 @@
     if(window.ResizeObserver){ new ResizeObserver(fit2).observe(s2); }
     else{ window.addEventListener('resize', fit2); }
   })();
+
+  /* ── v2.01: gyuling 확정 브랜드 키트 확대 보기 ──────────── */
+  var gykButtons = Array.prototype.slice.call(document.querySelectorAll('#gyulingBrandKit [data-gyk-src]'));
+  var gykLb = document.getElementById('gykLightbox');
+  var gykLbImg = document.getElementById('gykLightboxImg');
+  var gykLbCap = document.getElementById('gykLbCap');
+  var gykLbClose = document.getElementById('gykLightboxClose');
+  var gykLastFocus = null;
+  function openGykLb(btn){
+    if(!gykLb || !gykLbImg){ return; }
+    gykLastFocus = btn;
+    gykLbImg.src = btn.getAttribute('data-gyk-src');
+    gykLbImg.alt = btn.getAttribute('data-gyk-alt') || '';
+    if(gykLbCap){ gykLbCap.textContent = btn.getAttribute('data-gyk-cap') || ''; }
+    gykLb.hidden = false;
+    if(gykLbClose){ try{ gykLbClose.focus(); }catch(e){} }
+  }
+  function closeGykLb(){
+    if(!gykLb || gykLb.hidden){ return; }
+    gykLb.hidden = true;
+    if(gykLastFocus){ try{ gykLastFocus.focus({ preventScroll: true }); }catch(e){} }
+  }
+  gykButtons.forEach(function(btn){ btn.addEventListener('click', function(){ openGykLb(btn); }); });
+  if(gykLbClose){ gykLbClose.addEventListener('click', closeGykLb); }
+  if(gykLb){ gykLb.addEventListener('click', function(e){ if(e.target === gykLb){ closeGykLb(); } }); }
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape'){ closeGykLb(); } });
 
   /* 현황판 바로가기 */
   var goF1 = document.getElementById('goFloor1');

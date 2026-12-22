@@ -1,5 +1,5 @@
-/* 기린 오피스 v2.00 — 홈 화면 웹앱용 캐시 (그림은 캐시 우선, 문서는 네트워크 우선) */
-const CACHE = 'girin-office-v200';
+/* 기린 오피스 v2.01 — 홈 화면 웹앱용 캐시 (그림은 캐시 우선, 문서는 네트워크 우선) */
+const CACHE = 'girin-office-v201';
 const PRECACHE = [
   './',
   './index.html',
@@ -25,7 +25,18 @@ const PRECACHE = [
   './assets/v24/walk-fox-b.png',
   './assets/v24/walk-rabbit.png',
   './assets/v24/walk-penguin.png',
-  './assets/v25/office-2f.png'
+  './assets/v25/office-2f.png',
+  './assets/gyuling/logo-horizontal-light.webp',
+  './assets/gyuling/icon-a-tangerine-256.webp',
+  './assets/gyuling/icon-a-tangerine-96.webp',
+  './assets/gyuling/gyuli-main.webp',
+  './assets/gyuling/gyuli-wave.webp',
+  './assets/gyuling/gyuli-mic.webp',
+  './assets/gyuling/gyuli-gift.webp',
+  './assets/gyuling/gyuli-goodnight.webp',
+  './assets/gyuling/gyuli-laugh.webp',
+  './assets/gyuling/gyuli-listen.webp',
+  './assets/gyuling/gyuli-wink.webp'
 ];
 
 self.addEventListener('install', (e) => {
