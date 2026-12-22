@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="기린 오피스">
 <meta name="application-name" content="기린 오피스">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=198">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/v24/apple-touch-icon.png">
 <title>Girin Office · 소연님 전용 비서실</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d2140'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='white' text-anchor='middle'%3EG.%3C/text%3E%3C/svg%3E">
@@ -599,7 +599,7 @@
     <div class="logo" aria-hidden="true">G.</div>
     <div class="brand">
       <h1>기린 오피스</h1>
-      <p>v1.97 · 12/22 11:05 기준</p>
+      <p>v1.98 · 12/22 15:45 기준</p>
     </div>
     <div class="live"><i></i>LIVE</div>
   </header>
@@ -635,7 +635,7 @@
           <div class="kpi">
             <b>4<i>팀</i></b>
             <span class="k-label">2층 앱 팀</span>
-            <span class="k-sub">앱기획 · UI/UX디자인 · 개발 · QA·출시</span>
+            <span class="k-sub">gyuling(귤링) 라이브 오디오 — 4팀 분리 착수</span>
           </div>
         </div>
       </div>
@@ -643,7 +643,7 @@
       <div class="card">
         <div class="dash-title">
           <h2>플랫폼별 현황</h2>
-          <span class="count">12/22 11:05 기준</span>
+          <span class="count">12/22 15:45 기준</span>
         </div>
         <div class="pf-list" id="platformBoard">
           <div class="pf-row">
@@ -686,7 +686,7 @@
         </div>
         <ul class="todo-list">
           <li><i class="tdot amber"></i><span><b>OGQ 이모티콘 세트 03</b> — 26장 제작 완료 · PC 업로드 대기 (세트 01·02는 심사 중)</span></li>
-          <li><i class="tdot blue"></i><span><b>2층 앱 개발실 오픈</b> — 앱기획·UI/UX디자인·개발·QA·출시 4팀 · 새 앱 프로젝트 대기</span></li>
+          <li><i class="tdot blue"></i><span><b>gyuling(귤링) 라이브 오디오</b> — 2층 4개 팀 분리 · 1차 산출물 4종 완료 (work/gyuling/teams/)</span></li>
           <li><i class="tdot green"></i><span><b>DAY 03 (3차) 베리 그루브 30종</b> — Gumroad 공개 · Pinterest·Behance·Instagram + 릴스 완료</span></li>
           <li><i class="tdot blue"></i><span><b>크몽 16호 연말정산 OS·16종 세트 제출(12/22)</b> — #968719 9,000원 · #968790 99,000원 · 승인 대기</span></li>
         </ul>
@@ -1135,6 +1135,13 @@
 
           <div class="card detail" id="detail2" aria-live="polite"></div>
         </div>
+        <div class="card team-summary-card" aria-label="2층 팀 현황 요약">
+          <div class="dash-title">
+            <h2>2층 팀 현황 요약</h2>
+            <span class="count">4개 팀 · gyuling(귤링)</span>
+          </div>
+          <div class="team-summary" id="teamSummary2"></div>
+        </div>
       </div>
 
     </section>
@@ -1240,7 +1247,7 @@
     </section>
   </main>
 
-  <footer>G. 기린 오피스 · 소연님 전용 비서실 · v1.97</footer>
+  <footer>G. 기린 오피스 · 소연님 전용 비서실 · v1.98</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1269,7 +1276,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 101;
+  var DATA_VERSION = 102;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -1593,7 +1600,11 @@
  ['t323','운영팀','기린 오피스 v1.95 — 첫 화면 현황판(지표 4칸 · 플랫폼 6행 · 바로 할 일 4줄 · 1층/2층 바로가기) · 오피스 1층 비서실/2층 모던 앱 개발실 전환(앱기획·UI/UX디자인·개발·QA·출시 4팀 · 동물 탈 없음 · office-2f.png) · 작업실 2층 팀 필터 연동 · DAY 03 (3차) 베리 그루브 반영 · DATA_VERSION 99 · SW girin-office-v195','2026-12-22'],
  ['t324','운영팀','기린 오피스 v1.96 — 오피스 1층 · 비서실 정리: 장문 히어로 카드 · 현황 칩 23개 · 범례 · 구역 배치 접이식 제거 · 모션 ON/OFF 토글을 맵 우상단으로 · 선택 팀 상세 카드를 팀명·역할 1문장·현재 상태 1줄·최근 진행 최대 3줄 + 작업실에서 보기 → 로 축약(지휘실 권한 버튼은 현황판 접이식에 유지) · 맵 아래 9팀 한 줄 팀 현황 요약 추가 · 2층 범례·버튼 문구 정리 · DATA_VERSION 100 · SW girin-office-v196','2026-12-22'],
  ['t325','콘텐츠제작팀','AI 노션 템플릿 16호 「연말정산·세금 정산 준비 OS」 제작·노션 공개 — 표 6개(기본 정보·인적공제 카드·소득·세액공제 영수증 모음·의료비·교육비·기부금·월세·연금저축 항목별 트래커·간소화 서비스 미제공·수기 서류 체크·홈택스 제출 D-day 타임라인·전년 대비 환급·추가납부 메모)+연말정산 루틴 표+실제 체크박스 30항목+프롬프트 30종(5분야×6종) · 안전 문구: AI는 세무·법률 자문 아니며 공제 가능 여부·환급액·세액 단정 안 함 · 국세청·홈택스 최신 안내 및 회사/세무사 확인 기준 · 노션 공개 https://longhaired-dragonfly-189.notion.site/OS-43ed39f29490819eb32ed419d1078054 · 가이드 8p·프롬프트 23p · 크몽 단품 #968719(9,000원)·1~16호 16종 세트 #968790(99,000원) 심사 제출(12/22) → 승인 대기 중 · 등록 31/100(승인 전 16·판매중 15·비승인 0)','2026-12-22'],
- ['t326','운영팀','현황판 갱신 — Notion KILIN WORK OS(16호·1~16호 16종 세트 2행 심사 대기) · notes(크몽 현황 31/100·다음 17호 후보) · work/ai-products/README · 기린 비서실 v1.97 · SW v197 · DATA_VERSION 101','2026-12-22']
+ ['t326','운영팀','현황판 갱신 — Notion KILIN WORK OS(16호·1~16호 16종 세트 2행 심사 대기) · notes(크몽 현황 31/100·다음 17호 후보) · work/ai-products/README · 기린 비서실 v1.97 · SW v197 · DATA_VERSION 101','2026-12-22'],
+ ['t327','앱기획팀','gyuling(귤링) 1차 기획 문서 완료 — work/gyuling/teams/01-planning.md (03 확정안: 정의·슬로건 "작은 목소리, 달콤한 울림." · 공식 명칭 귤디·링이·귤리 · 용어 11개 · 차별화 6종 · 5탭 IA·카테고리 12종·7화면 · 1차 MVP 11종/2차 6종/3차 4종 · 8단계 로드맵 · 신입 귤디·톡!·귤 상점·이용자 보호 정책)','2026-12-22'],
+ ['t328','UI/UX디자인팀','gyuling(귤링) 1차 디자인 문서 완료 — work/gyuling/teams/02-design.md (Sound Ring 로고 규칙 · 03 컬러 토큰 · 귤리 캐릭터 · 귤라이브 무대 UI(음성 파동 링·2인 브리지·투명 귤톡·나뭇잎 #83BC79·조용히 듣기) · 와이어프레임 12화면 · 응원·선물 이펙트 8종 · v3 스크린샷 28장) · 다음: 로고·앱 아이콘 시안 → 귤리 캐릭터','2026-12-22'],
+ ['t329','개발팀','gyuling(귤링) 기술 설계 문서 완료(진행중) — work/gyuling/teams/03-engineering.md (Flutter·NestJS·PostgreSQL·LiveKit/Agora·WebSocket·S3·FCM·Next.js · DB 7테이블 · MVP 11종 구현 설계 · 관리자 10기능 · RLS·환경 변수 · 초기 비용 · v3→본 서비스 M0~M7) · 다음: LiveKit vs Agora PoC·스키마/API 리뷰·Flutter 스캐폴딩'],
+ ['t330','QA·출시팀','gyuling(귤링) 1차 QA·출시 문서 완료(진행중) — work/gyuling/teams/04-qa-release.md (v3 검수 20상태: 콘솔 오류 0·외부 요청 0·가로 넘침 0·62/62 통과 · 음성 연동 QA 체크리스트 · 비공개 베타 2~4주 계획 · 법무·안전·App Store/Google Play 심사 체크리스트 · 03↔v3 갭 9항목) · 다음: 03 갭 재검수·LiveKit PoC QA 플랜']
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -2817,31 +2828,59 @@
   })();
 
 
-  /* ── v1.95: 2층 · 모던 앱 개발실 + 오피스 층 전환 + 현황판 바로가기 (v1.96: 1층 정리) ── */
+  /* ── v1.95: 2층 · 모던 앱 개발실 + 오피스 층 전환 + 현황판 바로가기 (v1.96: 1층 정리 · v1.98: gyuling 4팀 업무 반영) ── */
   var SPACES2 = {
     app_plan: {
       name: '앱기획팀', sub: '아이디어 · 기능 기획 · 유저 플로우', tone: 'blue', part: '앱기획팀',
-      status: '새 앱 프로젝트 대기 중', statusTone: 'blue',
+      project: 'gyuling(귤링) · 라이브 오디오',
+      status: 'gyuling 1차 기획 문서 완료', statusTone: 'green',
+      next: '다음: 와이어프레임 12화면 명세',
       role: '앱 아이디어를 기능과 유저 플로우로 정리해요.',
-      empty: '아직 배정된 작업이 없어요 — 아래에서 첫 작업을 추가해 보세요.'
+      recent: [
+        'gyuling(귤링) 1차 기획 — work/gyuling/teams/01-planning.md · 슬로건 "작은 목소리, 달콤한 울림." · 공식 명칭 귤디·링이·귤리 · 용어 11개 · 차별화 6종',
+        '하단 5탭 IA(홈·탐색·＋ 만들기·한 조각·마이) · 카테고리 12종 · 7화면 요구사항 · 손들기→귤디 수락→2인 무대→내려가기 플로우',
+        '1차 MVP 11종 / 2차 6종 / 3차 4종 · 8단계 로드맵(4~8개월+) · 신입 귤디 노출·톡!·귤 상점·이용자 보호 정책'
+      ],
+      empty: '지금 진행 중인 작업이 없어요 — 다음: 와이어프레임 12화면 명세'
     },
     app_ux: {
       name: 'UI/UX디자인팀', sub: '화면 설계 · 프로토타입 · 디자인 시스템', tone: 'pink', part: 'UI/UX디자인팀',
-      status: '새 앱 프로젝트 대기 중', statusTone: 'pink',
+      project: 'gyuling(귤링) · 라이브 오디오',
+      status: 'gyuling 1차 디자인 문서 완료', statusTone: 'green',
+      next: '다음: 로고·앱 아이콘 시안 → 귤리 캐릭터',
       role: '화면 설계와 프로토타입, 디자인 시스템을 만들어요.',
-      empty: '아직 배정된 작업이 없어요 — 아래에서 첫 작업을 추가해 보세요.'
+      recent: [
+        'gyuling(귤링) 1차 디자인 — work/gyuling/teams/02-design.md · Sound Ring 로고 규칙 · 03 컬러 토큰(라이트 #FF8A34·#FFF8EF·#83BC79 / 다크 #19191D·#FF984D)',
+        '귤라이브 무대 UI — 음성 파동 링·2인 연결 브리지·투명 귤톡·나뭇잎 전송 #83BC79·조용히 듣기 · 응원/선물 이펙트 8종',
+        '와이어프레임 12화면 순서 · 핵심 6화면 설계 기준 · v3 스크린샷 28장(work/gyuling/screens-v3/) · 디자인 체크리스트'
+      ],
+      empty: '지금 진행 중인 작업이 없어요 — 다음: 로고·앱 아이콘 시안 → 귤리 캐릭터'
     },
     app_dev: {
       name: '개발팀', sub: '프론트 · 백엔드 구현 · 웹/앱 배포', tone: 'green', part: '개발팀',
-      status: '새 앱 프로젝트 대기 중', statusTone: 'green',
+      project: 'gyuling(귤링) · 라이브 오디오',
+      status: 'gyuling 아키텍처 설계 진행중', statusTone: 'blue',
+      next: '다음: LiveKit PoC · Flutter 스캐폴딩',
       role: '프론트·백엔드를 구현하고 웹·앱을 배포해요.',
-      empty: '아직 배정된 작업이 없어요 — 아래에서 첫 작업을 추가해 보세요.'
+      recent: [
+        'gyuling(귤링) 기술 설계 — work/gyuling/teams/03-engineering.md · Flutter·NestJS·PostgreSQL·LiveKit/Agora·WebSocket·S3·FCM·Next.js',
+        'DB 7테이블(users·rooms·room_guests·follows·messages·clips·gifts) · MVP 11종 구현 설계 · 관리자 웹 10기능 · RLS·환경 변수',
+        '초기 비용 — LiveKit Build $0(5,000분·동시 100) / Agora 무료 10,000분·월 · v3→본 서비스 M0~M7 마이그레이션 계획'
+      ],
+      empty: '진행 중인 작업이 없어요 — 아래에서 새 작업을 추가해 보세요.'
     },
     app_qa: {
       name: 'QA·출시팀', sub: '테스트 · 버그 점검 · 스토어/배포 관리', tone: 'amber', part: 'QA·출시팀',
-      status: '새 앱 프로젝트 대기 중', statusTone: 'amber',
+      project: 'gyuling(귤링) · 라이브 오디오',
+      status: 'gyuling v3 검수 완료', statusTone: 'amber',
+      next: '다음: 03 갭 재검수 · 음성 QA',
       role: '테스트와 버그 점검, 스토어·배포 관리를 맡아요.',
-      empty: '아직 배정된 작업이 없어요 — 아래에서 첫 작업을 추가해 보세요.'
+      recent: [
+        'gyuling(귤링) QA·출시 — work/gyuling/teams/04-qa-release.md · v3 검수 20상태: 콘솔 오류 0·외부 요청 0·가로 넘침 0·62/62 시나리오 통과',
+        '음성 연동 QA 체크리스트(iOS/Android 마이크 권한·백그라운드·재연결·저지연) · 비공개 베타(2~4주 귤디 5~10·링이 30~50) 계획',
+        '출시 전 법무·안전(신고·차단·금칙어·청소년 보호·저작권)·App Store/Google Play 심사 체크리스트 · 03↔v3 갭 9항목'
+      ],
+      empty: '진행 중인 작업이 없어요 — 아래에서 새 작업을 추가해 보세요.'
     },
     standup: {
       name: '스탠드업 룸', sub: '유리 회의실 · 4팀 데일리 스탠드업', tone: 'gray',
@@ -2864,6 +2903,10 @@
     var s2 = SPACES2[id];
     if(!s2 || !detail2El){ return; }
     current2 = id;
+    var recent2 = (s2.recent || []).slice(0, 3);
+    var recentHtml = recent2.length
+      ? '<div class="d-label">최근 진행</div><ul class="d-recent">' + recent2.map(function(t){ return '<li title="' + escAttr(t) + '"><span>' + t + '</span></li>'; }).join('') + '</ul>'
+      : '';
     var tasksHtml = '';
     if(s2.part){
       var openList = tasks.filter(function(t){ return !t.done && t.part === s2.part; });
@@ -2888,8 +2931,10 @@
       + '<span class="ring tone-' + s2.tone + '"></span>'
       + '<div><h3>' + s2.name + '</h3><p class="d-sub">' + s2.sub + '</p></div>'
       + '</div>'
-      + '<div class="d-status bg-' + s2.statusTone + '"><span class="dot tone-' + s2.statusTone + '"></span>' + s2.status + '</div>'
+      + '<div class="d-status bg-' + s2.statusTone + '"><span class="dot tone-' + s2.statusTone + '"></span><span class="d-status-txt" title="' + escAttr(s2.status) + '">' + s2.status + '</span></div>'
+      + (s2.next ? '<p class="hint tiny">' + s2.next + '</p>' : '')
       + '<div class="d-label">역할</div><p class="d-role">' + s2.role + '</p>'
+      + recentHtml
       + tasksHtml;
     detail2El.classList.remove('pop');
     void detail2El.offsetWidth;
@@ -2941,8 +2986,43 @@
     if(!SPACES2[id]){ return; }
     pins2.forEach(function(p){ p.classList.toggle('active', p.dataset.id === id); });
     renderDetail2(id);
+    paintTeamSummary2Active(id);
   }
   pins2.forEach(function(p){ p.addEventListener('click', function(){ selectPin2(p.dataset.id); }); });
+
+  /* ── v1.98: 2층 팀 현황 요약 (4팀 · 이름 + 현재 상태 한 줄) ── */
+  var TEAM_SUMMARY_IDS2 = ['app_plan', 'app_ux', 'app_dev', 'app_qa'];
+  function paintTeamSummary2Active(id){
+    var el = document.getElementById('teamSummary2');
+    if(!el){ return; }
+    Array.prototype.slice.call(el.querySelectorAll('.ts-item')).forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-team') === id);
+    });
+  }
+  function renderTeamSummary2(){
+    var el = document.getElementById('teamSummary2');
+    if(!el){ return; }
+    el.innerHTML = TEAM_SUMMARY_IDS2.map(function(id){
+      var sp = SPACES2[id];
+      if(!sp){ return ''; }
+      var line = shortStatus(sp.status);
+      return '<button class="ts-item" type="button" data-team="' + id + '" title="' + escAttr(sp.name + ' — ' + sp.status) + '">'
+        + '<span class="ts-dot tone-' + (sp.statusTone || sp.tone || 'gray') + '"></span>'
+        + '<b>' + sp.name + '</b>'
+        + '<span class="ts-txt">' + line + '</span>'
+        + '</button>';
+    }).join('');
+    Array.prototype.slice.call(el.querySelectorAll('.ts-item')).forEach(function(b){
+      b.addEventListener('click', function(){
+        selectPin2(b.getAttribute('data-team'));
+        if(window.matchMedia && window.matchMedia('(max-width:919px)').matches){
+          try{ detail2El.scrollIntoView({ behavior: 'smooth', block: 'center' }); }catch(e){}
+        }
+      });
+    });
+    paintTeamSummary2Active(current2);
+  }
+  renderTeamSummary2();
 
   /* ── 오피스 1층 / 2층 전환 ──────────────────────────────── */
   var floorBtns = Array.prototype.slice.call(document.querySelectorAll('.floor-btn'));
