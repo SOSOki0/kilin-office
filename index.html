@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="기린 오피스">
 <meta name="application-name" content="기린 오피스">
 <meta name="format-detection" content="telephone=no">
-<link rel="manifest" href="manifest.webmanifest?v=198">
+<link rel="manifest" href="manifest.webmanifest?v=199">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/v24/apple-touch-icon.png">
 <title>Girin Office · 소연님 전용 비서실</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231d2140'/%3E%3Ctext x='32' y='45' font-family='system-ui,sans-serif' font-size='32' font-weight='700' fill='white' text-anchor='middle'%3EG.%3C/text%3E%3C/svg%3E">
@@ -590,6 +590,52 @@
   .ts-item b{flex-shrink:0;font-size:12.8px;font-weight:800;letter-spacing:-.015em;color:var(--ink);white-space:nowrap}
   .ts-item .ts-txt{flex:1;min-width:0;font-size:11.8px;font-weight:600;color:#7b8196;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .ts-item.active b{color:#2e3d8f}
+
+  /* ═══════════════════════════════════════════════════════
+     v1.99 · 회의실 2층 전용 채팅방 (gyuling · 앱 개발실 4팀)
+     ═══════════════════════════════════════════════════════ */
+  #panel-meeting .floor-panel > .card{width:100%;max-width:820px;margin:0 auto}
+  .chat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .chat-id{display:flex;align-items:center;gap:10px;min-width:0}
+  .chat-emoji{width:40px;height:40px;flex-shrink:0;border-radius:14px;background:#fff3e4;display:grid;place-items:center;font-size:21px;line-height:1}
+  .chat-id h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.025em;line-height:1.3}
+  .chat-id p{margin:3px 0 0;font-size:12px;font-weight:700;color:var(--muted);line-height:1.4}
+  .chat-filters{margin-top:12px}
+  .chat-filters .chip{padding:7px 13px;font-size:12.5px;min-height:38px}
+  .chat-list{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .chat-msg{display:flex;align-items:flex-start;gap:9px;min-width:0}
+  .chat-ava{width:34px;height:34px;flex-shrink:0;border-radius:12px;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#fff;background:#8b90a3;letter-spacing:-.02em}
+  .chat-ava.t-app_plan{background:#6b8afd}
+  .chat-ava.t-app_ux{background:#e879a6}
+  .chat-ava.t-app_dev{background:#12b76a}
+  .chat-ava.t-app_qa{background:#f0a92a}
+  .chat-ava.t-soyeon{background:#1a1e39}
+  .chat-ava.t-agenda{background:#c98a2e}
+  .chat-body{flex:1;min-width:0}
+  .chat-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+  .chat-meta b{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+  .chat-meta .chat-time{font-size:11px;font-weight:600;color:#9aa0b4}
+  .chat-role{font-size:10.5px;font-weight:800;padding:2px 6px;border-radius:999px;background:#eef1ff;color:#3b53c4}
+  .chat-text{margin:5px 0 0;padding:11px 13px;border-radius:4px 14px 14px 14px;background:#f7f8fc;font-size:13.4px;line-height:1.62;color:#31374e;word-break:break-word;overflow-wrap:anywhere}
+  .chat-msg.mine .chat-text{background:#eef1ff}
+  .chat-msg.mine .chat-meta b{color:#2e3d8f}
+  .chat-msg.agenda .chat-text{background:#fff7ec;border:1px solid #ffe3c2;color:#7a4a12;font-weight:700}
+  .chat-empty{margin:12px 0 0}
+  .chat-form{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;margin-top:14px;align-items:stretch}
+  .chat-form select,.chat-form input[type=text]{min-width:0;min-height:44px;padding:11px 13px;border-radius:14px;border:1px solid #e6e8f0;background:#fafbfe;font:inherit;color:#2c3247;outline:none}
+  .chat-form select{font-size:13px;font-weight:800;padding-right:8px}
+  .chat-form input[type=text]{width:100%;font-size:14px}
+  .chat-form select:focus,.chat-form input[type=text]:focus{border-color:#c3c9dd;background:#fff}
+  .chat-form .btn{min-height:44px;padding:0 16px;white-space:nowrap}
+  .chat-note{margin-top:8px}
+  @media(max-width:520px){
+    .chat-form{grid-template-columns:auto minmax(0,1fr)}
+    .chat-form .chat-send{grid-column:1/-1}
+  }
+  .chat-open2f{position:absolute;top:10px;right:10px;z-index:6;display:inline-flex;align-items:center;gap:5px;padding:7px 12px;min-height:34px;border:1px solid rgba(255,255,255,.7);border-radius:999px;background:rgba(26,30,57,.92);color:#fff;font:inherit;font-size:11.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;cursor:pointer;box-shadow:0 4px 12px rgba(10,14,30,.24);-webkit-tap-highlight-color:transparent;transition:background .2s,box-shadow .2s}
+  .chat-open2f:hover{background:#12162b;box-shadow:0 6px 16px rgba(10,14,30,.3)}
+  .chat-open2f:focus-visible{outline:2px solid #9aa6ff;outline-offset:2px}
+  @media(max-width:479px){ .chat-open2f{top:8px;right:8px;padding:6px 10px;font-size:10.5px} }
 </style>
 </head>
 <body>
@@ -599,7 +645,7 @@
     <div class="logo" aria-hidden="true">G.</div>
     <div class="brand">
       <h1>기린 오피스</h1>
-      <p>v1.98 · 12/22 15:45 기준</p>
+      <p>v1.99 · 12/22 16:00 기준</p>
     </div>
     <div class="live"><i></i>LIVE</div>
   </header>
@@ -1116,6 +1162,7 @@
               <button class="pin2" type="button" data-id="app_qa" style="--x:58.4%;--y:66.2%;--pc:#f0a92a;--lz:translate(calc(var(--k)*18px),calc(var(--k)*26px));"><i class="pin2-dot"></i><span class="pin2-inner">QA·출시팀</span></button>
               <button class="pin2 spot" type="button" data-id="standup" style="--x:44.9%;--y:39.3%;--pc:#6b7280;--lz:translate(calc(var(--k)*-60px),calc(var(--k)*-58px));"><i class="pin2-dot"></i><span class="pin2-inner">스탠드업 룸</span></button>
               <button class="pin2 spot" type="button" data-id="lounge2" style="--x:77.1%;--y:51.3%;--pc:#6b7280;--lz:translate(calc(var(--k)*10px),calc(var(--k)*42px));"><i class="pin2-dot"></i><span class="pin2-inner">라운지 · 앱 쇼룸</span></button>
+              <button class="chat-open2f" id="openChat2F" type="button">💬 2층 채팅방 열기</button>
             </div>
             <div class="legend">
               <span><i class="mdot" style="width:6px;height:6px"></i>팀을 눌러 보기</span>
@@ -1146,29 +1193,72 @@
 
     </section>
 
-    <!-- ═══ 회의실 ═══ -->
+    <!-- ═══ 회의실 (1층 비서실 · 2층 앱 개발실 전용 채팅방) ═══ -->
     <section class="panel stack" id="panel-meeting" role="tabpanel" aria-labelledby="tab-meeting">
-      <div class="card">
-        <div class="section-title">
-          <h2>오늘의 브리핑</h2>
-          <span class="count" id="todayLabel"></span>
-        </div>
-        <p class="hint">결정·확인이 남은 안건만 모았어요. 체크한 항목은 다음 날 자동으로 숨겨지고, ‘안건 체크 초기화’로 다시 볼 수 있어요.</p>
-        <ul class="agenda" id="agendaList"></ul>
-        <p class="agenda-empty" id="agendaEmpty" hidden></p>
-        <div class="progress-wrap">
-          <div class="bar"><i id="agendaBar"></i></div>
-          <span class="count" id="agendaCount">0/0 완료</span>
-        </div>
-        <button class="btn ghost" id="resetAgenda" type="button" style="margin-top:12px">안건 체크 초기화</button>
+      <div class="floors" id="meetFloors" role="tablist" aria-label="회의실 층 선택">
+        <button class="floor-btn active" id="meetFloorBtn1" type="button" role="tab" aria-selected="true" aria-controls="meet-floor-1f" data-floor="1">1층 · 비서실</button>
+        <button class="floor-btn" id="meetFloorBtn2" type="button" role="tab" aria-selected="false" aria-controls="meet-floor-2f" data-floor="2" tabindex="-1">2층 · 앱 개발실</button>
       </div>
 
-      <div class="card">
-        <div class="section-title">
-          <h2>회의 메모</h2>
-          <span class="count" id="memoSaved">자동 저장</span>
+      <div class="floor-panel active" id="meet-floor-1f" role="tabpanel" aria-labelledby="meetFloorBtn1">
+        <div class="card">
+          <div class="section-title">
+            <h2>오늘의 브리핑</h2>
+            <span class="count" id="todayLabel"></span>
+          </div>
+          <p class="hint">결정·확인이 남은 안건만 모았어요. 체크한 항목은 다음 날 자동으로 숨겨지고, ‘안건 체크 초기화’로 다시 볼 수 있어요.</p>
+          <ul class="agenda" id="agendaList"></ul>
+          <p class="agenda-empty" id="agendaEmpty" hidden></p>
+          <div class="progress-wrap">
+            <div class="bar"><i id="agendaBar"></i></div>
+            <span class="count" id="agendaCount">0/0 완료</span>
+          </div>
+          <button class="btn ghost" id="resetAgenda" type="button" style="margin-top:12px">안건 체크 초기화</button>
         </div>
-        <textarea id="meetingMemo" placeholder="브리핑 중 나온 이야기를 적어두세요. 입력하면 자동으로 저장돼요."></textarea>
+
+        <div class="card">
+          <div class="section-title">
+            <h2>회의 메모</h2>
+            <span class="count" id="memoSaved">자동 저장</span>
+          </div>
+          <textarea id="meetingMemo" placeholder="브리핑 중 나온 이야기를 적어두세요. 입력하면 자동으로 저장돼요."></textarea>
+        </div>
+      </div>
+
+      <div class="floor-panel" id="meet-floor-2f" role="tabpanel" aria-labelledby="meetFloorBtn2">
+        <div class="card chat-card">
+          <div class="chat-head">
+            <div class="chat-id">
+              <span class="chat-emoji" aria-hidden="true">🍊</span>
+              <div class="chat-id-txt">
+                <h2>2층 · 앱 개발실 채팅방</h2>
+                <p>gyuling(귤링) 프로젝트 · 4개 팀 참여</p>
+              </div>
+            </div>
+            <span class="count" id="chat2fCount">메시지 0</span>
+          </div>
+          <div class="chips chat-filters" id="chat2fFilters" role="group" aria-label="참여 팀 필터">
+            <button class="chip on" type="button" data-team="all" aria-pressed="true">전체</button>
+            <button class="chip" type="button" data-team="앱기획팀" aria-pressed="false">앱기획팀</button>
+            <button class="chip" type="button" data-team="UI/UX디자인팀" aria-pressed="false">UI/UX디자인팀</button>
+            <button class="chip" type="button" data-team="개발팀" aria-pressed="false">개발팀</button>
+            <button class="chip" type="button" data-team="QA·출시팀" aria-pressed="false">QA·출시팀</button>
+          </div>
+          <ul class="chat-list" id="chat2fList" aria-live="polite"></ul>
+          <p class="agenda-empty chat-empty" id="chat2fEmpty" hidden></p>
+          <div class="chat-form">
+            <select id="chat2fSender" aria-label="보내는 사람">
+              <option value="소연님" selected>소연님</option>
+              <option value="앱기획팀">앱기획팀</option>
+              <option value="UI/UX디자인팀">UI/UX디자인팀</option>
+              <option value="개발팀">개발팀</option>
+              <option value="QA·출시팀">QA·출시팀</option>
+            </select>
+            <input type="text" id="chat2fInput" placeholder="메시지를 남겨 주세요" aria-label="채팅 메시지" autocomplete="off">
+            <button class="btn primary chat-send" id="chat2fSend" type="button">보내기</button>
+          </div>
+          <p class="hint tiny chat-note">Enter로도 보낼 수 있어요 · 보낸 메시지는 이 브라우저에 저장돼 새로고침해도 그대로 남아 있어요.</p>
+        </div>
       </div>
     </section>
 
@@ -1247,7 +1337,7 @@
     </section>
   </main>
 
-  <footer>G. 기린 오피스 · 소연님 전용 비서실 · v1.98</footer>
+  <footer>G. 기린 오피스 · 소연님 전용 비서실 · v1.99</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1276,7 +1366,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 102;
+  var DATA_VERSION = 103;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -1604,7 +1694,8 @@
  ['t327','앱기획팀','gyuling(귤링) 1차 기획 문서 완료 — work/gyuling/teams/01-planning.md (03 확정안: 정의·슬로건 "작은 목소리, 달콤한 울림." · 공식 명칭 귤디·링이·귤리 · 용어 11개 · 차별화 6종 · 5탭 IA·카테고리 12종·7화면 · 1차 MVP 11종/2차 6종/3차 4종 · 8단계 로드맵 · 신입 귤디·톡!·귤 상점·이용자 보호 정책)','2026-12-22'],
  ['t328','UI/UX디자인팀','gyuling(귤링) 1차 디자인 문서 완료 — work/gyuling/teams/02-design.md (Sound Ring 로고 규칙 · 03 컬러 토큰 · 귤리 캐릭터 · 귤라이브 무대 UI(음성 파동 링·2인 브리지·투명 귤톡·나뭇잎 #83BC79·조용히 듣기) · 와이어프레임 12화면 · 응원·선물 이펙트 8종 · v3 스크린샷 28장) · 다음: 로고·앱 아이콘 시안 → 귤리 캐릭터','2026-12-22'],
  ['t329','개발팀','gyuling(귤링) 기술 설계 문서 완료(진행중) — work/gyuling/teams/03-engineering.md (Flutter·NestJS·PostgreSQL·LiveKit/Agora·WebSocket·S3·FCM·Next.js · DB 7테이블 · MVP 11종 구현 설계 · 관리자 10기능 · RLS·환경 변수 · 초기 비용 · v3→본 서비스 M0~M7) · 다음: LiveKit vs Agora PoC·스키마/API 리뷰·Flutter 스캐폴딩'],
- ['t330','QA·출시팀','gyuling(귤링) 1차 QA·출시 문서 완료(진행중) — work/gyuling/teams/04-qa-release.md (v3 검수 20상태: 콘솔 오류 0·외부 요청 0·가로 넘침 0·62/62 통과 · 음성 연동 QA 체크리스트 · 비공개 베타 2~4주 계획 · 법무·안전·App Store/Google Play 심사 체크리스트 · 03↔v3 갭 9항목) · 다음: 03 갭 재검수·LiveKit PoC QA 플랜']
+ ['t330','QA·출시팀','gyuling(귤링) 1차 QA·출시 문서 완료(진행중) — work/gyuling/teams/04-qa-release.md (v3 검수 20상태: 콘솔 오류 0·외부 요청 0·가로 넘침 0·62/62 통과 · 음성 연동 QA 체크리스트 · 비공개 베타 2~4주 계획 · 법무·안전·App Store/Google Play 심사 체크리스트 · 03↔v3 갭 9항목) · 다음: 03 갭 재검수·LiveKit PoC QA 플랜'],
+ ['t331','운영팀','기린 오피스 v1.99 — 회의실에 1층 비서실 / 2층 앱 개발실 전환 세그먼트 추가 · 2층 전용 채팅방(🍊 gyuling(귤링) 프로젝트 · 4개 팀 참여 · 팀 필터 칩 · 1차 회의 시드 4팀+안건 요약 · 메시지 입력/Enter 전송 · localStorage girin_office_chat_2f 유지) · 2층 오피스에 💬 2층 채팅방 열기 버튼 · DATA_VERSION 103 · SW girin-office-v199','2026-12-22'],
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -3025,8 +3116,8 @@
   renderTeamSummary2();
 
   /* ── 오피스 1층 / 2층 전환 ──────────────────────────────── */
-  var floorBtns = Array.prototype.slice.call(document.querySelectorAll('.floor-btn'));
-  var floorPanels = Array.prototype.slice.call(document.querySelectorAll('.floor-panel'));
+  var floorBtns = Array.prototype.slice.call(document.querySelectorAll('#panel-office .floor-btn'));
+  var floorPanels = Array.prototype.slice.call(document.querySelectorAll('#panel-office .floor-panel'));
   function setFloor(n){
     floorBtns.forEach(function(b){
       var on = parseInt(b.getAttribute('data-floor'), 10) === n;
@@ -3047,6 +3138,150 @@
       }
     });
   });
+
+  /* ── v1.99: 회의실 1층 비서실 / 2층 앱 개발실 전환 ───────── */
+  var meetFloorBtns = Array.prototype.slice.call(document.querySelectorAll('#panel-meeting .floor-btn'));
+  var meetFloorPanels = Array.prototype.slice.call(document.querySelectorAll('#panel-meeting .floor-panel'));
+  function setMeetFloor(n){
+    meetFloorBtns.forEach(function(b){
+      var on = parseInt(b.getAttribute('data-floor'), 10) === n;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    meetFloorPanels.forEach(function(p){ p.classList.toggle('active', p.id === 'meet-floor-' + n + 'f'); });
+  }
+  meetFloorBtns.forEach(function(b, i){
+    b.addEventListener('click', function(){ setMeetFloor(parseInt(b.getAttribute('data-floor'), 10)); });
+    b.addEventListener('keydown', function(e){
+      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+        e.preventDefault();
+        var next = meetFloorBtns[(i + (e.key === 'ArrowRight' ? 1 : meetFloorBtns.length - 1)) % meetFloorBtns.length];
+        next.focus(); setMeetFloor(parseInt(next.getAttribute('data-floor'), 10));
+      }
+    });
+  });
+
+  /* ── v1.99: 2층 · 앱 개발실 전용 채팅방 (gyuling 4팀) ────── */
+  var CHAT2F_KEY = 'girin_office_chat_2f';
+  var CHAT2F_META = {
+    '소연님': { cls:'soyeon', short:'소연' },
+    '앱기획팀': { cls:'app_plan', short:'기획' },
+    'UI/UX디자인팀': { cls:'app_ux', short:'UX' },
+    '개발팀': { cls:'app_dev', short:'개발' },
+    'QA·출시팀': { cls:'app_qa', short:'QA' },
+    '안건 요약': { cls:'agenda', short:'안건' }
+  };
+  /* 1차 회의 시드 — work/gyuling/teams/01~04-*.md 실제 산출물 요약 */
+  var CHAT2F_SEED = [
+    { id:'s1', sender:'앱기획팀', timeLabel:'12/22 · 1차 회의',
+      text:'1차 기획 정리 완료 — 공식 명칭은 귤디(진행자) · 링이(청취자) · 귤리(캐릭터)로 확정했어요. 하단 5탭 IA(홈 · 탐색 · ＋ 만들기 · 한 조각 · 마이), 카테고리 12종, 1차 MVP 11종까지 정리했습니다. 상세는 01-planning.md에 있어요.' },
+    { id:'s2', sender:'UI/UX디자인팀', timeLabel:'12/22 · 1차 회의',
+      text:'문서 1순위는 브랜드 로고 & 앱 아이콘 → 귤리 캐릭터 → 디자인 시스템 순서예요. 03 컬러 팔레트 Tangerine #FF8A34 · Cream #FFF8EF · Leaf Green #83BC79 · Midnight #19191D 먼저 공유합니다. 상세는 02-design.md.' },
+    { id:'s3', sender:'개발팀', timeLabel:'12/22 · 1차 회의',
+      text:'아키텍처는 Flutter · NestJS · PostgreSQL · LiveKit/Agora · WebSocket · S3 · FCM · Next.js로 정리했어요. 실시간 음성은 LiveKit을 1순위, Agora를 대안으로 두고 PoC 검토에 착수합니다. 03-engineering.md 참고해 주세요.' },
+    { id:'s4', sender:'QA·출시팀', timeLabel:'12/22 · 1차 회의',
+      text:'비공개 베타는 2~4주 · 귤디 5~10명 · 링이 30~50명 규모로 계획했어요. 법무/정책·스토어 심사 체크리스트와 이전 v3 시제품 갭 9항목을 04-qa-release.md에 공유했습니다.' },
+    { id:'s5', sender:'안건 요약', timeLabel:'12/22 · 다음 결정',
+      text:'다음 결정 — ① 로고·앱 아이콘 시안 먼저 시작 여부 ② LiveKit vs Agora PoC 우선 진행 여부' }
+  ];
+  function loadChat2f(){
+    var saved = get(CHAT2F_KEY, null);
+    if(!Array.isArray(saved)){ return []; }
+    return saved.filter(function(m){
+      return m && typeof m.sender === 'string' && typeof m.text === 'string' && m.text.trim();
+    }).map(function(m, i){
+      return { id: (typeof m.id === 'string' ? m.id : 'c' + i), sender: m.sender, text: m.text, at: (typeof m.at === 'number' ? m.at : 0) };
+    });
+  }
+  var chat2fMsgs = loadChat2f();
+  var chat2fFilter = 'all';
+  var chat2fListEl = document.getElementById('chat2fList');
+  var chat2fCountEl = document.getElementById('chat2fCount');
+  var chat2fEmptyEl = document.getElementById('chat2fEmpty');
+  var chat2fInputEl = document.getElementById('chat2fInput');
+  var chat2fSenderEl = document.getElementById('chat2fSender');
+  var chat2fSendEl = document.getElementById('chat2fSend');
+  var chat2fFilterEl = document.getElementById('chat2fFilters');
+
+  function chat2fTime(at){
+    if(!at){ return ''; }
+    var d = new Date(at);
+    return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function renderChat2f(){
+    if(!chat2fListEl){ return; }
+    var all = CHAT2F_SEED.concat(chat2fMsgs);
+    var visible = all.filter(function(m){
+      if(chat2fFilter === 'all'){ return true; }
+      if(m.sender === '안건 요약'){ return false; }
+      return m.sender === chat2fFilter || m.sender === '소연님';
+    });
+    chat2fListEl.innerHTML = visible.map(function(m){
+      var meta = CHAT2F_META[m.sender] || { cls:'soyeon', short:m.sender.slice(0, 2) };
+      var cls = 'chat-msg' + (m.sender === '소연님' ? ' mine' : '') + (m.sender === '안건 요약' ? ' agenda' : '');
+      var time = m.timeLabel || chat2fTime(m.at);
+      return '<li class="' + cls + '">'
+        + '<span class="chat-ava t-' + meta.cls + '" aria-hidden="true">' + escAttr(meta.short) + '</span>'
+        + '<div class="chat-body">'
+        +   '<div class="chat-meta"><b>' + escAttr(m.sender) + '</b>'
+        +     (m.sender === '소연님' ? '<span class="chat-role">나</span>' : '')
+        +     (time ? '<span class="chat-time">' + escAttr(time) + '</span>' : '')
+        +   '</div>'
+        +   '<p class="chat-text">' + escAttr(m.text) + '</p>'
+        + '</div>'
+        + '</li>';
+    }).join('');
+    if(chat2fEmptyEl){
+      if(visible.length === 0){
+        chat2fEmptyEl.hidden = false;
+        chat2fEmptyEl.textContent = (chat2fFilter === 'all' ? '아직 남긴 메시지가 없어요.' : chat2fFilter + '에 아직 메시지가 없어요.') + ' 아래에 첫 메시지를 남겨 보세요.';
+      }else{
+        chat2fEmptyEl.hidden = true;
+      }
+    }
+    if(chat2fCountEl){ chat2fCountEl.textContent = '메시지 ' + visible.length; }
+  }
+  function setChat2fFilter(team){
+    chat2fFilter = team || 'all';
+    if(chat2fFilterEl){
+      Array.prototype.slice.call(chat2fFilterEl.querySelectorAll('.chip')).forEach(function(c){
+        var on = c.getAttribute('data-team') === chat2fFilter;
+        c.classList.toggle('on', on);
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    renderChat2f();
+  }
+  function sendChat2f(){
+    if(!chat2fInputEl || !chat2fSenderEl){ return; }
+    var text = chat2fInputEl.value.trim();
+    if(!text){ chat2fInputEl.focus(); return; }
+    var sender = chat2fSenderEl.value || '소연님';
+    chat2fMsgs.push({ id: 'c' + Date.now(), sender: sender, text: text, at: Date.now() });
+    set(CHAT2F_KEY, chat2fMsgs);
+    chat2fInputEl.value = '';
+    if(chat2fFilter !== 'all' && sender !== '소연님' && sender !== chat2fFilter){ setChat2fFilter('all'); }
+    else{ renderChat2f(); }
+    toast('2층 앱 개발실 채팅방에 메시지를 남겼어요');
+    try{ chat2fInputEl.focus(); }catch(e){}
+  }
+  if(chat2fFilterEl){
+    Array.prototype.slice.call(chat2fFilterEl.querySelectorAll('.chip')).forEach(function(c){
+      c.addEventListener('click', function(){ setChat2fFilter(c.getAttribute('data-team')); });
+    });
+  }
+  if(chat2fSendEl){ chat2fSendEl.addEventListener('click', sendChat2f); }
+  if(chat2fInputEl){
+    chat2fInputEl.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' && !e.isComposing && e.keyCode !== 229){ e.preventDefault(); sendChat2f(); }
+    });
+  }
+  renderChat2f();
+
+  /* 2층 오피스 → 2층 채팅방 바로가기 */
+  var openChat2fBtn = document.getElementById('openChat2F');
+  if(openChat2fBtn){ openChat2fBtn.addEventListener('click', function(){ setTab('meeting'); setMeetFloor(2); }); }
 
   /* 2층 스테이지 배율(--k)을 실제 폭에 맞춰 갱신 */
   (function(){
