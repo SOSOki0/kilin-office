@@ -457,92 +457,6 @@
   @media(prefers-reduced-motion:reduce){
     .stage .actor .a-in,.stage .actor .a-sit,.stage .walker .w-body{animation:none!important}
   }
-
-  /* ═══════════════════════════════════════════════════════
-     v1.93 · 심플 보드(첫 화면) + 오피스 1층/2층(앱 개발실)
-     ═══════════════════════════════════════════════════════ */
-  /* 한 줄 헤더 */
-  .top{gap:10px;margin-bottom:12px}
-  .logo{width:42px;height:42px;border-radius:13px;font-size:17px}
-  .brand h1{font-size:clamp(19px,4.8vw,22px)}
-  .brand p{margin:2px 0 0;font-size:12px}
-
-  /* ── 보드 탭(기본 첫 화면) ── */
-  .board-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:2px}
-  .board-chips{display:flex;flex-wrap:wrap;gap:7px}
-  .numchip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid #e6e8f0;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;color:#6b7186;box-shadow:0 2px 6px rgba(23,28,54,.04);white-space:nowrap}
-  .numchip i{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-  .numchip b{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
-  .board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;align-items:start}
-  @media(max-width:900px){ .board{grid-template-columns:repeat(2,minmax(0,1fr))} }
-  @media(max-width:620px){ .board{grid-template-columns:1fr;gap:14px} }
-  .bcol{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.9);border-radius:20px;padding:10px;box-shadow:0 6px 20px rgba(23,28,54,.05);min-width:0}
-  .bcol-head{display:flex;align-items:center;gap:7px;padding:3px 4px 9px}
-  .bcol-head b{font-size:13.5px;font-weight:800;letter-spacing:-.015em}
-  .bdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-  .bcount{margin-left:auto;font-size:11px;font-weight:800;color:#9aa0b4;background:#fff;padding:2px 8px;border-radius:999px}
-  .bcol-list{display:flex;flex-direction:column;gap:7px}
-  .bcard{background:#fff;border:1px solid #eceef5;border-radius:14px;box-shadow:0 2px 6px rgba(23,28,54,.04);overflow:hidden;transition:border-color .18s,box-shadow .18s}
-  .bcard.open{border-color:#cfd5ea;box-shadow:0 6px 16px rgba(23,28,54,.09)}
-  .bcard-head{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;min-height:46px;padding:10px 12px;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit;color:var(--ink);-webkit-tap-highlight-color:transparent}
-  .bcard-head:active{background:#f8f9fd}
-  .bcard-head:focus-visible{outline:2px solid #9aa6ff;outline-offset:-2px}
-  .bcard-title{display:block;max-width:100%;font-size:13px;font-weight:700;line-height:1.4;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .bcard-tags{display:flex;flex-wrap:wrap;gap:4px}
-  .btag{font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;white-space:nowrap;background:#eff1f6;color:#6b7280}
-  .btag.amber{background:#fef5e6;color:#a96a08}
-  .btag.green{background:#e9f9f1;color:#0b7a4d}
-  .btag.blue{background:#eef1ff;color:#3b53c4}
-  .bcard-det{padding:9px 12px 12px;border-top:1px dashed #eef0f6;font-size:12.2px;line-height:1.62;color:#5a6178}
-  .bcard-det p{margin:0}
-  .bact{display:inline-flex;align-items:center;margin-top:9px;padding:9px 13px;border:0;border-radius:11px;background:var(--navy);color:#fff;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
-  .blink{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:#3b53c4;text-decoration:none;word-break:break-all}
-  .blink + .bact{margin-left:8px}
-
-  /* ── 오피스 층 전환 ── */
-  .floors{display:inline-flex;gap:4px;padding:5px;background:rgba(230,232,240,.86);border-radius:16px;align-self:flex-start;box-shadow:0 4px 14px rgba(23,28,54,.06)}
-  .floor-btn{border:0;background:transparent;border-radius:12px;padding:9px 15px;min-height:44px;font:inherit;font-size:13.5px;font-weight:800;color:#7c8296;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,box-shadow .2s}
-  .floor-btn:hover{color:#3d4358}
-  .floor-btn.active{background:#fff;color:var(--ink);box-shadow:0 3px 10px rgba(23,28,54,.10)}
-  .floor-btn:focus-visible{outline:2px solid #9aa6ff;outline-offset:2px}
-  .floor-panel{display:none}
-  .floor-panel.active{display:flex;flex-direction:column;gap:14px;animation:rise .3s cubic-bezier(.22,.7,.3,1) both}
-
-  /* ── 접이식 카드(오피스 탭 아래로 이동한 내용) ── */
-  .fold-card{background:#fff;border:1px solid rgba(255,255,255,.85);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
-  .fold-card > summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;padding:15px 16px;min-height:48px;font-size:13.5px;font-weight:800;color:#3d4358}
-  .fold-card > summary::-webkit-details-marker{display:none}
-  .fold-card > summary::before{content:'+';width:18px;height:18px;border-radius:6px;background:#f0f2f8;color:#8b90a3;display:grid;place-items:center;font-size:14px;font-weight:800;flex-shrink:0}
-  .fold-card[open] > summary::before{content:'–'}
-  .fold-card > summary em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:#9aa0b4;text-align:right}
-  .fold-card > summary:focus-visible{outline:2px solid #9aa6ff;outline-offset:-2px}
-  .fold-body{padding:0 10px 12px}
-  .fold-stack{display:flex;flex-direction:column;gap:12px}
-  .fold-body .card{box-shadow:none;border:1px solid #eef0f6;background:#fbfcff}
-
-  /* ── 2층 · 앱 개발실 ── */
-  .stage2{position:relative;width:100%;aspect-ratio:1200/700;border-radius:16px;overflow:hidden;background:#f4e7d3;line-height:0;isolation:isolate;margin-top:12px}
-  .stage2 svg.map2{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .avatar2{position:absolute;left:var(--x);top:var(--y);width:clamp(30px,8.4%,86px);aspect-ratio:1/1;transform:translate(-50%,-100%);z-index:4;cursor:pointer;line-height:0;-webkit-tap-highlight-color:transparent;border:0;background:none;padding:0;filter:drop-shadow(0 4px 6px rgba(20,24,44,.20))}
-  .avatar2 svg{display:block;width:100%;height:100%;overflow:visible}
-  .avatar2:focus-visible{outline:2px solid #9aa6ff;outline-offset:4px;border-radius:50%}
-  .avatar2.deco{cursor:default;pointer-events:none;width:clamp(26px,6.6%,66px);filter:drop-shadow(0 3px 4px rgba(20,24,44,.16))}
-  .stage2:not(.still) .avatar2{animation:bob2 3.8s ease-in-out infinite;animation-delay:var(--d,0s)}
-  @keyframes bob2{0%,100%{transform:translate(-50%,-100%) translateY(0)}50%{transform:translate(-50%,-100%) translateY(-3px)}}
-  .pin2{position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;margin:-15px 0 0 -15px;background:none;border:0;padding:0;cursor:pointer;z-index:5;line-height:0;-webkit-tap-highlight-color:transparent}
-  .pin2-dot{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--pc,#3ddc97);box-shadow:0 0 0 3px rgba(255,255,255,.55),0 1px 4px rgba(8,12,26,.5)}
-  .pin2.active .pin2-dot{box-shadow:0 0 0 5px rgba(255,255,255,.75),0 0 0 7px var(--pc,#3ddc97),0 1px 4px rgba(8,12,26,.5)}
-  .pin2-inner{position:absolute;left:50%;top:50%;display:inline-flex;align-items:center;padding:.34em .8em;border-radius:999px;line-height:1.18;background:rgba(24,27,42,.86);border:1px solid rgba(255,255,255,.22);color:#fff;font-size:clamp(9px,1.15vw,12.5px);font-weight:700;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 5px 14px rgba(10,14,30,.28);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transform:var(--lz,translate(-50%,-50%))}
-  .pin2:hover .pin2-inner,.pin2.active .pin2-inner{background:#12162b;box-shadow:0 0 0 2px var(--pc,#3ddc97),0 8px 20px rgba(10,14,30,.36)}
-  .pin2:focus-visible{outline:0}
-  .pin2:focus-visible .pin2-inner{outline:2px solid #9aa6ff;outline-offset:3px}
-  .app-add{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
-  .app-add input[type=text]{width:100%;min-width:0;padding:12px 14px;border-radius:14px;border:1px solid #e6e8f0;background:#fafbfe;font:inherit;font-size:14px;color:#2c3247;outline:none}
-  .app-add input[type=text]:focus{border-color:#c3c9dd;background:#fff}
-  .app-tasks{margin-top:8px}
-  .app-tasks li.empty{padding:16px 6px}
-  .tone-pink{background:#e879a6}
-  .bg-pink{background:#fdeef4;color:#b04070}
 </style>
 </head>
 <body>
@@ -551,37 +465,55 @@
   <header class="top">
     <div class="logo" aria-hidden="true">G.</div>
     <div class="brand">
-      <h1>기린 오피스</h1>
-      <p>v1.94 · 12/22 09:40 기준</p>
+      <h1>Girin Office</h1>
+      <p>기린 본부 · 9개 팀 가동 중</p>
     </div>
     <div class="live"><i></i>LIVE</div>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="기린 오피스 탭">
-    <button class="tab active" id="tab-board" type="button" role="tab" data-tab="board" aria-selected="true" aria-controls="panel-board">보드</button>
-    <button class="tab" id="tab-office" type="button" role="tab" data-tab="office" aria-selected="false" aria-controls="panel-office" tabindex="-1">오피스</button>
-    <button class="tab" id="tab-work" type="button" role="tab" data-tab="work" aria-selected="false" aria-controls="panel-work" tabindex="-1">작업실</button>
+    <button class="tab active" id="tab-office" type="button" role="tab" data-tab="office" aria-selected="true" aria-controls="panel-office">오피스</button>
     <button class="tab" id="tab-meeting" type="button" role="tab" data-tab="meeting" aria-selected="false" aria-controls="panel-meeting" tabindex="-1">회의실</button>
+    <button class="tab" id="tab-work" type="button" role="tab" data-tab="work" aria-selected="false" aria-controls="panel-work" tabindex="-1">작업실</button>
+    <button class="tab" id="tab-status" type="button" role="tab" data-tab="status" aria-selected="false" aria-controls="panel-status" tabindex="-1">현황</button>
+    <button class="tab" id="tab-notes" type="button" role="tab" data-tab="notes" aria-selected="false" aria-controls="panel-notes" tabindex="-1">메모</button>
   </nav>
 
   <main>
-
-    <!-- ═══ 보드 (기본 첫 화면) ═══ -->
-    <section class="panel active" id="panel-board" role="tabpanel" aria-labelledby="tab-board">
-      <div class="board-top">
-        <div class="board-chips" id="boardChips"></div>
-      </div>
-      <div class="board" id="board" aria-label="기린 오피스 보드"></div>
-    </section>
-
-    <!-- ═══ 오피스 (1층 비서실 · 2층 앱 개발실) ═══ -->
-    <section class="panel" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
-      <div class="floors" role="tablist" aria-label="오피스 층 선택">
-        <button class="floor-btn active" id="floorBtn1" type="button" role="tab" aria-selected="true" aria-controls="floor-1f" data-floor="1">1층 · 비서실</button>
-        <button class="floor-btn" id="floorBtn2" type="button" role="tab" aria-selected="false" aria-controls="floor-2f" data-floor="2" tabindex="-1">2층 · 앱 개발실</button>
+    <!-- ═══ 오피스 ═══ -->
+    <section class="panel active" id="panel-office" role="tabpanel" aria-labelledby="tab-office">
+      <div class="card hero">
+        <span class="badge">Workspace · v1.92</span>
+        <h2>OGQ 이모티콘 세트 03 「몽들이의 겨울·연말·새해 인사 24종」 26장 제작 완료 · PC 업로드 대기</h2>
+        <p>오늘 09:00 정기 실행에서 <b>OGQ 이모티콘 세트 03 「몽들이의 겨울·연말·새해 인사 24종」</b>(스티커 24종 + 메인·탭 = <b>26장</b>)을 0원 원칙으로 완성했어요. 호몽 8 · 기몽 8 · 여몽 8종에 산타모자 · 목도리 · 눈송이 · 눈사람 · 붕어빵 · 핫초코 · 트리 · 복주머니 · 떡국 · 폭죽 · 새해 깃발 · 체온계 · 휴지 · 벙어리장갑 · 귤 · 베개 · 선물 상자 등 <b>0원 벡터 소품 17종</b>과 크리스마스·연말·새해 대사를 붙였습니다. 테두리는 승인된 <b>v5 둥근 흰 다이컷</b>을 캐릭터+소품 통합 1회 적용했고, 26장 전수 검수 통과(740×640 · 240×240 · 96×74 · RGBA · 72dpi · 장당 1MB 이하 · 네 모서리 투명 · 잘림 0) 후 미리보기 시트로 직접 확인했습니다. 업로드용 <b>MONGSTUDIO_OGQ_Set03_upload.zip</b>(6.04MB·26장)과 등록 초안(제목 「몽들이의 겨울·연말·새해 인사 24종」 · 소개 140자 · 태그 15개 · 가격 1,500원 · AI 생성 표기)까지 준비됐고, <b>소연님 PC에서 creators.ogq.me에 26장을 한 번에 드래그앤드랍해 등록하는 일만 남았어요</b>. 세트 01(1797749059924513)·세트 02(1797837274155883)는 함께 심사중(영업일 최대 15일)입니다.</p>
       </div>
 
-      <div class="floor-panel active" id="floor-1f" role="tabpanel" aria-labelledby="floorBtn1">
+      <div class="chips">
+        <button class="chip on" id="motionToggle" type="button" aria-pressed="true"><i class="mdot"></i>모션 ON</button>
+        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>가동 9팀 · 3개 포드</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>DAY 02 (3차) 체리 블로섬 피크닉 30종 · $8.99 판매 중 · 4곳 게시 + 릴스</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Gumroad 27종 판매 중 · 초안 0</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Instagram @from.mongstudio 게시물 26 · DAY 02 (3차)까지 게시(릴스 포함)</span>
+        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>툴디 Vol.15 심사중 30 · 반려 0 · 수정요청 0</span>
+        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>OGQ 세트 01·02 심사중(12/20·12/21 접수) · 세트 03 26장 제작 완료(PC 업로드 대기)</span>
+        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>미리캔버스 18건 승인 · 심사 대기 12(슬롯 없음) · 거부됨 2</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>크몽 #884265 승인 완료 · 판매 중</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>크몽 AI 노션 템플릿 14건 승인 · 판매 중(1~8호 단품 · 2·3·5·6·7·8종 세트)</span>
+        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>크몽 1·2호·2·3·5·6·7·8종 세트 ZIP 9,000원 수정본 교체 · 수정 심사 대기(영업일 7일)</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>크몽 승인 전 14건(9~15호 단품·세트) · 등록 29/100</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>8호 #916507·8종 세트 #916550 승인(12/21) · 8종 세트 v2 ZIP 교체 제출</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>7호 #913194·7종 세트 #913207 승인(12/21) · 7종 세트 v2 ZIP 교체 제출</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>6호 #910928·6종 세트 #910938 승인(12/18) · 6종 세트 v2 ZIP 교체 제출</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>12호 #943862(9,000원)·12종 세트 #943929(75,000원) 심사 제출(12/18)</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>13호 #950555(9,000원)·13종 세트 #950598(81,000원) 심사 제출(12/19)</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>14호 #956297(9,000원)·14종 세트 #956346(87,000원) 심사 제출(12/20)</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>15호 #961977(9,000원)·15종 세트 #962080(93,000원) 심사 제출(12/21)</span>
+        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Adobe Stock 승인 11건 · In review 0건</span>
+        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>Adobe Stock 미수락 7건</span>
+        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>크라우드픽 2차 8컷 심사 중 8건(12/11 제출) · 1차 승인 5</span>
+        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>결정 2건 · 이미지 크레딧 · Adobe 77종</span>
+      </div>
+
       <div class="office-grid">
         <div class="card image-card">
           <div class="stage motion" id="stage">
@@ -634,52 +566,81 @@
 
         <div class="card detail" id="detail" aria-live="polite"></div>
       </div>
+    </section>
 
-        <details class="fold-card">
-          <summary><span>최신 소식</span><em>OGQ 세트 03 26장 제작 완료</em></summary>
-          <div class="fold-body">
-      <div class="card hero">
-        <span class="badge">Workspace · v1.94</span>
-        <h2>OGQ 이모티콘 세트 03 「몽들이의 겨울·연말·새해 인사 24종」 26장 제작 완료 · PC 업로드 대기</h2>
-        <p>오늘 09:00 정기 실행에서 <b>OGQ 이모티콘 세트 03 「몽들이의 겨울·연말·새해 인사 24종」</b>(스티커 24종 + 메인·탭 = <b>26장</b>)을 0원 원칙으로 완성했어요. 호몽 8 · 기몽 8 · 여몽 8종에 산타모자 · 목도리 · 눈송이 · 눈사람 · 붕어빵 · 핫초코 · 트리 · 복주머니 · 떡국 · 폭죽 · 새해 깃발 · 체온계 · 휴지 · 벙어리장갑 · 귤 · 베개 · 선물 상자 등 <b>0원 벡터 소품 17종</b>과 크리스마스·연말·새해 대사를 붙였습니다. 테두리는 승인된 <b>v5 둥근 흰 다이컷</b>을 캐릭터+소품 통합 1회 적용했고, 26장 전수 검수 통과(740×640 · 240×240 · 96×74 · RGBA · 72dpi · 장당 1MB 이하 · 네 모서리 투명 · 잘림 0) 후 미리보기 시트로 직접 확인했습니다. 업로드용 <b>MONGSTUDIO_OGQ_Set03_upload.zip</b>(6.04MB·26장)과 등록 초안(제목 「몽들이의 겨울·연말·새해 인사 24종」 · 소개 140자 · 태그 15개 · 가격 1,500원 · AI 생성 표기)까지 준비됐고, <b>소연님 PC에서 creators.ogq.me에 26장을 한 번에 드래그앤드랍해 등록하는 일만 남았어요</b>. 세트 01(1797749059924513)·세트 02(1797837274155883)는 함께 심사중(영업일 최대 15일)입니다.</p>
+    <!-- ═══ 회의실 ═══ -->
+    <section class="panel stack" id="panel-meeting" role="tabpanel" aria-labelledby="tab-meeting">
+      <div class="card">
+        <div class="section-title">
+          <h2>오늘의 브리핑</h2>
+          <span class="count" id="todayLabel"></span>
+        </div>
+        <p class="hint">결정·확인이 남은 안건만 모았어요. 체크한 항목은 다음 날 자동으로 숨겨지고, ‘안건 체크 초기화’로 다시 볼 수 있어요.</p>
+        <ul class="agenda" id="agendaList"></ul>
+        <p class="agenda-empty" id="agendaEmpty" hidden></p>
+        <div class="progress-wrap">
+          <div class="bar"><i id="agendaBar"></i></div>
+          <span class="count" id="agendaCount">0/0 완료</span>
+        </div>
+        <button class="btn ghost" id="resetAgenda" type="button" style="margin-top:12px">안건 체크 초기화</button>
       </div>
-          </div>
-        </details>
 
-        <details class="fold-card">
-          <summary><span>전체 현황 칩</span><em>한눈에 보기</em></summary>
-          <div class="fold-body">
-      <div class="chips">
-        <button class="chip on" id="motionToggle" type="button" aria-pressed="true"><i class="mdot"></i>모션 ON</button>
-        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>가동 9팀 · 3개 포드</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>DAY 02 (3차) 체리 블로섬 피크닉 30종 · $8.99 판매 중 · 4곳 게시 + 릴스</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Gumroad 27종 판매 중 · 초안 0</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Instagram @from.mongstudio 게시물 26 · DAY 02 (3차)까지 게시(릴스 포함)</span>
-        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>툴디 Vol.15 심사중 30 · 반려 0 · 수정요청 0</span>
-        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>OGQ 세트 01·02 심사중(12/20·12/21 접수) · 세트 03 26장 제작 완료(PC 업로드 대기)</span>
-        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>미리캔버스 18건 승인 · 심사 대기 12(슬롯 없음) · 거부됨 2</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>크몽 #884265 승인 완료 · 판매 중</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>크몽 AI 노션 템플릿 14건 승인 · 판매 중(1~8호 단품 · 2·3·5·6·7·8종 세트)</span>
-        <span class="chip"><i class="mdot" style="background:#f0a92a"></i>크몽 1·2호·2·3·5·6·7·8종 세트 ZIP 9,000원 수정본 교체 · 수정 심사 대기(영업일 7일)</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>크몽 승인 전 14건(9~15호 단품·세트) · 등록 29/100</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>8호 #916507·8종 세트 #916550 승인(12/21) · 8종 세트 v2 ZIP 교체 제출</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>7호 #913194·7종 세트 #913207 승인(12/21) · 7종 세트 v2 ZIP 교체 제출</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>6호 #910928·6종 세트 #910938 승인(12/18) · 6종 세트 v2 ZIP 교체 제출</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>12호 #943862(9,000원)·12종 세트 #943929(75,000원) 심사 제출(12/18)</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>13호 #950555(9,000원)·13종 세트 #950598(81,000원) 심사 제출(12/19)</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>14호 #956297(9,000원)·14종 세트 #956346(87,000원) 심사 제출(12/20)</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>15호 #961977(9,000원)·15종 세트 #962080(93,000원) 심사 제출(12/21)</span>
-        <span class="chip"><i class="mdot" style="background:#3fb789"></i>Adobe Stock 승인 11건 · In review 0건</span>
-        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>Adobe Stock 미수락 7건</span>
-        <span class="chip"><i class="mdot" style="background:#7b8cf0"></i>크라우드픽 2차 8컷 심사 중 8건(12/11 제출) · 1차 승인 5</span>
-        <span class="chip"><i class="mdot" style="background:#8b90a3"></i>결정 2건 · 이미지 크레딧 · Adobe 77종</span>
+      <div class="card">
+        <div class="section-title">
+          <h2>회의 메모</h2>
+          <span class="count" id="memoSaved">자동 저장</span>
+        </div>
+        <textarea id="meetingMemo" placeholder="브리핑 중 나온 이야기를 적어두세요. 입력하면 자동으로 저장돼요."></textarea>
       </div>
-          </div>
-        </details>
+    </section>
 
-        <details class="fold-card" id="statusFold">
-          <summary><span>가동 현황 · 팀 현황 · 연결 현황</span><em>9개 팀 · 연결 12</em></summary>
-          <div class="fold-body fold-stack">
+    <!-- ═══ 작업실 ═══ -->
+    <section class="panel stack" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
+      <div class="card">
+        <div class="section-title">
+          <h2>작업실</h2>
+          <span class="count" id="taskCount">남은 0 · 완료 0</span>
+        </div>
+        <p class="hint">팀별로 남은 일만 모았어요. 끝낸 일은 <b>완료</b> 탭에 모여 있어요.</p>
+        <p class="hint tiny" id="taskNote"></p>
+
+        <div class="chips" id="taskFilters" style="margin-top:14px">
+          <button class="chip on" type="button" data-filter="all">전체</button>
+          <button class="chip" type="button" data-filter="완료">완료</button>
+          <button class="chip" type="button" data-filter="운영팀">운영팀</button>
+          <button class="chip" type="button" data-filter="콘텐츠기획팀">콘텐츠기획팀</button>
+          <button class="chip" type="button" data-filter="디자인팀">디자인팀</button>
+          <button class="chip" type="button" data-filter="경영기획팀">경영기획팀</button>
+          <button class="chip" type="button" data-filter="콘텐츠제작팀">콘텐츠제작팀</button>
+          <button class="chip" type="button" data-filter="품질관리팀">품질관리팀</button>
+          <button class="chip" type="button" data-filter="상품운영팀">상품운영팀</button>
+          <button class="chip" type="button" data-filter="마케팅팀">마케팅팀</button>
+          <button class="chip" type="button" data-filter="경영지원팀">경영지원팀</button>
+        </div>
+
+        <ul class="agenda" id="taskList"></ul>
+
+        <div class="field task-add">
+          <input type="text" id="taskInput" placeholder="새 작업을 적어주세요" aria-label="새 작업">
+          <select id="taskPart" aria-label="파트 선택">
+            <option>운영팀</option>
+            <option>콘텐츠기획팀</option>
+            <option>디자인팀</option>
+            <option>경영기획팀</option>
+            <option>콘텐츠제작팀</option>
+            <option>품질관리팀</option>
+            <option>상품운영팀</option>
+            <option>마케팅팀</option>
+            <option>경영지원팀</option>
+            <option>지휘실</option>
+          </select>
+          <button class="btn primary" id="addTask" type="button">추가</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 현황 ═══ -->
+    <section class="panel stack" id="panel-status" role="tabpanel" aria-labelledby="tab-status">
       <div class="card">
         <div class="section-title">
           <h2>가동 현황</h2>
@@ -687,26 +648,11 @@
         </div>
         <div class="stats" id="statTiles"></div>
       </div>
-      <div class="card">
-        <div class="section-title">
-          <h2>팀 현황</h2>
-          <span class="count">9개 팀 · 가동 중</span>
-        </div>
-        <div id="teamRows" style="margin-top:8px"></div>
-      </div>
-      <div class="card">
-        <div class="section-title">
-          <h2>연결 현황</h2>
-          <span class="count">연결 12 · 대기 0</span>
-        </div>
-        <div id="partRows" style="margin-top:8px"></div>
-      </div>
-          </div>
-        </details>
 
-        <details class="fold-card">
-          <summary><span>MONG STUDIO 출시 현황 · Gumroad 스토어</span><em>판매 27 · 심사 6</em></summary>
-          <div class="fold-body fold-stack">
+      <div class="card" id="autonomyCard">
+        <div id="autonomyPanel"></div>
+      </div>
+
       <div class="card">
         <div class="section-title">
                     <h2>MONG STUDIO 출시 현황</h2>
@@ -730,11 +676,11 @@
           </div>
           <div class="part-row">
             <span class="ring tone-green"></span>
+          <div class="part-row">
+            <span class="ring tone-green"></span>
             <div class="pr-main"><b>Gumroad DAY 02 (3차) 체리 블로섬 피크닉</b><span>12/21 공개 · $8.99 · 벡터 SVG 30 + PNG 3000px 30 + 크롭 PNG 30 · 크림 다이컷 스티커 테두리 사쿠라 30종 · Pinterest 핀·Behance·Instagram 캐러셀+릴스 게시</span></div>
             <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/cherry-blossom-picnic-30" target="_blank" rel="noopener">판매 중</a>
           </div>
-          <div class="part-row">
-            <span class="ring tone-green"></span>
             <div class="pr-main"><b>Gumroad DAY 01 (3차) 모스 &amp; 문 이끼 정원의 밤</b><span>12/20 공개 · $8.99 · 벡터 SVG 30 + PNG 3000px 30 + 크롭 PNG 30 · 2색 린컷 판화 보태니컬 30종 · Pinterest 핀·Behance·Instagram 캐러셀+릴스 게시</span></div>
             <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/moss-moon-night-garden-30" target="_blank" rel="noopener">판매 중</a>
           </div>
@@ -876,6 +822,7 @@
         </div>
         <p class="hint">심사 중에는 수정할 수 없어요. 결과가 나오면 알려 드릴게요.</p>
       </div>
+
       <div class="card">
         <div class="section-title">
                     <h2>Gumroad 스토어</h2>
@@ -891,11 +838,11 @@
           <div style="margin-top:2px">
             <div class="part-row">
               <span class="ring tone-green"></span>
+            <div class="part-row">
+              <span class="ring tone-green"></span>
               <div class="pr-main"><b>Gumroad DAY 02 (3차) 체리 블로섬 피크닉 (Vol.20)</b><span>12/21 공개 완료 · $8.99 · 벡터 SVG 30 + PNG 3000px 30 + 크롭 PNG 30 · 크림 다이컷 스티커 테두리 사쿠라 30종 · 홍보 4곳 게시</span></div>
               <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/cherry-blossom-picnic-30" target="_blank" rel="noopener">판매 중</a>
             </div>
-            <div class="part-row">
-              <span class="ring tone-green"></span>
               <div class="pr-main"><b>Gumroad DAY 01 (3차) 모스 &amp; 문 이끼 정원의 밤 (Vol.19)</b><span>12/20 공개 완료 · $8.99 · 벡터 SVG 30 + PNG 3000px 30 + 크롭 PNG 30 · 2색 린컷 판화 보태니컬 30종 · 홍보 4곳 게시</span></div>
               <a class="pill green" style="text-decoration:none" href="https://sunbeam150.gumroad.com/l/moss-moon-night-garden-30" target="_blank" rel="noopener">판매 중</a>
             </div>
@@ -1013,213 +960,26 @@
         </details>
         <p class="hint">DAY 05 (2차) 미드센추리 웜 지오메트릭 30종을 <b>12/15 제작·공개</b>했어요 — 외곽선 없는 플랫 면 + 스크린프린트 톤 · <b>SVG 30 · PNG 3000px 30 · 크롭 PNG 30(90파일)</b> · ZIP 8개(ALL 2.83MB) · QA 30/30 PASS(순백·순흑 0px · AI 생성 0회 · 비용 0원). <b>Gumroad $8.99 공개</b>로 상품 목록은 <b>판매 21건 · 초안 0건</b>이고, Pinterest 핀·Behance 프로젝트·Instagram 캐러셀까지 세 곳에 게시했어요. 이 네 곳은 2026-12-15 지시대로 <b>승인 없이 자동 게시</b>하고, 미승인·특이사항만 보고해요.</p>
       </div>
-          </div>
-        </details>
+
+      <div class="card">
+        <div class="section-title">
+          <h2>팀 현황</h2>
+          <span class="count">9개 팀 · 가동 중</span>
+        </div>
+        <div id="teamRows" style="margin-top:8px"></div>
       </div>
 
-      <div class="floor-panel" id="floor-2f" role="tabpanel" aria-labelledby="floorBtn2">
-        <div class="card">
-          <div class="section-title">
-            <h2>2층 · 앱 개발실</h2>
-            <span class="count">4개 팀 · 새 앱 프로젝트 대기 중</span>
-          </div>
-          <p class="hint">새 앱을 기획하고 디자인하고 개발해서 출시까지 맡는 4팀이에요. 팀이나 캐릭터를 누르면 역할과 작업을 볼 수 있어요.</p>
-          <div class="stage2" id="stage2">
-            <svg class="map2" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <defs>
-                <linearGradient id="gWall2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f7efe1"/></linearGradient>
-                <linearGradient id="gFloor2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e7d3"/><stop offset="1" stop-color="#ecd9bd"/></linearGradient>
-                <linearGradient id="gWindow2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9eeff"/><stop offset="1" stop-color="#f2fbff"/></linearGradient>
-              </defs>
-              <rect x="0" y="0" width="1200" height="262" fill="url(#gWall2)"/>
-              <rect x="0" y="252" width="1200" height="14" fill="#e7d6b9"/>
-              <rect x="0" y="262" width="1200" height="438" fill="url(#gFloor2)"/>
-              <g stroke="#e2cfae" stroke-width="3" opacity=".55">
-                <line x1="0" y1="340" x2="1200" y2="340"/><line x1="0" y1="420" x2="1200" y2="420"/>
-                <line x1="0" y1="500" x2="1200" y2="500"/><line x1="0" y1="600" x2="1200" y2="600"/>
-                <line x1="0" y1="680" x2="1200" y2="680"/>
-              </g>
-              <rect x="64" y="40" width="250" height="176" rx="18" fill="url(#gWindow2)" stroke="#cbdde8" stroke-width="6"/>
-              <line x1="189" y1="40" x2="189" y2="216" stroke="#cbdde8" stroke-width="5"/>
-              <line x1="64" y1="128" x2="314" y2="128" stroke="#cbdde8" stroke-width="5"/>
-              <g fill="#ffffff" opacity=".88">
-                <circle cx="120" cy="90" r="16"/><circle cx="142" cy="84" r="20"/><circle cx="166" cy="92" r="14"/>
-                <rect x="220" y="80" width="60" height="14" rx="7"/>
-                <rect x="92" y="172" width="70" height="12" rx="6"/>
-              </g>
-              <g>
-                <ellipse cx="360" cy="226" rx="26" ry="9" fill="#e3cfae"/>
-                <rect x="342" y="172" width="36" height="52" rx="10" fill="#f4f0e6" stroke="#d9c9ac" stroke-width="3"/>
-                <path d="M360 172 q-30 -36 -6 -56 q18 22 6 56Z" fill="#8fcf9e"/>
-                <path d="M360 172 q30 -30 12 -52 q-26 20 -12 52Z" fill="#6fbf86"/>
-                <path d="M360 170 q-2 -42 16 -60 q8 30 -16 60Z" fill="#a7d9b0"/>
-              </g>
-              <rect x="500" y="36" width="200" height="100" rx="16" fill="#1d2140"/>
-              <rect x="518" y="54" width="44" height="44" rx="10" fill="#6b8afd"/>
-              <rect x="576" y="54" width="44" height="44" rx="10" fill="#e879a6"/>
-              <rect x="634" y="54" width="44" height="44" rx="10" fill="#12b76a"/>
-              <rect x="522" y="106" width="36" height="7" rx="3.5" fill="#ffffff" opacity=".55"/>
-              <rect x="580" y="106" width="36" height="7" rx="3.5" fill="#ffffff" opacity=".55"/>
-              <rect x="638" y="106" width="36" height="7" rx="3.5" fill="#ffffff" opacity=".55"/>
-              <rect x="580" y="138" width="40" height="8" rx="4" fill="#3a4070"/>
-              <path d="M340 24 Q600 92 860 24" fill="none" stroke="#e3d2b4" stroke-width="3"/>
-              <g fill="#ffe08a"><circle cx="400" cy="42" r="8"/><circle cx="470" cy="60" r="8"/><circle cx="540" cy="70" r="8"/><circle cx="660" cy="70" r="8"/><circle cx="730" cy="60" r="8"/><circle cx="800" cy="42" r="8"/></g>
-              <ellipse cx="600" cy="236" rx="200" ry="54" fill="#fbd9cc" opacity=".55"/>
-              <rect x="486" y="124" width="228" height="82" rx="26" fill="#ffd9c7" stroke="#eeb89f" stroke-width="4"/>
-              <rect x="500" y="150" width="86" height="44" rx="14" fill="#ffe6da"/>
-              <rect x="614" y="150" width="86" height="44" rx="14" fill="#ffe6da"/>
-              <rect x="470" y="160" width="30" height="50" rx="13" fill="#ffcdb8"/>
-              <rect x="700" y="160" width="30" height="50" rx="13" fill="#ffcdb8"/>
-              <ellipse cx="600" cy="232" rx="58" ry="20" fill="#fffaf0" stroke="#e4d3b6" stroke-width="4"/>
-              <rect x="582" y="214" width="40" height="20" rx="5" fill="#dfe5ff" stroke="#aab6ea" stroke-width="3"/>
-              <rect x="836" y="44" width="280" height="166" rx="16" fill="#ffffff" stroke="#e2d6c2" stroke-width="5"/>
-              <rect x="862" y="72" width="62" height="104" rx="12" fill="#eef1ff" stroke="#b9c4f0" stroke-width="3"/>
-              <rect x="874" y="86" width="38" height="8" rx="4" fill="#8fa2ee"/>
-              <rect x="874" y="102" width="26" height="6" rx="3" fill="#c3cdf5"/>
-              <rect x="874" y="114" width="34" height="6" rx="3" fill="#c3cdf5"/>
-              <rect x="874" y="140" width="38" height="24" rx="7" fill="#12b76a" opacity=".85"/>
-              <g stroke="#b9c4f0" stroke-width="5" stroke-linecap="round" fill="none">
-                <path d="M948 92 h78"/><path d="M948 112 h112"/><path d="M948 132 h92"/><path d="M948 152 h64"/>
-              </g>
-              <circle cx="1070" cy="180" r="14" fill="#e9f9f1" stroke="#12b76a" stroke-width="3"/>
-              <path d="M1064 180 l4.5 4.5 l8 -8.5" fill="none" stroke="#12b76a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <rect x="120" y="322" width="360" height="330" rx="34" fill="#6b8afd" opacity=".08"/>
-              <rect x="720" y="322" width="360" height="330" rx="34" fill="#12b76a" opacity=".09"/>
-              <g>
-                <rect x="150" y="355" width="300" height="70" rx="18" fill="#ffffff" stroke="#e6d9c3" stroke-width="4"/>
-                <rect x="168" y="372" width="52" height="36" rx="8" fill="#eef1ff" stroke="#8fa2ee" stroke-width="3"/>
-                <rect x="360" y="368" width="66" height="40" rx="7" fill="#dfe5ff" stroke="#aab6ea" stroke-width="3"/>
-                <line x1="374" y1="408" x2="412" y2="408" stroke="#aab6ea" stroke-width="5" stroke-linecap="round"/>
-                <rect x="240" y="382" width="70" height="12" rx="6" fill="#eceff8"/>
-                <circle cx="330" cy="388" r="10" fill="#ffd9c7"/>
-              </g>
-              <g>
-                <rect x="150" y="530" width="300" height="70" rx="18" fill="#ffffff" stroke="#e6d9c3" stroke-width="4"/>
-                <rect x="360" y="543" width="66" height="40" rx="7" fill="#ffe4ef" stroke="#eaa6c4" stroke-width="3"/>
-                <line x1="374" y1="583" x2="412" y2="583" stroke="#eaa6c4" stroke-width="5" stroke-linecap="round"/>
-                <rect x="168" y="548" width="74" height="34" rx="8" fill="#fff5f9" stroke="#f0c2d7" stroke-width="3"/>
-                <circle cx="205" cy="565" r="8" fill="#e879a6" opacity=".7"/>
-                <rect x="252" y="556" width="56" height="12" rx="6" fill="#f6eef3"/>
-              </g>
-              <g>
-                <rect x="750" y="355" width="300" height="70" rx="18" fill="#ffffff" stroke="#e6d9c3" stroke-width="4"/>
-                <rect x="958" y="368" width="66" height="40" rx="7" fill="#e6f8ef" stroke="#7fd3ad" stroke-width="3"/>
-                <line x1="972" y1="408" x2="1010" y2="408" stroke="#7fd3ad" stroke-width="5" stroke-linecap="round"/>
-                <rect x="768" y="374" width="60" height="34" rx="8" fill="#f0fbf5" stroke="#a9dfc4" stroke-width="3"/>
-                <path d="M778 386 l8 8 l12 -14" fill="none" stroke="#12b76a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="846" y="384" width="64" height="12" rx="6" fill="#eef4f0"/>
-              </g>
-              <g>
-                <rect x="750" y="530" width="300" height="70" rx="18" fill="#ffffff" stroke="#e6d9c3" stroke-width="4"/>
-                <rect x="958" y="543" width="66" height="40" rx="7" fill="#fff3dd" stroke="#f0c170" stroke-width="3"/>
-                <line x1="972" y1="583" x2="1010" y2="583" stroke="#f0c170" stroke-width="5" stroke-linecap="round"/>
-                <circle cx="798" cy="566" r="14" fill="#fff3dd" stroke="#f0c170" stroke-width="3"/>
-                <path d="M792 566 l5 5 l9 -9" fill="none" stroke="#c98a1b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="840" y="556" width="70" height="12" rx="6" fill="#f8f1e3"/>
-              </g>
-            </svg>
-            <div class="avatar2 deco" style="--x:50%;--y:34.5%;--d:.2s" aria-hidden="true"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="#fff" stroke="#eadfcd" stroke-width="3"/><rect x="24" y="36" width="24" height="18" rx="5" fill="#ffd9c7" stroke="#c98f5a" stroke-width="2.5"/><path d="M48 40 h5 a5 5 0 0 1 0 10 h-5" fill="none" stroke="#c98f5a" stroke-width="2.5"/><path d="M31 31 q2 -4 0 -7 M38 31 q2 -4 0 -7" stroke="#c98f5a" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cx="36" cy="58" rx="16" ry="4" fill="#f0e2cc"/></svg></div>
-            <button class="avatar2" type="button" data-id="app_plan" style="--x:25%;--y:51.6%;--d:0s" aria-label="앱기획팀 보기"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="48" r="21" fill="#ffe3c8"/><circle cx="32.5" cy="48" r="2.6" fill="#2b2f45"/><circle cx="47.5" cy="48" r="2.6" fill="#2b2f45"/><path d="M34.5 56.5 Q40 61 45.5 56.5" stroke="#2b2f45" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="27" cy="54" r="3.2" fill="#ffc2ad" opacity=".75"/><circle cx="53" cy="54" r="3.2" fill="#ffc2ad" opacity=".75"/><circle cx="17" cy="33" r="11" fill="#9aa3b8"/><circle cx="17" cy="33" r="6" fill="#d5dbe8"/><circle cx="63" cy="33" r="11" fill="#9aa3b8"/><circle cx="63" cy="33" r="6" fill="#d5dbe8"/><path d="M19 46 Q20 18 40 18 Q60 18 61 46 Q51 36 40 36 Q29 36 19 46Z" fill="#9aa3b8"/><ellipse cx="40" cy="49" rx="4.6" ry="3.6" fill="#4d556c"/></svg></button>
-            <button class="avatar2" type="button" data-id="app_ux" style="--x:25%;--y:76.7%;--d:.5s" aria-label="UI/UX디자인팀 보기"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="48" r="21" fill="#ffe3c8"/><circle cx="32.5" cy="48" r="2.6" fill="#2b2f45"/><circle cx="47.5" cy="48" r="2.6" fill="#2b2f45"/><path d="M34.5 56.5 Q40 61 45.5 56.5" stroke="#2b2f45" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="27" cy="54" r="3.2" fill="#ffc2ad" opacity=".75"/><circle cx="53" cy="54" r="3.2" fill="#ffc2ad" opacity=".75"/><path d="M12 44 L17 24 L24 34 L29 14 L36 30 L42 10 L48 30 L55 14 L60 34 L67 24 L68 44 Q40 32 12 44Z" fill="#b0764a"/><path d="M12 44 Q40 32 68 44" stroke="#8f5c36" stroke-width="3" fill="none" stroke-linecap="round"/></svg></button>
-            <button class="avatar2" type="button" data-id="app_dev" style="--x:75%;--y:51.6%;--d:.9s" aria-label="개발팀 보기"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="48" r="21" fill="#ffe3c8"/><circle cx="32.5" cy="48" r="2.6" fill="#2b2f45"/><circle cx="47.5" cy="48" r="2.6" fill="#2b2f45"/><path d="M34.5 56.5 Q40 61 45.5 56.5" stroke="#2b2f45" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="27" cy="54" r="3.2" fill="#ffc2ad" opacity=".75"/><circle cx="53" cy="54" r="3.2" fill="#ffc2ad" opacity=".75"/><circle cx="20" cy="24" r="8" fill="#a56b3f"/><circle cx="60" cy="24" r="8" fill="#a56b3f"/><path d="M18 44 Q19 16 40 16 Q61 16 62 44 Q51 34 40 34 Q29 34 18 44Z" fill="#a56b3f"/><rect x="27" y="43" width="11" height="9" rx="3" fill="none" stroke="#2b2f45" stroke-width="2"/><rect x="42" y="43" width="11" height="9" rx="3" fill="none" stroke="#2b2f45" stroke-width="2"/><line x1="38" y1="47" x2="42" y2="47" stroke="#2b2f45" stroke-width="2"/><rect x="36" y="58" width="8" height="7" rx="1.6" fill="#fff" stroke="#c9b79f" stroke-width="1.2"/></svg></button>
-            <button class="avatar2" type="button" data-id="app_qa" style="--x:75%;--y:76.7%;--d:1.3s" aria-label="QA·출시팀 보기"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="48" r="21" fill="#ffe3c8"/><circle cx="32.5" cy="48" r="2.6" fill="#2b2f45"/><circle cx="47.5" cy="48" r="2.6" fill="#2b2f45"/><path d="M34.5 56.5 Q40 61 45.5 56.5" stroke="#2b2f45" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="27" cy="54" r="3.2" fill="#ffc2ad" opacity=".75"/><circle cx="53" cy="54" r="3.2" fill="#ffc2ad" opacity=".75"/><circle cx="20" cy="30" r="7" fill="#c98f5a"/><circle cx="60" cy="30" r="7" fill="#c98f5a"/><path d="M18 46 Q19 18 40 18 Q61 18 62 46 Q51 37 40 37 Q29 37 18 46Z" fill="#c98f5a"/><circle cx="60" cy="20" r="10" fill="#12b76a" stroke="#fff" stroke-width="2.5"/><path d="M55.5 20.5 L58.6 23.6 L64.4 17.2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-            <button class="pin2" type="button" data-id="lounge2" style="--x:50%;--y:42.9%;--pc:#e879a6;--lz:translate(12px,-50%)"><i class="pin2-dot"></i><span class="pin2-inner">앱 쇼룸 · 라운지</span></button>
-            <button class="pin2" type="button" data-id="app_plan" style="--x:25%;--y:57.1%;--pc:#6b8afd;--lz:translate(12px,-50%)"><i class="pin2-dot"></i><span class="pin2-inner">앱기획팀</span></button>
-            <button class="pin2" type="button" data-id="app_ux" style="--x:25%;--y:82.6%;--pc:#e879a6;--lz:translate(12px,-50%)"><i class="pin2-dot"></i><span class="pin2-inner">UI/UX디자인팀</span></button>
-            <button class="pin2" type="button" data-id="app_dev" style="--x:75%;--y:57.1%;--pc:#12b76a;--lz:translate(calc(-100% - 12px),-50%)"><i class="pin2-dot"></i><span class="pin2-inner">개발팀</span></button>
-            <button class="pin2" type="button" data-id="app_qa" style="--x:75%;--y:82.6%;--pc:#f0a92a;--lz:translate(calc(-100% - 12px),-50%)"><i class="pin2-dot"></i><span class="pin2-inner">QA·출시팀</span></button>
-          </div>
-          <div class="legend">
-            <span><i class="mdot" style="width:6px;height:6px"></i>팀을 눌러 보기</span>
-            <span>아래에서 작업을 추가하면 작업실에도 함께 보여요</span>
-          </div>
+      <div class="card">
+        <div class="section-title">
+          <h2>연결 현황</h2>
+          <span class="count">연결 12 · 대기 0</span>
         </div>
-        <div class="card detail" id="detail2" aria-live="polite"></div>
+        <div id="partRows" style="margin-top:8px"></div>
       </div>
     </section>
 
-    <!-- ═══ 작업실 ═══ -->
-    <section class="panel stack" id="panel-work" role="tabpanel" aria-labelledby="tab-work">
-      <div class="card">
-        <div class="section-title">
-          <h2>작업실</h2>
-          <span class="count" id="taskCount">남은 0 · 완료 0</span>
-        </div>
-        <p class="hint">팀별로 남은 일만 모았어요. 끝낸 일은 <b>완료</b> 탭에 모여 있어요.</p>
-        <p class="hint tiny" id="taskNote"></p>
-
-        <div class="chips" id="taskFilters" style="margin-top:14px">
-          <button class="chip on" type="button" data-filter="all">전체</button>
-          <button class="chip" type="button" data-filter="완료">완료</button>
-          <button class="chip" type="button" data-filter="운영팀">운영팀</button>
-          <button class="chip" type="button" data-filter="콘텐츠기획팀">콘텐츠기획팀</button>
-          <button class="chip" type="button" data-filter="디자인팀">디자인팀</button>
-          <button class="chip" type="button" data-filter="경영기획팀">경영기획팀</button>
-          <button class="chip" type="button" data-filter="콘텐츠제작팀">콘텐츠제작팀</button>
-          <button class="chip" type="button" data-filter="품질관리팀">품질관리팀</button>
-          <button class="chip" type="button" data-filter="상품운영팀">상품운영팀</button>
-          <button class="chip" type="button" data-filter="마케팅팀">마케팅팀</button>
-          <button class="chip" type="button" data-filter="경영지원팀">경영지원팀</button>
-          <button class="chip" type="button" data-filter="앱기획팀">앱기획팀</button>
-          <button class="chip" type="button" data-filter="UI/UX디자인팀">UI/UX디자인팀</button>
-          <button class="chip" type="button" data-filter="개발팀">개발팀</button>
-          <button class="chip" type="button" data-filter="QA·출시팀">QA·출시팀</button>
-        </div>
-
-        <ul class="agenda" id="taskList"></ul>
-
-        <div class="field task-add">
-          <input type="text" id="taskInput" placeholder="새 작업을 적어주세요" aria-label="새 작업">
-          <select id="taskPart" aria-label="파트 선택">
-            <option>운영팀</option>
-            <option>콘텐츠기획팀</option>
-            <option>디자인팀</option>
-            <option>경영기획팀</option>
-            <option>콘텐츠제작팀</option>
-            <option>품질관리팀</option>
-            <option>상품운영팀</option>
-            <option>마케팅팀</option>
-            <option>경영지원팀</option>
-            <option>앱기획팀</option>
-            <option>UI/UX디자인팀</option>
-            <option>개발팀</option>
-            <option>QA·출시팀</option>
-            <option>지휘실</option>
-          </select>
-          <button class="btn primary" id="addTask" type="button">추가</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══ 회의실 ═══ -->
-    <section class="panel stack" id="panel-meeting" role="tabpanel" aria-labelledby="tab-meeting">
-      <div class="card">
-        <div class="section-title">
-          <h2>오늘의 브리핑</h2>
-          <span class="count" id="todayLabel"></span>
-        </div>
-        <p class="hint">결정·확인이 남은 안건만 모았어요. 체크한 항목은 다음 날 자동으로 숨겨지고, ‘안건 체크 초기화’로 다시 볼 수 있어요.</p>
-        <ul class="agenda" id="agendaList"></ul>
-        <p class="agenda-empty" id="agendaEmpty" hidden></p>
-        <div class="progress-wrap">
-          <div class="bar"><i id="agendaBar"></i></div>
-          <span class="count" id="agendaCount">0/0 완료</span>
-        </div>
-        <button class="btn ghost" id="resetAgenda" type="button" style="margin-top:12px">안건 체크 초기화</button>
-      </div>
-
-      <div class="card" id="autonomyCard">
-        <div id="autonomyPanel"></div>
-      </div>
-
-      <div class="card">
-        <div class="section-title">
-          <h2>회의 메모</h2>
-          <span class="count" id="memoSaved">자동 저장</span>
-        </div>
-        <textarea id="meetingMemo" placeholder="브리핑 중 나온 이야기를 적어두세요. 입력하면 자동으로 저장돼요."></textarea>
-      </div>
-
+    <!-- ═══ 메모 ═══ -->
+    <section class="panel stack" id="panel-notes" role="tabpanel" aria-labelledby="tab-notes">
       <div class="card">
         <div class="section-title">
           <h2>메모</h2>
@@ -1239,7 +999,7 @@
     </section>
   </main>
 
-  <footer>기린 오피스 · 소연님 전용 비서실 · v1.94</footer>
+  <footer>Girin Office · 소연님 전용 비서실 · v1.92</footer>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1268,7 +1028,7 @@
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>';
 
   /* ── 기본 데이터 & 저장본 버전 ───────────────────────── */
-  var DATA_VERSION = 97;
+  var DATA_VERSION = 98;
   var DEFAULT_TASKS = [
     ['t1','운영팀','쿠팡 리뷰 23건 작성·등록','2026-11-29'],
     ['t2','운영팀','쿠팡 작성 가능한 리뷰 0건 확인','2026-11-29'],
@@ -1585,7 +1345,8 @@
  ['t316','운영팀','현황판 갱신 — Notion KILIN WORK OS(OGQ 이모티콘 세트 02 심사 대기 행) · 기린 비서실 v1.92 · SW v192 · DATA_VERSION 95','2026-12-22'],
  ['t317','콘텐츠제작팀','OGQ 마켓 이모티콘 세트 03 「몽들이의 겨울·연말·새해 인사 24종」 26장 제작 완료(12/22 09:00 정기 실행) — 호몽 8·기몽 8·여몽 8 · 740×640 투명 PNG 24장 + 메인 240×240 + 탭 96×74 · 0원 벡터 소품 17종(산타모자·목도리·눈송이·눈사람·붕어빵·핫초코·트리·복주머니·떡국·폭죽·새해 깃발·체온계·휴지·벙어리장갑·귤·베개·선물 상자) · v5 둥근 흰 다이컷 1회 적용 · 글자색·소품 배치 조정(05·06·07 잘림 수정, 08 원화 상단 잔여 얼룩 제거, 21 떡국 확대) · 24종 문구·원화 포즈 고유(중복 0)','2026-12-22'],
  ['t318','운영팀','OGQ 세트 03 규격 검수 26/26 통과 — 740×640(24장)·240×240(메인)·96×74(탭) · RGBA · 72dpi · 장당 1MB 이하(최대 290,181B) · 네 모서리 투명 · 가장자리 알파 0(잘림 0) · set-03-upload/(main.png·tab.png·1~24.png) + MONGSTUDIO_OGQ_Set03_upload.zip(6.04MB·26장) · 미리보기 work/mong-studio/ogq/set-03-preview.png · 등록 초안 work/mong-studio/ogq/set-03-submission-draft.md · manifest work/mong-studio/ogq/set-03-manifest.json · 전수 시각 검수 완료(이중 테두리·글자 잘림·소품 어색함 없음)','2026-12-22'],
- ['t319','운영팀','현황판 갱신 — Notion KILIN WORK OS(OGQ 이모티콘 세트 03 제작 완료·PC 업로드 대기 행 신설 43ed39f2-9490-81b4-ba0b-ec97af8f48eb) · notes(세트 03 추가·다음 세트 04 후보) · 기린 비서실 v1.94 · SW v194 · DATA_VERSION 97','2026-12-22']
+ ['t319','운영팀','현황판 갱신 — Notion KILIN WORK OS(OGQ 이모티콘 세트 03 제작 완료·PC 업로드 대기 행 신설 43ed39f2-9490-81b4-ba0b-ec97af8f48eb) · notes(세트 03 추가·다음 세트 04 후보) · 기린 비서실 v1.94 · SW v194 · DATA_VERSION 97','2026-12-22'],
+ ['t320','운영팀','기린 오피스 v1.93 → v1.92 복구 — 첫 화면 심플 보드 개편·2층 앱 개발실을 v1.92 백업(오피스·회의실·작업실·현황·메모 5탭)으로 되돌림 · v1.94 OGQ 세트 03 데이터(t317~t319·출시 현황 행·최신 소식)는 v1.92 화면에 반영 유지 · DATA_VERSION 98 · SW girin-office-v192-restore','2026-12-22']
   ].map(function(r){
     return { id: r[0], part: r[1], text: r[2], done: !!r[3], completedAt: r[3] || null };
   });
@@ -1771,251 +1532,6 @@
     });
   });
 
-  /* ── v1.93 보드(첫 화면) 데이터 · 렌더 ─────────────────── */
-  var BOARD_COLS = [
-    { id: 'confirm', title: '소연님 확인', dot: '#5c7cfa' },
-    { id: 'review',  title: '심사 중', dot: '#f0a92a' },
-    { id: 'doing',   title: '진행 · 예정', dot: '#12b76a' },
-    { id: 'done',    title: '판매 · 최근 완료', dot: '#1a1e39' }
-  ];
-  var BOARD_ITEMS = [
-    /* ── 소연님 확인 ── */
-    { id: 'c1', col: 'confirm', title: 'X(트위터) 홍보 시작할까?', tags: [['결정', 'blue'], ['마케팅', '']], detail: 'DAY 03 (2차) 홍보 3곳(Pinterest·Behance·Instagram) 게시 완료 — 남은 홍보는 X(트위터) 시작 여부와 무료 샘플팩 배포를 결정', action: { go: 'meeting', label: '회의실 브리핑에서 보기 →' } },
-    { id: 'c2', col: 'confirm', title: 'Adobe Stock 77종 업로드·Shutterstock 진행', tags: [['결정', 'blue'], ['Adobe Stock', '']], detail: 'Adobe Stock 누적 6건 공개(A·B 4종) · 칩 기준 승인 11건·미수락 7건 — 베이커리 배지 1건 심사(최대 8주)와 미수락 1건(셀레스철 우표) 후속을 본 뒤 77종 업로드와 Shutterstock 진행을 결정', action: { go: 'meeting', label: '회의실 브리핑에서 보기 →' } },
-    { id: 'c3', col: 'confirm', title: '이미지 생성 크레딧 충전할까?', tags: [['결정', 'blue'], ['경영지원', '']], detail: '이미지 생성 크레딧 소진(12/4) — 충전해서 AI 손그림 톤으로 돌아갈지, 벡터 노선으로 계속 갈지 결정', action: { go: 'meeting', label: '회의실 브리핑에서 보기 →' } },
-    { id: 'c4', col: 'confirm', title: 'DAY 02 발렌타인, 미리캔버스·툴디에 올릴까?', tags: [['결정', 'blue'], ['콘텐츠기획', '']], detail: 'DAY 02 발렌타인 30종을 2월 시즌에 맞춰 미리캔버스·툴디 심사 슬롯이 열리면 올릴지 결정', action: { go: 'meeting', label: '회의실 브리핑에서 보기 →' } },
-    { id: 'c5', col: 'confirm', title: 'Gumroad 번들 33.1MB 분할 유지?', tags: [['결정', 'blue'], ['Gumroad', '']], detail: 'Gumroad 번들 33.1MB를 Part1·Part2로 나눠 둔 상태 — 그대로 둘지 단일 ZIP·bundle 타입으로 바꿀지 결정', action: { go: 'meeting', label: '회의실 브리핑에서 보기 →' } },
-    { id: 'c6', col: 'confirm', title: 'Gumroad 무료 샘플팩 SNS 배포?', tags: [['결정', 'blue'], ['마케팅', '']], detail: 'Gumroad 무료 샘플팩을 SNS·Pinterest에 배포할지 결정 — 외부 공개는 소연님 승인 후', action: { go: 'meeting', label: '회의실 브리핑에서 보기 →' } },
-    { id: 'c7', col: 'confirm', title: 'DAY 01 Pastel Botanical 홍보 시작?', tags: [['결정', 'blue'], ['마케팅', '']], detail: 'DAY 01 「Pastel Botanical 30」($8.99) 홍보를 인스타그램·Pinterest·X에서 시작할지 결정 — 외부 공개는 소연님 승인 후', action: { go: 'meeting', label: '회의실 브리핑에서 보기 →' } },
-    /* ── 심사 중 ── */
-    { id: 'r1', col: 'review', title: 'OGQ 세트 02 「직장인·출퇴근 리액션 24종」', tags: [['OGQ', 'amber'], ['심사중', 'amber']], detail: '12/21 16:14 심사 접수 · 스티커 24종 + 메인·탭 26장 · 정지형 · AI 생성 표기 · 태그 15 · 심사중(영업일 최대 15일) · 심사 ID 1797837274155883', link: ['OGQ 심사 페이지', 'https://creators.ogq.me/digital-assets/review/1797837274155883'] },
-    { id: 'r2', col: 'review', title: 'OGQ 세트 01 「일상 리액션 24종」', tags: [['OGQ', 'amber'], ['심사중', 'amber']], detail: '12/20 15:44 심사 접수 · 스티커 24종 + 메인·탭 26장 · 정지형 · AI 생성 표기 · 태그 10 · 심사중(영업일 최대 15일) · 심사 ID 1797749059924513', link: ['OGQ 심사 페이지', 'https://creators.ogq.me/digital-assets/review/1797749059924513'] },
-    { id: 'r3', col: 'review', title: '크몽 15호 · 1~15호 세트', tags: [['크몽', 'amber'], ['심사 제출 12/21', 'amber']], detail: '15호 #961977 9,000원 · 1~15호 15종 세트 #962080 93,000원 · 승인 대기(영업일 7일 이내) · 등록 29/100' },
-    { id: 'r4', col: 'review', title: '크몽 9~14호 단품·세트 12건', tags: [['크몽', 'amber'], ['승인 대기', 'amber']], detail: '9호 #921724·#921782 · 10호 #928569·#928623 · 11호 #936281·#936376 · 12호 #943862·#943929 · 13호 #950555·#950598 · 14호 #956297·#956346 — 모두 승인 대기 중' },
-    { id: 'r5', col: 'review', title: '크몽 5·6·7·8종 세트 ZIP v2 교체', tags: [['크몽', 'amber'], ['수정 심사', 'amber']], detail: '9,000원 표지 v2 ZIP으로 교체 제출 → 수정 심사 대기(영업일 7일) · 5·6·7·8종 세트 모두 교체 완료 · 판매 유지' },
-    { id: 'r6', col: 'review', title: '툴디 Vol.15 선 확장 30종', tags: [['툴디', 'amber'], ['심사중 30', 'amber']], detail: '12/18~12/20 제출 · 심사중 30 · 반려 0 · 수정요청 0 · 업로드 대기 0' },
-    { id: 'r7', col: 'review', title: '미리캔버스 2차 12건', tags: [['미리캔버스', 'amber'], ['심사 대기', 'amber']], detail: '18건 승인·공개 · 심사 대기 12(슬롯 없음) · 거부됨 2 · 슬롯이 열리면 제출 예정 12건(꾸미기 SVG 10 + 시계·우산) 먼저 제출' },
-    { id: 'r8', col: 'review', title: '크라우드픽 2차 8컷', tags: [['크라우드픽', 'amber'], ['심사 중', 'amber']], detail: '12/11 17:54 제출 · PNG 2,500px · 1,000원 · 상업적 용도 · 평균 10~14일 · 1차 5컷은 승인 완료' },
-    { id: 'r9', col: 'review', title: 'Adobe Stock 베이커리 배지 1건', tags: [['Adobe Stock', 'amber'], ['심사 중', 'amber']], detail: 'B 4종 중 베이커리 배지 #2271865594 In review(최대 8주) · 누적 승인 11건 · 미수락 7건' },
-    /* ── 진행 · 예정 ── */
-    { id: 'd0a', col: 'doing', title: 'OGQ 세트 03 「겨울·연말·새해 인사 24종」 PC 업로드 대기', tags: [['OGQ', 'amber'], ['PC 업로드 대기', 'amber']], detail: '12/22 제작 완료 · 스티커 24종 + 메인·탭 26장(호몽 8·기몽 8·여몽 8) · v5 둥근 흰 다이컷 · 0원 벡터 소품 17종 · 규격 검수 26/26 · ZIP MONGSTUDIO_OGQ_Set03_upload.zip 6.04MB — 소연님 PC에서 creators.ogq.me에 26장 드래그앤드랍 후 판매 등록', link: ['OGQ 크리에이터 스튜디오', 'https://creators.ogq.me'] },
-    { id: 'd0', col: 'doing', title: '2층 · 앱 개발실 새 앱 프로젝트 대기', tags: [['2층', 'blue'], ['새 앱 대기', 'green']], detail: '앱기획 · UI/UX디자인 · 개발 · QA·출시 4팀이 새 앱 프로젝트를 기다리고 있어요. 팀을 누르면 역할과 작업을 볼 수 있어요.', action: { go: 'office2', label: '2층 앱 개발실 가기 →' } },
-    { id: 'd1', col: 'doing', title: 'DAY 03 (3차) 에셋 제작·공개', tags: [['Gumroad', 'green'], ['오늘 09:00 자동', '']], detail: '매일 09:00 자동 제작 → QA 30/30 → Gumroad $8.99 공개 → Pinterest·Behance·Instagram 캐러셀·릴스 게시(승인 없이 자동, 미승인·특이사항만 보고)' },
-    { id: 'd2', col: 'doing', title: 'AI 노션 템플릿 16호 제작', tags: [['노션', 'green'], ['10:30 자동', '']], detail: '매일 10:30 자동 제작 → 노션 공개 → 크몽 단품 9,000원·전체 세트 심사 제출 · 15호까지 완료(1~15호 세트 93,000원)' },
-    { id: 'd3', col: 'doing', title: '툴디 2차 20종 업로드 대기', tags: [['툴디', ''], ['대기', '']], detail: '파일·태그 준비 완료 · 1차 심사 후 업로드' },
-    { id: 'd4', col: 'doing', title: '미리캔버스 제출 예정 12건', tags: [['미리캔버스', ''], ['슬롯 대기', '']], detail: '꾸미기 SVG 10 + 시계·우산 — 심사 슬롯이 열리면 제출' },
-    { id: 'd5', col: 'doing', title: '매일 SNS 홍보 자동 게시', tags: [['SNS', 'green'], ['자동', '']], detail: 'Instagram @from.mongstudio 게시물 26 · DAY 02 (3차)까지 게시(릴스 포함) · Pinterest·Behance·Instagram 승인 없이 자동 게시' },
-    /* ── 판매 · 최근 완료 ── */
-    { id: 's1', col: 'done', title: 'Gumroad 27종 판매 중', tags: [['Gumroad', 'green'], ['DAY 02 (3차) $8.99', '']], detail: '최신 DAY 02 (3차) 체리 블로섬 피크닉 30종(12/21 공개) · 초안 0 · 전 상품 Published · sunbeam150.gumroad.com', link: ['Gumroad 스토어 열기', 'https://sunbeam150.gumroad.com/'] },
-    { id: 's2', col: 'done', title: '크몽 AI 노션 템플릿 14건 판매 중', tags: [['크몽', 'green'], ['등록 29/100', '']], detail: '1~8호 단품 + 2·3·5·6·7·8종 세트 판매 중 · 8호 #916507·8종 세트 #916550 승인(12/21) · 승인 전 14건 · 등록 29/100' },
-    { id: 's3', col: 'done', title: '크몽 굿노트 다이어리 #884265', tags: [['크몽', 'green'], ['판매 중', 'green']], detail: '굿노트 다이어리 + 캐릭터 스티커 60종 · 12/8 승인 완료 · 3단 패키지 9,000 / 12,000 / 18,000원' },
-    { id: 's4', col: 'done', title: 'Adobe Stock 승인 11건', tags: [['Adobe Stock', 'green'], ['공개', 'green']], detail: '승인 11건 · 미수락 7건 · In review 0건(베이커리 배지 1건은 별도 심사 중)' },
-    { id: 's5', col: 'done', title: '미리캔버스 18건 승인', tags: [['미리캔버스', 'green'], ['승인 18', 'green']], detail: '1차 20건 중 18건 승인·공개 · 거부 2건 · 심사 대기 12 · 슬롯 없음' },
-    { id: 's6', col: 'done', title: '크라우드픽 1차 5컷 승인', tags: [['크라우드픽', 'green'], ['승인 5/5', 'green']], detail: '순수 벡터 2,500px PNG 5컷 · 12/11 승인 5/5 · 포트폴리오 공개' }
-  ];
-
-  function renderBoard(){
-    var boardEl = document.getElementById('board');
-    var chipsEl = document.getElementById('boardChips');
-    if(!boardEl || !chipsEl){ return; }
-    var counts = {};
-    BOARD_COLS.forEach(function(c){ counts[c.id] = 0; });
-    BOARD_ITEMS.forEach(function(it){ if(counts[it.col] !== undefined){ counts[it.col] += 1; } });
-    chipsEl.innerHTML = ''
-      + '<span class="numchip"><i style="background:#5c7cfa"></i>소연님 확인 <b>' + counts.confirm + '</b></span>'
-      + '<span class="numchip"><i style="background:#f0a92a"></i>심사 중 <b>' + counts.review + '</b></span>'
-      + '<span class="numchip"><i style="background:#12b76a"></i>진행·예정 <b>' + counts.doing + '</b></span>'
-      + '<span class="numchip"><i style="background:#1a1e39"></i>판매 중 <b>27</b></span>';
-    boardEl.innerHTML = BOARD_COLS.map(function(c){
-      var items = BOARD_ITEMS.filter(function(it){ return it.col === c.id; });
-      var cards = items.map(function(it){
-        var tags = (it.tags || []).map(function(tg){ return '<span class="btag ' + (tg[1] || '') + '">' + tg[0] + '</span>'; }).join('');
-        var link = it.link ? '<a class="blink" href="' + it.link[1] + '" target="_blank" rel="noopener">' + it.link[0] + ' ↗</a>' : '';
-        var act = it.action ? '<button class="bact" type="button" data-bact="' + it.action.go + '">' + it.action.label + '</button>' : '';
-        return '<article class="bcard" data-id="' + it.id + '">'
-          + '<button class="bcard-head" type="button" aria-expanded="false">'
-          + '<span class="bcard-title">' + it.title + '</span>'
-          + '<span class="bcard-tags">' + tags + '</span>'
-          + '</button>'
-          + '<div class="bcard-det" hidden>' + (it.detail ? '<p>' + it.detail + '</p>' : '') + link + act + '</div>'
-          + '</article>';
-      }).join('');
-      return '<section class="bcol" data-col="' + c.id + '">'
-        + '<div class="bcol-head"><span class="bdot" style="background:' + c.dot + '"></span><b>' + c.title + '</b><span class="bcount">' + items.length + '</span></div>'
-        + '<div class="bcol-list">' + cards + '</div>'
-        + '</section>';
-    }).join('');
-  }
-
-  document.getElementById('board').addEventListener('click', function(e){
-    var t = e.target;
-    if(!t || !t.closest){ return; }
-    var actEl = t.closest('[data-bact]');
-    if(actEl){
-      var go = actEl.getAttribute('data-bact');
-      if(go === 'office2'){ setTab('office'); setFloor(2); }
-      else if(go === 'meeting' || go === 'work' || go === 'office' || go === 'board'){ setTab(go); }
-      return;
-    }
-    var head = t.closest('.bcard-head');
-    if(!head){ return; }
-    var card = head.closest('.bcard');
-    var det = card.querySelector('.bcard-det');
-    var willOpen = det.hidden;
-    var col = card.closest('.bcol');
-    if(col){
-      Array.prototype.slice.call(col.querySelectorAll('.bcard.open')).forEach(function(c2){
-        if(c2 === card){ return; }
-        c2.classList.remove('open');
-        c2.querySelector('.bcard-head').setAttribute('aria-expanded', 'false');
-        c2.querySelector('.bcard-det').hidden = true;
-      });
-    }
-    det.hidden = !willOpen;
-    card.classList.toggle('open', willOpen);
-    head.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-  });
-
-  /* ── v1.93 오피스 2층 · 앱 개발실 ───────────────────────── */
-  var SPACES2 = {
-    lounge2: {
-      name: '앱 쇼룸 · 라운지', sub: '전시 · 휴게 공간', tone: 'pink',
-      status: '새 앱 전시 준비 중', statusTone: 'pink',
-      role: '만든 앱을 전시하고 잠깐 쉬어 가는 자리예요.',
-      note: '첫 앱이 나오면 이곳에 소개 카드가 걸려요. 위층 팀에 새 앱 프로젝트가 시작되면 차곡차곡 모아 보여 드릴게요.'
-    },
-    app_plan: {
-      name: '앱기획팀', sub: '아이디어 · 기능 기획 · 유저 플로우', tone: 'blue', part: '앱기획팀',
-      status: '새 앱 프로젝트 대기 중', statusTone: 'blue',
-      role: '앱 아이디어를 기능과 유저 플로우로 정리해요.',
-      empty: '새 앱 프로젝트 대기 중 — 아래에서 첫 작업을 추가해 보세요.'
-    },
-    app_ux: {
-      name: 'UI/UX디자인팀', sub: '화면 설계 · 프로토타입 · 디자인 시스템', tone: 'pink', part: 'UI/UX디자인팀',
-      status: '새 앱 프로젝트 대기 중', statusTone: 'pink',
-      role: '화면 설계와 프로토타입, 디자인 시스템을 만들어요.',
-      empty: '새 앱 프로젝트 대기 중 — 아래에서 첫 작업을 추가해 보세요.'
-    },
-    app_dev: {
-      name: '개발팀', sub: '프론트 · 백엔드 구현 · 웹/앱 배포', tone: 'green', part: '개발팀',
-      status: '새 앱 프로젝트 대기 중', statusTone: 'green',
-      role: '프론트·백엔드를 구현하고 웹·앱을 배포해요.',
-      empty: '새 앱 프로젝트 대기 중 — 아래에서 첫 작업을 추가해 보세요.'
-    },
-    app_qa: {
-      name: 'QA·출시팀', sub: '테스트 · 버그 점검 · 스토어/배포 관리', tone: 'amber', part: 'QA·출시팀',
-      status: '새 앱 프로젝트 대기 중', statusTone: 'amber',
-      role: '테스트와 버그 점검, 스토어·배포 관리를 맡아요.',
-      empty: '새 앱 프로젝트 대기 중 — 아래에서 첫 작업을 추가해 보세요.'
-    }
-  };
-  var detail2El = document.getElementById('detail2');
-  var pins2 = Array.prototype.slice.call(document.querySelectorAll('.pin2'));
-  var avatars2 = Array.prototype.slice.call(document.querySelectorAll('.avatar2[data-id]'));
-  var current2 = null;
-
-  function renderDetail2(id){
-    var s2 = SPACES2[id];
-    if(!s2 || !detail2El){ return; }
-    current2 = id;
-    var tasksHtml = '';
-    if(s2.part){
-      var openList = tasks.filter(function(t){ return !t.done && t.part === s2.part; });
-      var doneCount = tasks.filter(function(t){ return t.done && t.part === s2.part; }).length;
-      tasksHtml = '<div class="d-label">진행 · 대기 작업</div>'
-        + '<ul class="agenda app-tasks" id="appTaskList">'
-        + (openList.length ? openList.map(function(t){
-            return '<li><button class="chk" type="button" aria-label="' + t.text + ' 완료 표시">' + CHECK + '</button>'
-              + '<div class="itxt"><span class="itxt-main">' + t.text + '</span><span class="ipart">' + t.part + '</span></div></li>';
-          }).join('') : '<li class="empty">' + s2.empty + '</li>')
-        + '</ul>'
-        + (doneCount ? '<p class="hint tiny">최근 7일 안에 끝낸 일 ' + doneCount + '건은 작업실 완료 탭에 있어요.</p>' : '')
-        + '<div class="field app-add">'
-        +   '<input type="text" id="appTaskInput" placeholder="' + s2.name + '에 새 작업을 적어주세요" aria-label="새 작업">'
-        +   '<button class="btn primary" id="appTaskAdd" type="button">추가</button>'
-        + '</div>';
-    }else{
-      tasksHtml = '<div class="d-label">준비 중</div><p class="d-role">' + s2.note + '</p>';
-    }
-    detail2El.innerHTML = '<div class="d-head">'
-      + '<span class="ring tone-' + s2.tone + '"></span>'
-      + '<div><h3>' + s2.name + '</h3><p class="d-sub">' + s2.sub + '</p></div>'
-      + '</div>'
-      + '<div class="d-status bg-' + s2.statusTone + '"><span class="dot tone-' + s2.statusTone + '"></span>' + s2.status + '</div>'
-      + '<div class="d-label">역할</div><p class="d-role">' + s2.role + '</p>'
-      + tasksHtml;
-    detail2El.classList.remove('pop');
-    void detail2El.offsetWidth;
-    detail2El.classList.add('pop');
-
-    if(s2.part){
-      var openNow = tasks.filter(function(t){ return !t.done && t.part === s2.part; });
-      var listEl = document.getElementById('appTaskList');
-      if(listEl){
-        Array.prototype.slice.call(listEl.querySelectorAll('.chk')).forEach(function(btn, i){
-          btn.addEventListener('click', function(){
-            var t = openNow[i];
-            if(!t){ return; }
-            t.done = true; t.completedAt = TODAY;
-            set(K + 'tasks', tasks);
-            renderTasks(); renderStatus(); renderDetail2(id);
-            toast('완료로 옮겼어요 · 7일 뒤 자동 정리');
-          });
-        });
-      }
-      var inp = document.getElementById('appTaskInput');
-      var addBtn = document.getElementById('appTaskAdd');
-      function addAppTask(){
-        if(!inp){ return; }
-        var text = inp.value.trim();
-        if(!text){ inp.focus(); return; }
-        tasks.push({ id: 't' + Date.now(), part: s2.part, text: text, done: false, completedAt: null });
-        set(K + 'tasks', tasks);
-        renderTasks(); renderStatus(); renderDetail2(id);
-        toast(s2.name + '에 작업을 추가했어요');
-        var ni = document.getElementById('appTaskInput');
-        if(ni){ ni.focus(); }
-      }
-      if(addBtn){ addBtn.addEventListener('click', addAppTask); }
-      if(inp){ inp.addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); addAppTask(); } }); }
-    }
-  }
-
-  function selectPin2(id){
-    if(!SPACES2[id]){ return; }
-    pins2.forEach(function(p){ p.classList.toggle('active', p.dataset.id === id); });
-    avatars2.forEach(function(a){ a.classList.toggle('active', a.dataset.id === id); });
-    renderDetail2(id);
-  }
-  pins2.forEach(function(p){ p.addEventListener('click', function(){ selectPin2(p.dataset.id); }); });
-  avatars2.forEach(function(a){ a.addEventListener('click', function(){ selectPin2(a.dataset.id); }); });
-
-  /* ── 오피스 1층 / 2층 전환 ──────────────────────────────── */
-  var floorBtns = Array.prototype.slice.call(document.querySelectorAll('.floor-btn'));
-  var floorPanels = Array.prototype.slice.call(document.querySelectorAll('.floor-panel'));
-  var currentFloor = 1;
-  function setFloor(n){
-    currentFloor = n;
-    floorBtns.forEach(function(b){
-      var on = parseInt(b.getAttribute('data-floor'), 10) === n;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-      b.tabIndex = on ? 0 : -1;
-    });
-    floorPanels.forEach(function(p){ p.classList.toggle('active', p.id === 'floor-' + n + 'f'); });
-    if(n === 2 && current2 === null){ selectPin2('app_plan'); }
-  }
-  floorBtns.forEach(function(b, i){
-    b.addEventListener('click', function(){ setFloor(parseInt(b.getAttribute('data-floor'), 10)); });
-    b.addEventListener('keydown', function(e){
-      if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
-        e.preventDefault();
-        var next = floorBtns[(i + (e.key === 'ArrowRight' ? 1 : floorBtns.length - 1)) % floorBtns.length];
-        next.focus(); setFloor(parseInt(next.getAttribute('data-floor'), 10));
-      }
-    });
-  });
-
   /* ── 오피스: 공간 데이터 ──────────────────────────────── */
   var SPACES = {
     meeting: {
@@ -2064,7 +1580,7 @@
         'DAY 01 (2차) 테라코타 & 에메랄드 30종 Gumroad \$8.99 공개 완료 · 판매 중',
         'DAY 02 (2차) 설빛 한지 30종 Gumroad \$8.99 공개 완료(09:46) · 판매 18종 · Pinterest·Behance 게시',
       ],
-      action: { anchor: 'statusFold', label: '가동 현황 보기' }
+      action: { tab: 'status', label: '가동 현황 보기' }
     },
     ops: {
       name: '운영팀', sub: '쇼핑·쿠팡 · 포인트·리뷰 · 일정·메일',
@@ -2138,8 +1654,8 @@
       tone: 'green', status: '크몽 AI 노션 템플릿 14건 판매 중(승인 전 14) · 등록 29/100 · Gumroad 27종 · 초안 0 · OGQ 세트 01·02 심사중 · 세트 03 업로드 대기', statusTone: 'green',
       role: '상품 키워드와 소개 문구, 플랫폼 등록과 심사·재등록을 맡아요.',
       recent: [
-        '크몽 8호 #916507 9,000원·1~8호 8종 세트 #916550 51,000원 승인(12/21) → 판매중 · 8호 단품 ZIP은 ₩9,000원 표지라 교체 불필요 · 8종 세트는 MONGSTUDIO_SET_8_AllInOne_v2.zip(19,754,477B·18.84MB) 교체 제출(1호·2호 PDF 4종 12-16 수정본, 3~8호 PDF 12종 유지, README 8링크, testzip None·빈 페이지 0) → 판매중 유지 + 수정 심사 대기(영업일 7일) · 승인 전 14건(9~15호 단품·세트) · 등록 29/100',
         'OGQ 마켓 이모티콘 세트 03 「몽들이의 겨울·연말·새해 인사 24종」 제작 완료(12/22) → PC 업로드 대기 — 스티커 24종+메인·탭 26장 · 호몽 8·기몽 8·여몽 8 · 0원 벡터 소품 17종 · 규격 검수 26/26 · ZIP MONGSTUDIO_OGQ_Set03_upload.zip 6.04MB · 제목 「몽들이의 겨울·연말·새해 인사 24종」·소개 140자·태그 15개·가격 1,500원·AI 생성 표기 초안 완료 · 남은 일: 소연님 PC에서 creators.ogq.me에 26장 한 번에 드래그앤드랍 후 판매 등록',
+        '크몽 8호 #916507 9,000원·1~8호 8종 세트 #916550 51,000원 승인(12/21) → 판매중 · 8호 단품 ZIP은 ₩9,000원 표지라 교체 불필요 · 8종 세트는 MONGSTUDIO_SET_8_AllInOne_v2.zip(19,754,477B·18.84MB) 교체 제출(1호·2호 PDF 4종 12-16 수정본, 3~8호 PDF 12종 유지, README 8링크, testzip None·빈 페이지 0) → 판매중 유지 + 수정 심사 대기(영업일 7일) · 승인 전 14건(9~15호 단품·세트) · 등록 29/100',
         'OGQ 마켓 이모티콘 세트 02 「몽들이의 직장인 · 출퇴근 리액션 24종」 심사 접수 확인(12/21 16:14:34) — 스티커 24종+메인·탭 26장 · 정지형 · AI 생성 표기 · 태그 15개(호랑이·칼퇴·캐릭터·스티커·회사원·월급·공감·동물·기린·사무실·야근·출퇴근·직장인·여우·이모티콘) · 유료(isFree=false·가격 미표시) · 심사중(영업일 기준 최대 15일·주말/공휴일 제외) · 심사 ID 1797837274155883',
         'OGQ 마켓 이모티콘 세트 02 「몽들이의 직장인·출퇴근 리액션 24종」 제작 완료(12/21) → PC 업로드 대기 — 스티커 24종+메인·탭 26장 · 01~06 승인 샘플 그대로 + 07~24 신규 18종 · 0원 벡터 소품 · 규격 검수 26/26 · ZIP MONGSTUDIO_OGQ_Set02_upload.zip 5.9MB · 제목 「몽들이의 직장인·출퇴근 리액션 24종」·태그 15개·가격 1,500원·AI 생성 표기 초안 완료 · 남은 일: 소연님 PC에서 creators.ogq.me에 26장 한 번에 드래그앤드랍 후 판매 등록',
         '크몽 15호 단품 #961977 9,000원·1~15호 15종 세트 #962080 93,000원 심사 제출(12/21) → 승인 대기 중(영업일 7일 이내) · 세트 ZIP 7.5MB 업로드 후 45초 대기해 파일명 유지 확인 · 7호 #913194·7종 세트 #913207 승인(12/21)·7종 세트 v2 ZIP(17.49MB) 교체 제출→수정 심사 대기 · 승인 전 16건(8~15호 단품·세트) · 등록 29/100',
@@ -2204,7 +1720,7 @@
       + '<div class="d-label">최근 진행</div>'
       + '<ul class="d-recent">' + s.recent.map(function(t){ return '<li>' + t + '</li>'; }).join('') + '</ul>'
       + (id === 'command' ? autonomyHtml(true) : '')
-      + (s.action ? '<button class="d-action" type="button" data-go="' + (s.action.tab || '') + '"' + (s.action.anchor ? ' data-anchor="' + s.action.anchor + '"' : '') + '>' + s.action.label + ' →</button>' : '');
+      + (s.action ? '<button class="d-action" type="button" data-go="' + s.action.tab + '">' + s.action.label + ' →</button>' : '');
 
     detailEl.innerHTML = html;
     detailEl.classList.remove('pop');
@@ -2214,14 +1730,7 @@
     if(id === 'command'){ paintAutonomy(); }
 
     var go = detailEl.querySelector('[data-go]');
-    if(go){ go.addEventListener('click', function(){
-      if(go.dataset.anchor){
-        var fold = document.getElementById(go.dataset.anchor);
-        if(fold){ fold.open = true; if(fold.scrollIntoView){ fold.scrollIntoView({ behavior: 'smooth', block: 'start' }); } }
-        return;
-      }
-      setTab(go.dataset.go);
-    }); }
+    if(go){ go.addEventListener('click', function(){ setTab(go.dataset.go); }); }
   }
 
   function selectPin(id){
@@ -2237,8 +1746,6 @@
   var motionOn = get(K + 'motion', true);
   function paintMotion(){
     stage.classList.toggle('motion', motionOn);
-    var stage2El = document.getElementById('stage2');
-    if(stage2El){ stage2El.classList.toggle('still', !motionOn); }
     motionBtn.classList.toggle('on', motionOn);
     motionBtn.setAttribute('aria-pressed', motionOn ? 'true' : 'false');
     motionBtn.innerHTML = '<i class="mdot"></i>' + (motionOn ? '모션 ON' : '모션 OFF');
@@ -2996,8 +2503,6 @@
   /* ── 첫 렌더 ──────────────────────────────────────────── */
   document.getElementById('autonomyPanel').innerHTML = autonomyHtml(false);
   paintAutonomy();
-  renderBoard();
-  selectPin2('app_plan');
   renderTasks();
   renderStatus();
   renderNotes();
