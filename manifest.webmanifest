@@ -4,7 +4,7 @@
   "description": "소연님 전용 기린 오피스 — 1층 비서실 9팀과 2층 모던 앱 개발실 4팀, 현황판까지 한눈에.",
   "lang": "ko",
   "dir": "ltr",
-  "start_url": "./?v=199&src=home",
+  "start_url": "./?v=200&src=home",
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone", "fullscreen", "minimal-ui"],
