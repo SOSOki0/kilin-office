@@ -1,5 +1,5 @@
-/* 기린 오피스 v1.92 복구 — 홈 화면 웹앱용 캐시 (그림은 캐시 우선, 문서는 네트워크 우선) */
-const CACHE = 'girin-office-v192-restore';
+/* 기린 오피스 v1.95 — 홈 화면 웹앱용 캐시 (그림은 캐시 우선, 문서는 네트워크 우선) */
+const CACHE = 'girin-office-v195';
 const PRECACHE = [
   './',
   './index.html',
@@ -24,7 +24,8 @@ const PRECACHE = [
   './assets/v24/walk-fox.png',
   './assets/v24/walk-fox-b.png',
   './assets/v24/walk-rabbit.png',
-  './assets/v24/walk-penguin.png'
+  './assets/v24/walk-penguin.png',
+  './assets/v25/office-2f.png'
 ];
 
 self.addEventListener('install', (e) => {
